@@ -1,1 +1,1 @@
-# Welcome to the LIONGATE Documentation wiki!
+# Welcome to LIONGATE Documentation wiki!
