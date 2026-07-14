@@ -1,11 +1,6 @@
-# PALIGO Documentation
+# LIONGATE ITDev Documentation
 
 - [Home](Home)
-
-## Platform Documentation
-
-- [PALIGO Platform System Landscape](PALIGO-Platform-System-Landscape)
-- [Order Flow](Order-Flow)
 
 ## Engineering
 
