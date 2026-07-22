@@ -1,49 +1,91 @@
-# Project Documentation
+# LionGate Documentation
 
 - [Home](Home)
 
-## Project Management
+---
 
-- [Project Overview](Project-Overview)
-- [Roles & Responsibilities](Roles-Responsibilities)
-- [Meeting Cadence & Communication](Meeting-Cadence)
-- [Risk Management](Risk-Management)
-- [Roadmap & Planning](Roadmap-Planning)
+## [Overview & Product Domain](Overview--Index)
 
-## Engineering
+- [Product Overview](Overview--Product-Overview)
+- [Business Domain Glossary](Overview--Business-Domain-Glossary)
+- [Feature Specs & User Journeys](Overview--Feature-Specs-And-User-Journeys)
+- [Third-Party Integrations Directory](Overview--Third-Party-Integrations-Directory)
 
-- [Getting Started](Getting-Started)
-- [Development Workflow](Development-Workflow)
-- [Target Branching Strategy](Target-Branching-Strategy)
-- [Current Branching Strategy](Current-Branching-Strategy)
-- [Testing Strategy](Testing-Strategy)
+---
 
-## DevOps & Infrastructure
+## [Project Management & Delivery](ProjectManagement--Index)
 
-- [Deployment - Production](Deployment-Production)
-- [Deployment - Staging](Staging-Deployment)
-- [Backup & Restore Process](Backup-Restore-Process)
+- [Project Overview](ProjectManagement--Project-Overview)
+- [Roles & Responsibilities](ProjectManagement--Roles-And-Responsibilities)
+- [Meeting Cadence & Communication](ProjectManagement--Meeting-Cadence-And-Communication)
+- [Risk Management](ProjectManagement--Risk-Management)
+- [Roadmap & Planning](ProjectManagement--Roadmap-And-Planning)
 
-## Release Management
+---
 
-- [Release Management Process - Website-type Projects](Release-Management-Process-Website)
-- [Release Management Process - Marketplace-type Projects](Release-Management-Process-Marketplace)
-- [Release Management Tools](Tools-‐-Release-Management)
+## [Onboarding & People Enablement](Onboarding--Index)
 
-## Architecture
+- [Hardware, Software & Dev Tools](Onboarding--Hardware-Software-And-Dev-Tools)
+- [Getting Started](Onboarding--Getting-Started)
+- [Local Development Setup](Onboarding--Local-Development-Setup)
+- [First Week Onboarding Checklist](Onboarding--First-Week-Onboarding-Checklist)
+- [Team Structure & RACI Matrix](Onboarding--Team-Structure-And-RACI-Matrix)
 
-- [System Architecture](System-Architecture)
-- [Platform System Landscape](Platform-System-Landscape)
-- [Order Flow](Order-Flow)
+---
 
-## Content & SEO
+## [Development & Engineering Standards](Development--Index)
 
-- [SEO Guidelines](SEO-Guidelines)
+- [Development Workflow](Development--Development-Workflow)
+- [Target Branching Strategy](Development--Target-Branching-Strategy)
+- [Current Branching Strategy](Development--Current-Branching-Strategy)
+- [Testing Strategy](Development--Testing-Strategy)
+- [Code Style & Formatting](Development--Code-Style-And-Formatting)
+- [API Design Guidelines](Development--API-Design-Guidelines)
+- [Code Review & PR Guidelines](Development--Code-Review-And-PR-Guidelines)
 
-## Onboarding
+---
 
-- [Hardware, Software & Development Tools](Hardware-Software-Development-Tools)
+## [Technical Architecture & Governance](Architecture--Index)
 
-## Meta
+- [System Architecture](Architecture--System-Architecture)
+- [Platform System Landscape](Architecture--Platform-System-Landscape)
+- [Order Flow](Architecture--Order-Flow)
+- [Architecture Decision Records](Architecture--Architecture-Decision-Records)
+- [Tech Radar / Approved Stack](Architecture--Tech-Radar-Approved-Stack)
 
-- [Wiki Structure Review](Wiki-Structure-Review)
+---
+
+## [Release, Infrastructure & DevOps](DevOps--Index)
+
+- [Release Management Tools](DevOps--Release-Management-Tools)
+- [Release Process - Website Projects](DevOps--Release-Process-Website-Projects)
+- [Release Process - Marketplace Projects](DevOps--Release-Process-Marketplace-Projects)
+- [DevOps & Infrastructure](DevOps--DevOps-And-Infrastructure)
+- [Deployment - Production](DevOps--Deployment-Production)
+- [Deployment - Staging](DevOps--Deployment-Staging)
+- [Backup & Restore Process](DevOps--Backup-And-Restore-Process)
+
+---
+
+## [Security, Compliance & Access Control](Security--Index)
+
+- [Information Security Policy](Security--Information-Security-Policy)
+- [Secret Management Guidelines](Security--Secret-Management-Guidelines)
+- [Access Control & IAM Matrix](Security--Access-Control-And-IAM-Matrix)
+- [Incident & Vulnerability Management](Security--Incident-And-Vulnerability-Management)
+
+---
+
+## [Operations, SRE & Observability](Operations--Index)
+
+- [Observability, Logs & Metrics](Operations--Observability-Logs-And-Metrics)
+- [Incident Playbooks & Runbooks](Operations--Incident-Playbooks-And-Runbooks)
+- [On-Call Schedule & Escalations](Operations--On-Call-Schedule-And-Escalations)
+- [Post-Mortem Incident Reviews](Operations--Post-Mortem-Incident-Reviews)
+
+---
+
+## [Growth, Content & Meta Administration](Growth--Index)
+
+- [SEO Guidelines](Growth--SEO-Guidelines)
+- [Wiki Structure Review](Growth--Wiki-Structure-Review)
