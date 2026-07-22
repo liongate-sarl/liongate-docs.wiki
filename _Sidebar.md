@@ -1,6 +1,6 @@
 # Project Documentation
 
-- [Home](OVERVIEW & PRODUCT DOMAIN/Home.md)
+- [Home](OVERVIEW-and-PRODUCT-DOMAIN/Home.md)
 
 ## Project Management
 
