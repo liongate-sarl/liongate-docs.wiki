@@ -360,15 +360,10 @@ Developers should verify that the project runs successfully before making change
 
 # 7. Current Page Inventory & Findings
 
-| Page                                 | Status       | Finding                                                | Recommendation                |
-| ------------------------------------ | ------------ | ------------------------------------------------------ | ----------------------------- |
-| `Home.md`                            | Current      | Contains project introduction, purpose, and navigation | Keep                          |
-| `_Sidebar.md`                        | Current      | Main wiki table of contents                            | Maintain and update regularly |
-| `Development--Getting-Started.md`    | Current      | Follows documentation standards                        | Keep                          |
-| `SEO--Guidelines.md`                 | Current      | Follows naming conventions                             | Keep                          |
-| Initial onboarding document          | Outdated     | Replaced by standardized Getting Started page          | Archive or remove             |
-| `Development--Branching-Strategy.md` | Needs review | Validate against naming and structure rules            | Review                        |
-| `Testing--Testing-Strategy.md`       | Needs review | Confirm alignment with current testing workflow        | Review                        |
+| Page          | Status  | Finding                                                | Recommendation |
+| ------------- | ------- | ------------------------------------------------------ | -------------- |
+| `Home.md`     | Current | Contains project introduction, purpose, and navigation | Keep           |
+| `_Sidebar.md` | Current | Main wiki table of contents                            |
 
 ---
 
