@@ -99,7 +99,7 @@ This approach ensures:
 
 The full issue structure (Summary, User Story, Context, Acceptance Criteria, Technical Notes, Test Plan, Dependencies, Risks, Definition of Done, Attachments, etc.) is maintained as its own standalone document:
 
-📄 **[Issue Template](./ISSUE_TEMPLATE.md)**
+📄 **[Issue Template](./Issue-Template.md)**
 
 All new issues must be created from this template.
 
@@ -111,7 +111,7 @@ All commits across LIONGATE repositories must follow the organization's Conventi
 
 The full format, commit type table, rules, and a worked example are maintained as their own standalone document:
 
-📄 **[Commit Message Guidelines](./COMMIT_MESSSAGE_TEMPLATE.md)**
+📄 **[Commit Message Guidelines](./Commit-Message-Guide.md)**
 
 All commits must be authored according to this template.
 
