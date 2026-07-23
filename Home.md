@@ -180,7 +180,7 @@ Provide links to related documentation pages.
 
 When creating a new documentation page:
 
-## Step 1 — Identify the Module
+## Step 1 - Identify the Module
 
 Determine which documentation category the page belongs to.
 
@@ -197,7 +197,7 @@ SEO
 
 ---
 
-## Step 2 — Apply the Naming Convention
+## Step 2 - Apply the Naming Convention
 
 Create the file using:
 
@@ -215,7 +215,7 @@ Deployment--Release-Process.md
 
 ---
 
-## Step 3 — Add the Required Documentation Structure
+## Step 3 - Add the Required Documentation Structure
 
 Every new page should contain:
 
@@ -233,7 +233,7 @@ A wiki page is not automatically accessible through navigation.
 
 To make a new page available from the sidebar:
 
-## Step 1 — Create the Documentation Page
+## Step 1 - Create the Documentation Page
 
 Example:
 
@@ -243,7 +243,7 @@ Development--Environment-Setup.md
 
 ---
 
-## Step 2 — Update `_Sidebar.md`
+## Step 2 - Update `_Sidebar.md`
 
 Add a link under the correct module.
 
@@ -268,7 +268,7 @@ After:
 
 ---
 
-## Step 3 — Verify the Link
+## Step 3 - Verify the Link
 
 The sidebar link should:
 

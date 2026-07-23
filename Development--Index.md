@@ -6,7 +6,7 @@
 
 This module is the **single source of truth** for the technical practices, conventions, and guidelines that govern how software is designed, developed, reviewed, tested, and maintained across the LIONGATE engineering team.
 
-It exists to remove inconsistency that comes from technical practices living across scattered documents, repositories, and individual developer knowledge — reducing onboarding friction and protecting long-term maintainability and quality.
+It exists to remove inconsistency that comes from technical practices living across scattered documents, repositories, and individual developer knowledge - reducing onboarding friction and protecting long-term maintainability and quality.
 
 > [!NOTE]
 > This module defines **principles and guidelines**, not unnecessary restrictions. Where a standard is mandatory vs. recommended is called out explicitly per section; anything not yet marked is open for engineering-team discussion (see [Open Points](#9-open-points)).
@@ -19,9 +19,9 @@ It exists to remove inconsistency that comes from technical practices living acr
 
 Covers branching strategy, feature development workflow, pull request process, code review expectations, merge requirements, and release preparation.
 
-- [Development Workflow](Development--Workflow) — the operational state machine (Ideas → Approved), issue lifecycle, quality gates
-- [Branching Strategy](Development--Branching-Strategy) — how branching actually works today
-- [Release Management Tools](Release-Management-Tools) — full release lifecycle, scoping to post-release follow-up
+- [Development Workflow](Development--Workflow) - the operational state machine (Ideas → Approved), issue lifecycle, quality gates
+- [Branching Strategy](Development--Branching-Strategy) - how branching actually works today
+- [Release Management Tools](Release-Management-Tools) - full release lifecycle, scoping to post-release follow-up
 
 ---
 
@@ -30,7 +30,7 @@ Covers branching strategy, feature development workflow, pull request process, c
 Covers code organization principles, naming conventions, file/folder structure rules, clean code practices, reusable component/service guidelines, and error handling standards.
 
 > [!CAUTION]
-> No dedicated wiki page exists for this yet. Tracked as an open documentation gap under this module — flag to the Epic (Complete Project Wiki Documentation) if you pick this up.
+> No dedicated wiki page exists for this yet. Tracked as an open documentation gap under this module - flag to the Epic (Complete Project Wiki Documentation) if you pick this up.
 
 ---
 
@@ -38,10 +38,10 @@ Covers code organization principles, naming conventions, file/folder structure r
 
 Covers branch naming conventions, commit message conventions, commit structure, pull request standards, and conflict resolution practices.
 
-- [Development Workflow](Development--Workflow) — issue tracking and ticket-to-branch traceability
-- [Branching Strategy](Development--Branching-Strategy) — how branching actually works today
-- `COMMIT_MESSSAGE_TEMPLATE.md` — repo-level Conventional Commits format, type table, and worked example (linked from Development Workflow §3.3)
-- `ISSUE_TEMPLATE.md` — repo-level structured issue template (linked from Development Workflow §3.2)
+- [Development Workflow](Development--Workflow) - issue tracking and ticket-to-branch traceability
+- [Branching Strategy](Development--Branching-Strategy) - how branching actually works today
+- `COMMIT_MESSSAGE_TEMPLATE.md` - repo-level Conventional Commits format, type table, and worked example (linked from Development Workflow §3.3)
+- `ISSUE_TEMPLATE.md` - repo-level structured issue template (linked from Development Workflow §3.2)
 
 ---
 
@@ -49,7 +49,7 @@ Covers branch naming conventions, commit message conventions, commit structure, 
 
 Covers required testing levels, unit testing practices, integration testing guidelines, test naming conventions, and minimum quality expectations before merging.
 
-- [Testing Strategy](Development--Testing-Strategy) — current test coverage state and target testing approach
+- [Testing Strategy](Development--Testing-Strategy) - current test coverage state and target testing approach
 
 ---
 
@@ -57,8 +57,8 @@ Covers required testing levels, unit testing practices, integration testing guid
 
 Covers when documentation is required, documentation structure rules, naming conventions, and maintenance responsibilities.
 
-- [Home](Home) — wiki entry point and structure; supersedes the earlier Wiki Structure Review page
-- [Getting Started](Onboarding--Getting-Started) — onboarding doc, references setup and conventions
+- [Home](Home) - wiki entry point and structure; supersedes the earlier Wiki Structure Review page
+- [Getting Started](Onboarding--Getting-Started) - onboarding doc, references setup and conventions
 
 ---
 
@@ -76,7 +76,7 @@ Covers secure coding practices, dependency management, environment variable hand
 Covers required development tools, local environment setup expectations, recommended extensions/configurations, and development environment consistency.
 
 - [Hardware, Software & Development Tools](Onboarding--Hardware-Software-And-Dev-Tools)
-- [Getting Started](Onboarding--Getting-Started) — local setup and developer onboarding
+- [Getting Started](Onboarding--Getting-Started) - local setup and developer onboarding
 
 ---
 
@@ -85,7 +85,7 @@ Covers required development tools, local environment setup expectations, recomme
 Shared engineering values guiding all of the above: maintainability, scalability, simplicity, automation, continuous improvement.
 
 > [!NOTE]
-> No dedicated wiki page exists for this yet — content to be authored directly in this module rather than linked, since it's a values statement rather than a process doc.
+> No dedicated wiki page exists for this yet - content to be authored directly in this module rather than linked, since it's a values statement rather than a process doc.
 
 ---
 
@@ -93,7 +93,7 @@ Shared engineering values guiding all of the above: maintainability, scalability
 
 - Which standards above are **mandatory** vs. **recommended**? (to be decided by engineering stakeholders)
 - Who owns future updates and approvals to this module once created?
-- Coding Standards and Security & Quality Standards currently have no home — need new wiki pages, not just links.
+- Coding Standards and Security & Quality Standards currently have no home - need new wiki pages, not just links.
 
 ---
 

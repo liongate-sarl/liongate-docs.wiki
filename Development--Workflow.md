@@ -1,4 +1,4 @@
-# 01 — Development Workflow (Operational State Machine)
+# 01 - Development Workflow (Operational State Machine)
 
 ---
 
@@ -39,7 +39,7 @@ No work enters development or production without passing defined quality gates.
 
 ### 2.4 Flexibility with Governance
 
-Processes and templates can evolve—but must be **agreed upon and standardized per use case**.
+Processes and templates can evolve-but must be **agreed upon and standardized per use case**.
 
 ---
 
@@ -319,19 +319,19 @@ An issue is Done only if:
 
 ## 6. Lifecycle Governance Rules
 
-### Rule 1 — Status Reflects Reality
+### Rule 1 - Status Reflects Reality
 
 Statuses must always represent actual work state.
 
 ---
 
-### Rule 2 — Controlled Transitions
+### Rule 2 - Controlled Transitions
 
 Work should follow the lifecycle sequentially unless justified.
 
 ---
 
-### Rule 3 — Feedback Loops Are Mandatory
+### Rule 3 - Feedback Loops Are Mandatory
 
 - Code Review ↔ Changes Requested
 - QA Testing ↔ Bug Fixing
@@ -340,7 +340,7 @@ These loops ensure quality.
 
 ---
 
-### Rule 4 — No Premature Completion
+### Rule 4 - No Premature Completion
 
 - ✔ Done = Technical completion
 - ✅ Approved = Business completion
@@ -349,7 +349,7 @@ Both are required.
 
 ---
 
-### Rule 5 — No Work Without Readiness
+### Rule 5 - No Work Without Readiness
 
 No issue enters development without meeting DoR.
 

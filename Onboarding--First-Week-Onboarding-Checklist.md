@@ -4,7 +4,7 @@
 
 This page provides new team members with a structured roadmap for their first five days.
 
-It gives the new joiner a clear, day-by-day plan — including small starter tasks and a buddy assignment — so they ramp up quickly, know what is expected each day, and have a faster, more consistent path to their first contribution.
+It gives the new joiner a clear, day-by-day plan - including small starter tasks and a buddy assignment - so they ramp up quickly, know what is expected each day, and have a faster, more consistent path to their first contribution.
 
 ---
 
@@ -37,13 +37,13 @@ Before the first week begins, ensure:
 
 ### 1. Five-Day Roadmap
 
-| Day   | Focus                              | Activities                                                                 |
-| ----- | ---------------------------------- | -------------------------------------------------------------------------- |
-| Day 1 | Setup & orientation                | Hardware, software, accounts, and communication tools set up; team intros. |
-| Day 2 | Local development environment      | Install dev tools, configure Git, clone repo, and verify the app runs.     |
-| Day 3 | Codebase & documentation           | Codebase walkthrough with buddy; review key documentation.                 |
-| Day 4 | First starter task                 | Pick up and work on a small starter task / starter PR.                      |
-| Day 5 | Review, feedback & next steps      | Review starter PR, gather feedback, and agree on next steps.               |
+| Day   | Focus                         | Activities                                                                 |
+| ----- | ----------------------------- | -------------------------------------------------------------------------- |
+| Day 1 | Setup & orientation           | Hardware, software, accounts, and communication tools set up; team intros. |
+| Day 2 | Local development environment | Install dev tools, configure Git, clone repo, and verify the app runs.     |
+| Day 3 | Codebase & documentation      | Codebase walkthrough with buddy; review key documentation.                 |
+| Day 4 | First starter task            | Pick up and work on a small starter task / starter PR.                     |
+| Day 5 | Review, feedback & next steps | Review starter PR, gather feedback, and agree on next steps.               |
 
 ### 2. Starter Tasks
 
@@ -83,15 +83,15 @@ Before the first week begins, ensure:
 
 The new joiner and their manager can track progress against this checklist:
 
-- [ ] Day 1 — Hardware, software, accounts, and communication tools set up
-- [ ] Day 1 — Introduced to the team and onboarding buddy
-- [ ] Day 2 — Local development environment set up and verified
-- [ ] Day 3 — Codebase walkthrough completed
-- [ ] Day 3 — Key documentation reviewed
-- [ ] Day 4 — Starter task picked up
-- [ ] Day 4 — Starter PR opened
-- [ ] Day 5 — Starter PR reviewed and feedback given
-- [ ] Day 5 — Next steps agreed
+- [ ] Day 1 - Hardware, software, accounts, and communication tools set up
+- [ ] Day 1 - Introduced to the team and onboarding buddy
+- [ ] Day 2 - Local development environment set up and verified
+- [ ] Day 3 - Codebase walkthrough completed
+- [ ] Day 3 - Key documentation reviewed
+- [ ] Day 4 - Starter task picked up
+- [ ] Day 4 - Starter PR opened
+- [ ] Day 5 - Starter PR reviewed and feedback given
+- [ ] Day 5 - Next steps agreed
 
 ---
 
@@ -107,12 +107,12 @@ The new joiner and their manager can track progress against this checklist:
 
 ## Troubleshooting
 
-| Issue                                   | Possible Solution                                                        |
-| --------------------------------------- | ------------------------------------------------------------------------ |
-| Setup not complete by Day 1             | Escalate to the onboarding coordinator to finish preparation.            |
-| No starter task available               | Buddy/manager identifies a suitable small task before Day 4.             |
-| Buddy unavailable                       | Assign a backup buddy to maintain check-ins.                             |
-| Plan doesn't fit the role               | Adjust activities with the manager for the joiner's role/seniority.      |
+| Issue                       | Possible Solution                                                   |
+| --------------------------- | ------------------------------------------------------------------- |
+| Setup not complete by Day 1 | Escalate to the onboarding coordinator to finish preparation.       |
+| No starter task available   | Buddy/manager identifies a suitable small task before Day 4.        |
+| Buddy unavailable           | Assign a backup buddy to maintain check-ins.                        |
+| Plan doesn't fit the role   | Adjust activities with the manager for the joiner's role/seniority. |
 
 ---
 

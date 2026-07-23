@@ -52,9 +52,9 @@ Branch names must be consistent, ticket-traceable, and machine-parseable.
 <type>/<TICKET-ID>-<short-description>
 ```
 
-- **type** — one of `feature`, `fix`, `release`, `hotfix`
-- **TICKET-ID** — the ticket the branch implements, so board automation and PM tooling can link branch → ticket
-- **short-description** — lowercase, hyphen-separated, brief
+- **type** - one of `feature`, `fix`, `release`, `hotfix`
+- **TICKET-ID** - the ticket the branch implements, so board automation and PM tooling can link branch → ticket
+- **short-description** - lowercase, hyphen-separated, brief
 
 **Examples:**
 
@@ -66,7 +66,7 @@ release/2026.08.0
 ```
 
 > [!NOTE]
-> A branch with no ticket ID is a signal the work doesn't have an issue yet — see [Development Workflow §3.1](Development--Workflow).
+> A branch with no ticket ID is a signal the work doesn't have an issue yet - see [Development Workflow §3.1](Development--Workflow).
 
 ---
 
@@ -78,9 +78,9 @@ release/2026.08.0
 
 **Procedure:**
 
-1. **Create from** — feature/fix branches are cut from `develop`; hotfix branches are cut from `main`
-2. **Merge to** — feature/fix branches merge back into `develop`; hotfix branches merge into both `main` and `develop`; release branches merge into `main` (and are back-merged into `develop`)
-3. **Remove when** — a branch is deleted immediately after its Pull Request is merged; long-lived local copies are not kept
+1. **Create from** - feature/fix branches are cut from `develop`; hotfix branches are cut from `main`
+2. **Merge to** - feature/fix branches merge back into `develop`; hotfix branches merge into both `main` and `develop`; release branches merge into `main` (and are back-merged into `develop`)
+3. **Remove when** - a branch is deleted immediately after its Pull Request is merged; long-lived local copies are not kept
 
 **Result:** no branch outlives the work it represents, and history stays traceable from ticket → branch → PR → merge commit.
 
@@ -88,7 +88,7 @@ release/2026.08.0
 
 ## 5. Pull Request & Review Process
 
-- All changes reach a protected branch through a Pull Request — no direct pushes
+- All changes reach a protected branch through a Pull Request - no direct pushes
 - PR description follows the standard PR template, including the `Closes #<issue-number>` line so the board's Code Review automation triggers correctly
 - At least one approval is required before merge
 - Reviewers check code quality, adherence to [Coding Standards](Development--Code-Style-And-Formatting) (once published), and Acceptance Criteria from the linked ticket
@@ -109,7 +109,7 @@ All Pull Requests must be opened using this template.
 ## 6. Quality & Repository Standards
 
 - **Required checks before merge:** CI must pass (lint, test, build) before a PR is mergeable
-- **Merge practice:** squash noisy WIP commits before merging where the workflow allows it, so `develop`/`main` history reads cleanly — see [Commit Message Guidelines](Commit-Message-Guide)
+- **Merge practice:** squash noisy WIP commits before merging where the workflow allows it, so `develop`/`main` history reads cleanly - see [Commit Message Guidelines](Commit-Message-Guide)
 - **Branch cleanup:** merged branches are deleted from the remote immediately; stale unmerged branches are reviewed and pruned periodically
 
 ---
@@ -118,10 +118,10 @@ All Pull Requests must be opened using this template.
 
 Following this strategy improves:
 
-- **Collaboration** — clear ownership per branch, no stepping on others' work
-- **Code quality** — nothing reaches a protected branch without review and passing checks
-- **Production stability** — `main` is always deployable; hotfixes have a defined, fast path
-- **Repository maintainability** — no accumulation of stale or ambiguously-named branches
+- **Collaboration** - clear ownership per branch, no stepping on others' work
+- **Code quality** - nothing reaches a protected branch without review and passing checks
+- **Production stability** - `main` is always deployable; hotfixes have a defined, fast path
+- **Repository maintainability** - no accumulation of stale or ambiguously-named branches
 
 ---
 

@@ -42,14 +42,14 @@ Before setting up a new joiner's environment, the onboarding coordinator should 
 
 Every new team member is issued the following standard equipment on day one:
 
-| Item                        | Provided | Notes                                    |
-| --------------------------- | :------: | ---------------------------------------- |
-| Laptop + power supply       |   Yes    | Primary work device                      |
-| External screen/screens     |   Yes    | One or more (quantity to be confirmed)   |
-| Mouse                       |   Yes    |                                          |
-| Keyboard                    |   Yes    |                                          |
-| Headset                     |   Yes    | For calls and meetings                   |
-| Additional equipment        | As needed | Role-specific items (confirm with coordinator) |
+| Item                    | Provided  | Notes                                          |
+| ----------------------- | :-------: | ---------------------------------------------- |
+| Laptop + power supply   |    Yes    | Primary work device                            |
+| External screen/screens |    Yes    | One or more (quantity to be confirmed)         |
+| Mouse                   |    Yes    |                                                |
+| Keyboard                |    Yes    |                                                |
+| Headset                 |    Yes    | For calls and meetings                         |
+| Additional equipment    | As needed | Role-specific items (confirm with coordinator) |
 
 ### 2. Network / Connectivity
 
@@ -105,18 +105,18 @@ Some accounts (e.g. MS365) must be prepared **in advance** because they take tim
 | UID       | Identity / VPN access            |        Yes         |
 | Bitwarden | Password manager                 |                    |
 | GitHub    | Source control                   |                    |
-| Other     | Additional work-related accounts | As required        |
+| Other     | Additional work-related accounts |    As required     |
 
 #### 6.2 Software to Install
 
-| Software                | Purpose               | Depends on           |
-| ----------------------- | --------------------- | -------------------- |
-| MS365 Office            | Productivity suite    | MS365 account        |
-| UID Enterprise (VPN)    | Secure network access | UID account          |
-| Bitwarden               | Password manager      | VPN access           |
-| Signal                  | Secure messaging      | —                    |
-| Thunderbird             | Email client          | MS365 account        |
-| Other                   | Required work apps    | As required          |
+| Software             | Purpose               | Depends on    |
+| -------------------- | --------------------- | ------------- |
+| MS365 Office         | Productivity suite    | MS365 account |
+| UID Enterprise (VPN) | Secure network access | UID account   |
+| Bitwarden            | Password manager      | VPN access    |
+| Signal               | Secure messaging      | -             |
+| Thunderbird          | Email client          | MS365 account |
+| Other                | Required work apps    | As required   |
 
 #### 6.3 Pre-Setup Steps (Before Onboarding Day)
 
@@ -137,13 +137,13 @@ These must be completed **before** the new joiner's first day:
 
 Because some tools depend on others, follow this order:
 
-1. **MS365** — log in with the pre-created account; set up Office and email.
-2. **UID Enterprise (VPN)** — install and connect using the UID account.
-3. **Bitwarden** — install and log in (requires VPN access).
-4. **GitHub** — log in and confirm repository access.
-5. **Odoo** — log in to the business platform.
-6. **Signal** — install and register for secure messaging.
-7. **Thunderbird** — install and configure with the MS365 email account.
+1. **MS365** - log in with the pre-created account; set up Office and email.
+2. **UID Enterprise (VPN)** - install and connect using the UID account.
+3. **Bitwarden** - install and log in (requires VPN access).
+4. **GitHub** - log in and confirm repository access.
+5. **Odoo** - log in to the business platform.
+6. **Signal** - install and register for secure messaging.
+7. **Thunderbird** - install and configure with the MS365 email account.
 8. Install any other required work applications.
 
 #### 6.6 Two-Factor Authentication (2FA)
@@ -185,14 +185,14 @@ This section defines the development environment, tools, and access required for
 
 #### 7.1 Development Tools to Install
 
-| Tool                          | Purpose                          |
-| ----------------------------- | -------------------------------- |
-| Code editor / IDE (VS Code / Cursor) | Writing and editing code   |
-| Git                           | Version control                  |
-| AI development agent          | AI coding assistant              |
-| Container tooling (Docker / Docker Compose) | Local containers   |
-| Language runtimes / package managers | Per-project requirements  |
-| Other                         | Any other required dev tools     |
+| Tool                                        | Purpose                      |
+| ------------------------------------------- | ---------------------------- |
+| Code editor / IDE (VS Code / Cursor)        | Writing and editing code     |
+| Git                                         | Version control              |
+| AI development agent                        | AI coding assistant          |
+| Container tooling (Docker / Docker Compose) | Local containers             |
+| Language runtimes / package managers        | Per-project requirements     |
+| Other                                       | Any other required dev tools |
 
 > **Open points:** Confirm the standard code editor / IDE, the AI development agent (tool/provider), and the required language runtimes and versions per project.
 
@@ -269,17 +269,17 @@ Use this checklist for each new developer:
 
 ## Troubleshooting
 
-| Issue                                | Possible Solution                                                        |
-| ------------------------------------ | ------------------------------------------------------------------------ |
-| Equipment missing on day one         | Contact the onboarding coordinator to complete the standard set.         |
-| Starlink connectivity unavailable    | Verify the network setup and escalate to the responsible coordinator.    |
-| Uncertain which items apply to role  | Confirm role-specific equipment with the onboarding coordinator.         |
-| Returned equipment mismatch          | Cross-check returned items against the original handover checklist.      |
-| MS365 account not active on day one  | Ensure it is created in advance; escalate to the onboarding coordinator. |
-| Bitwarden won't sign in              | Confirm VPN (UID Enterprise) is connected first.                         |
-| Cannot access GitHub / Odoo          | Verify the account was created and 2FA is set up correctly.              |
-| Cannot clone / push to repository    | Confirm GitHub repo access, permissions, and SSH/HTTPS setup.            |
-| Local environment won't run          | Check tool versions and follow the per-project Local Development Setup.  |
+| Issue                               | Possible Solution                                                        |
+| ----------------------------------- | ------------------------------------------------------------------------ |
+| Equipment missing on day one        | Contact the onboarding coordinator to complete the standard set.         |
+| Starlink connectivity unavailable   | Verify the network setup and escalate to the responsible coordinator.    |
+| Uncertain which items apply to role | Confirm role-specific equipment with the onboarding coordinator.         |
+| Returned equipment mismatch         | Cross-check returned items against the original handover checklist.      |
+| MS365 account not active on day one | Ensure it is created in advance; escalate to the onboarding coordinator. |
+| Bitwarden won't sign in             | Confirm VPN (UID Enterprise) is connected first.                         |
+| Cannot access GitHub / Odoo         | Verify the account was created and 2FA is set up correctly.              |
+| Cannot clone / push to repository   | Confirm GitHub repo access, permissions, and SSH/HTTPS setup.            |
+| Local environment won't run         | Check tool versions and follow the per-project Local Development Setup.  |
 
 ---
 
