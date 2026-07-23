@@ -64,9 +64,9 @@ Before using the team's communication channels, ensure:
 
 ### 4. Who to Contact for Help
 
-- **Onboarding buddy / mentor** — first point of contact for day-to-day questions.
-- **Onboarding coordinator** — setup, equipment, accounts, and access issues.
-- **Team lead / manager** — role, priorities, and escalations.
+- **Onboarding buddy / mentor:** first point of contact for day-to-day questions.
+- **Onboarding coordinator:** setup, equipment, accounts, and access issues.
+- **Team lead / manager:** role, priorities, and escalations.
 
 > **Open point:** Confirm the primary contacts for new joiners.
 
