@@ -360,10 +360,11 @@ Developers should verify that the project runs successfully before making change
 
 # 7. Current Page Inventory & Findings
 
-| Page          | Status  | Finding                                                | Recommendation |
-| ------------- | ------- | ------------------------------------------------------ | -------------- |
-| `Home.md`     | Current | Contains project introduction, purpose, and navigation | Keep           |
-| `_Sidebar.md` | Current | Main table of contents                            |
+| Page                      | Status  | Finding                                             | Recommendation |
+| ------------------------- | ------- | --------------------------------------------------- | -------------- |
+| `Home.md`                 | Current | Structure, naming convention, and maintenance rules | Keep           |
+| `_Sidebar.md`             | Current | Main table of contents                              | Keep           |
+| `ProjectManagement--*.md` | Current | Project Management & Delivery module — 7 pages      | Keep           |
 
 ---
 

@@ -13,13 +13,15 @@
 
 ---
 
-## [Project Management & Delivery](ProjectManagement--Index)
+## [Project Management & Delivery](ProjectManagement--Project-Overview)
 
 - [Project Overview](ProjectManagement--Project-Overview)
 - [Roles & Responsibilities](ProjectManagement--Roles-And-Responsibilities)
-- [Meeting Cadence & Communication](ProjectManagement--Meeting-Cadence-And-Communication)
-- [Risk Management](ProjectManagement--Risk-Management)
-- [Roadmap & Planning](ProjectManagement--Roadmap-And-Planning)
+- [Work Intake & Prioritization](ProjectManagement--Work-Intake-And-Prioritization)
+- [Ticket Standards](ProjectManagement--Ticket-Standards)
+- [Sprint Process](ProjectManagement--Sprint-Process)
+- [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow)
+- [Tools & Reporting](ProjectManagement--Tools-And-Reporting)
 
 ---
 
