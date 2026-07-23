@@ -92,8 +92,6 @@ Read in this order. Each page assumes the one before it.
 
 ## Open Points
 
-- [ ] Risk management is not documented in this section. There is no risk register, escalation path, or delivery-risk review defined. Decide whether that belongs here or under operations.
-- [ ] Roadmap and longer-range planning are not covered here. Sprint Planning handles the next two weeks only; decide where the product-level roadmap lives.
 - [ ] Assign a named person to each role.
 
 ---

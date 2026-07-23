@@ -120,7 +120,7 @@ This is a deliberate choice for the team's current size, not an oversight. If st
 
 ## References
 
-- [Project Management & Delivery](ProjectManagement--Project-Overview)
+- [Project Overview](ProjectManagement--Project-Overview)
 - [Work Intake & Prioritization](ProjectManagement--Work-Intake-And-Prioritization)
 - [Ticket Standards](ProjectManagement--Ticket-Standards)
 - [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow)

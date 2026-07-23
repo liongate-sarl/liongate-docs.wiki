@@ -138,4 +138,4 @@ GitHub Projects is the current tool. A move to Jira or similar is possible as th
 - [Ticket Standards](ProjectManagement--Ticket-Standards)
 - [Work Intake & Prioritization](ProjectManagement--Work-Intake-And-Prioritization)
 - [Sprint Process](ProjectManagement--Sprint-Process)
-- [Project Management & Delivery](ProjectManagement--Project-Overview)
+- [Project Overview](ProjectManagement--Project-Overview)

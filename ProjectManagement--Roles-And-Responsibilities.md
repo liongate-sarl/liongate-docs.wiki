@@ -84,7 +84,7 @@ Release approval is the one activity requiring two roles to act: the Tech Lead i
 
 ## References
 
-- [Project Management & Delivery](ProjectManagement--Project-Overview)
+- [Project Overview](ProjectManagement--Project-Overview)
 - [Sprint Process](ProjectManagement--Sprint-Process)
 - [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow)
 - [Ticket Standards](ProjectManagement--Ticket-Standards)
