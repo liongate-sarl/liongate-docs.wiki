@@ -14,7 +14,7 @@ It exists to prevent the problems that come from inconsistent Git practices as t
 - Risk of unstable code reaching production
 - Difficult repository maintenance
 
-This guide is part of the [Development & Engineering Standards](Development--Index) module.
+This guide is part of the [Development & Engineering Standards](./Development-Engineering-Standards.md) module.
 
 **Out of scope:** Git command reference documentation, Git installation instructions, repository-specific CI/CD configuration.
 
@@ -66,7 +66,7 @@ release/2026.08.0
 ```
 
 > [!NOTE]
-> A branch with no ticket ID is a signal the work doesn't have an issue yet — see [Development Workflow §3.1](Development--Workflow).
+> A branch with no ticket ID is a signal the work doesn't have an issue yet — see [Development Workflow §3.1](./Development-Workflow.md).
 
 ---
 
@@ -91,15 +91,25 @@ release/2026.08.0
 - All changes reach a protected branch through a Pull Request — no direct pushes
 - PR description follows the standard PR template, including the `Closes #<issue-number>` line so the board's Code Review automation triggers correctly
 - At least one approval is required before merge
-- Reviewers check code quality, adherence to [Coding Standards](Development--Code-Style-And-Formatting) (once published), and Acceptance Criteria from the linked ticket
-- Reviewer feedback loops back through **Changes Requested** per the [Development Workflow](Development--Workflow) lifecycle
+- Reviewers check code quality, adherence to [Coding Standards](./Development-Engineering-Standards.md#2-coding-standards) (once published), and Acceptance Criteria from the linked ticket
+- Reviewer feedback loops back through **Changes Requested** per the [Development Workflow](./Development-Workflow.md) lifecycle
+
+### PR Template Summary
+
+Every Pull Request is opened using the standard PR template, which requires: a Summary of what the PR does and why; the Related Ticket (`Closes #<issue-number>`); Type of Change (feat/fix/docs/style/refactor/perf/test/devops/chore/revert); a bullet list of Changes Made; Screenshots/Evidence (required for UI/UX tickets, before/after Lighthouse scores for performance/accessibility tickets); How to Test steps for the reviewer; Additional Notes on tradeoffs or follow-ups; and a Checklist confirming the ticket ID, `Closes #` line, Acceptance Criteria, tests, CI status, and scope are all accounted for before merge.
+
+The full template is maintained as its own standalone document:
+
+📄 **[Pull Request Template](./PULL_REQUEST_TEMPLATE.md)**
+
+All Pull Requests must be opened using this template.
 
 ---
 
 ## 6. Quality & Repository Standards
 
 - **Required checks before merge:** CI must pass (lint, test, build) before a PR is mergeable
-- **Merge practice:** squash noisy WIP commits before merging where the workflow allows it, so `develop`/`main` history reads cleanly — see [Commit Message Guidelines](Commit-Message-Guide)
+- **Merge practice:** squash noisy WIP commits before merging where the workflow allows it, so `develop`/`main` history reads cleanly — see [Commit Message Guidelines](./COMMIT_MESSSAGE_TEMPLATE.md)
 - **Branch cleanup:** merged branches are deleted from the remote immediately; stale unmerged branches are reviewed and pruned periodically
 
 ---
@@ -131,4 +141,4 @@ Following this strategy improves:
 - [ ] Pull Request and review requirements documented
 - [ ] Quality checks and merge rules defined
 - [ ] Repository cleanup practices documented
-- [ ] Guide linked under [Development & Engineering Standards](Development--Index)
+- [ ] Guide linked under [Development & Engineering Standards](./Development-Engineering-Standards.md)
