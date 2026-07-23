@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Describe how a sprint runs — the two-week cadence, each ceremony's goal and outputs, and how a release leaves the sprint — so every sprint follows the same rhythm.
+Describe how a sprint runs: the two-week cadence, each ceremony's goal and outputs, and how a release leaves the sprint, so every sprint follows the same rhythm.
 
 ---
 
@@ -16,9 +16,9 @@ The team runs **two-week sprints**. Each one follows the same cadence:
 | [Backlog Grooming](#backlog-grooming) | Day before sprint end | _TBD_ | PM |
 | [Sprint Planning](#sprint-planning) | Sprint boundary | _TBD_ | PM |
 | [Sprint Retrospective](#sprint-retrospective) | End of sprint | _TBD_ | PM / rotating |
-| [Release](#release) | Sprint boundary | — | Tech Lead + QA |
+| [Release](#release) | Sprint boundary | n/a | Tech Lead + QA |
 
-A sprint is 80 hours per person, of which at most 60 are committed to planned work — see [Capacity](#capacity).
+A sprint is 80 hours per person, of which at most 60 are committed to planned work. See [Capacity](#capacity).
 
 ---
 
@@ -26,7 +26,7 @@ A sprint is 80 hours per person, of which at most 60 are committed to planned wo
 
 - **When:** every working day, 08:45–09:00 (15 minutes).
 - **Goal:** synchronise the team and surface blockers early.
-- **Format:** each member answers three questions — what did I do since yesterday, what will I do today, and what is blocking me. Anything needing discussion is taken offline with the people involved, so the stand-up stays inside its timebox.
+- **Format:** each member answers three questions: what did I do since yesterday, what will I do today, and what is blocking me. Anything needing discussion is taken offline with the people involved, so the stand-up stays inside its timebox.
 
 Items carrying `blocked` or `needs-info` are raised here.
 
@@ -38,7 +38,7 @@ This is a team synchronisation point, not a status report to management.
 
 - **When:** the day before the sprint ends.
 - **Goal:** get the top of the backlog ready to be planned.
-- **Activities:** clarify requirements and acceptance criteria, break down items that are too large, and estimate — until they meet the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready).
+- **Activities:** clarify requirements and acceptance criteria, break down items that are too large, and estimate, until they meet the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready).
 - **Output:** groomed, estimated items moved from `Backlog` to `Ready`.
 
 Grooming is the qualification step of the [workflow](ProjectManagement--Ticket-And-Issue-Workflow#phases). Nothing reaches a sprint without passing through it. Estimation practice is on [Work Intake & Prioritization](ProjectManagement--Work-Intake-And-Prioritization#estimation).
@@ -56,11 +56,11 @@ Grooming is the qualification step of the [workflow](ProjectManagement--Ticket-A
 
 ## Capacity
 
-A sprint is **80 hours** per person — ten working days at eight hours. No one is committed to all of it.
+A sprint is **80 hours** per person: ten working days at eight hours. No one is committed to all of it.
 
 **An assignee takes at most 60 hours of work in a sprint.**
 
-The remaining 20 hours is not slack. It is the code review, the ceremonies, the questions from other people, the support interruption, and the item that turns out harder than it looked. That work happens in every sprint whether or not the plan admits it, so the plan admits it.
+The remaining 20 hours covers code review, the ceremonies, questions from other people, support interruptions, and the item that turns out harder than it looked. That work lands in every sprint, so the plan leaves room for it.
 
 At planning, sum the [Estimate](ProjectManagement--Work-Intake-And-Prioritization#estimation) hours of everything assigned to each person:
 
@@ -75,7 +75,7 @@ What this means in practice:
 
 - **A 13-point item (40 h) uses two thirds of someone's sprint.** It is the largest a single issue gets; one of those plus 20 hours of anything else is a full commitment. Anything bigger is split before planning.
 
-Capacity is enforced per assignee, not per column. How many items sit in a column is a symptom; what a person has committed to is the thing that can actually be decided.
+Capacity is enforced per assignee rather than per column. A column count only shows where work has piled up after the fact; what someone commits to at planning is the part we can actually decide.
 
 ---
 
@@ -114,7 +114,7 @@ This is a deliberate choice for the team's current size, not an oversight. If st
 - [ ] Confirm the timeboxes for grooming, planning, and the retrospective.
 - [ ] Confirm whether the retrospective facilitator rotates, and in what order.
 - [ ] Decide how retrospective actions are tracked so they are not lost between sprints.
-- [ ] Confirm the deployment window at the sprint boundary — same day as planning, or the day before.
+- [ ] Confirm the deployment window at the sprint boundary: same day as planning, or the day before.
 
 ---
 

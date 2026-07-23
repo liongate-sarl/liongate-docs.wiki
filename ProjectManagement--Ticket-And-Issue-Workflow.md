@@ -10,8 +10,8 @@ Define the lifecycle a ticket moves through, from the moment it is raised to the
 
 Work is tracked as **GitHub Issues** on a **GitHub Projects** board. Two layers describe where an issue is:
 
-- **Native GitHub state** — every issue is **Open** or **Closed**. A close is recorded as *completed* or *not planned*, and an issue can always be reopened.
-- **Workflow state** — the **board column** the issue sits in, which reflects where the work actually is.
+- **Native GitHub state**: every issue is **Open** or **Closed**. A close is recorded as *completed* or *not planned*, and an issue can always be reopened.
+- **Workflow state**: the **board column** the issue sits in, which reflects where the work actually is.
 
 The board columns are the lifecycle. What a ticket must contain, and the quality gates at each end, are on [Ticket Standards](ProjectManagement--Ticket-Standards).
 
@@ -35,7 +35,7 @@ Epic
 | --- | --- |
 | **Epic** | A body of work spanning several sprints. Groups Stories and gives progress a place to roll up to. |
 | **Story** | A user-facing requirement that can be completed within one sprint. |
-| **Executable issue** | The unit someone actually picks up — Task, Bug, Spike, Chore, and the rest. |
+| **Executable issue** | The unit someone actually picks up: Task, Bug, Spike, Chore, and the rest. |
 
 An executable issue may hang directly off an Epic when a Story layer would add nothing. Every issue that is not an Epic should have a parent, otherwise Epic progress is incomplete.
 
@@ -56,7 +56,7 @@ Several types can plausibly fit one issue, so apply them in this order and stop 
 6. Otherwise, the nature of the work → **Feature** (new capability) · **Enhancement** (improve an existing one) · **UI / UX** · **Refactor** · **Technical Debt** · **Documentation** · **Test** · **DevOps** · **Integration** · **Chore**
 7. Nothing above fits → **Task**
 
-A slow page is a good example: it is a `Bug` if something regressed, but `Technical Debt` or `Enhancement` if it has always been slow. The rule decides it — rule 2 fires first only when something is actually broken.
+A slow page is a good example: it is a `Bug` if something regressed, but `Technical Debt` or `Enhancement` if it has always been slow. The rule decides it: rule 2 fires first only when something is actually broken.
 
 ---
 
@@ -79,7 +79,7 @@ A slow page is a good example: it is a `Bug` if something regressed, but `Techni
 
 **`Done` means deployed.** An item that is merged but not released sits in `Ready for Release`, not `Done`. See [Release](ProjectManagement--Sprint-Process#release) for what moves it.
 
-`Changes Requested` and `Bug Fixing` are rework loops, kept as their own columns rather than sending an item back to `In Progress`. Rework that is visible can be measured and reduced.
+`Changes Requested` and `Bug Fixing` are rework loops, kept as their own columns rather than sending an item back to `In Progress`. Keeping them separate means rework shows up in the metrics instead of hiding inside `In Progress`.
 
 Sprints are not columns. Which sprint an item belongs to is recorded in the **Iteration** field, set at [Sprint Planning](ProjectManagement--Sprint-Process#sprint-planning).
 
@@ -103,13 +103,13 @@ Qualification happens at [Backlog Grooming](ProjectManagement--Sprint-Process#ba
 
 ## How an issue moves
 
-1. **Raised** into `Inbox` — or `Ideas`, if it is a proposal rather than a request. See [Work Intake & Prioritization](ProjectManagement--Work-Intake-And-Prioritization).
-2. **Triaged** — the PM confirms it is valid and not a duplicate, then sets Type, Priority, Size, area labels, and parent Epic. Accepted work moves to `Backlog`.
-3. **Groomed** — clarified, broken down if too large, and estimated until it meets the Definition of Ready, then moved to `Ready`.
+1. **Raised** into `Inbox`, or `Ideas` if it is a proposal rather than a request. See [Work Intake & Prioritization](ProjectManagement--Work-Intake-And-Prioritization).
+2. **Triaged**: the PM confirms it is valid and not a duplicate, then sets Type, Priority, Size, area labels, and parent Epic. Accepted work moves to `Backlog`.
+3. **Groomed**: clarified, broken down if too large, and estimated until it meets the Definition of Ready, then moved to `Ready`.
 4. **Planned** into a sprint: the Iteration is set and the issue assigned, moving it to `In Progress`.
-5. **Implemented** — the developer opens a pull request referencing the issue, moving it to `Code Review`.
-6. **Reviewed** — approved and merged moves it to `QA Testing`; requested changes move it to `Changes Requested` and back again once addressed.
-7. **Verified** — QA checks it against the acceptance criteria. Passing moves it to `Ready for Release`; failing moves it to `Bug Fixing` and back through review once fixed.
+5. **Implemented**: the developer opens a pull request referencing the issue, moving it to `Code Review`.
+6. **Reviewed**: approved and merged moves it to `QA Testing`; requested changes move it to `Changes Requested` and back again once addressed.
+7. **Verified**: QA checks it against the acceptance criteria. Passing moves it to `Ready for Release`; failing moves it to `Bug Fixing` and back through review once fixed.
 8. **Released** at the sprint boundary, moving it to `Done`. The issue is closed when the deployment is confirmed.
 9. **Reopened** if a regression surfaces later.
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Define who does what in delivery — the roles, their responsibilities, and their decision rights — so ownership is clear and nothing falls between the cracks.
+Define who does what in delivery: the roles, their responsibilities, and their decision rights, so ownership is clear and nothing falls between the cracks.
 
 ---
 
@@ -20,7 +20,7 @@ This page is about **delivery activities**. Ownership of services, repositories,
 
 Owns the backlog and priorities. Runs triage and sprint planning, maintains and orders the backlog, manages stakeholder communication, tracks delivery, removes non-technical blockers, and reports on progress.
 
-There is no separate Product Owner. The PM covers that scope — deciding what gets built and in what order.
+There is no separate Product Owner. The PM covers that scope, deciding what gets built and in what order.
 
 ### Tech Lead
 
@@ -28,7 +28,7 @@ Owns technical direction and quality. Guides architecture and design decisions, 
 
 ### Reviewer
 
-Reviews a specific pull request. This is a hat, not a headcount — any developer or the Tech Lead wears it for a given change, and never for their own. The reviewer decides whether a change is approved, or sent back to `Changes Requested` with what needs fixing.
+Reviews a specific pull request. This is a hat, not a headcount. Any developer or the Tech Lead wears it for a given change, and never for their own. The reviewer decides whether a change is approved, or sent back to `Changes Requested` with what needs fixing.
 
 ### QA
 
@@ -44,7 +44,7 @@ Build the work. Pick up ready tickets, implement to the acceptance criteria, wri
 
 There is no Release Manager. Releasing takes **two people**: the Tech Lead confirms technical readiness, and QA confirms every item in the milestone passed verification. Neither releases alone.
 
-This splits the decision without inventing a role, and it means a release is never waiting on one person's availability. The trigger is the sprint boundary, not anyone's judgement about whether it is time — see [Release](ProjectManagement--Sprint-Process#release).
+This splits the decision without inventing a role, and it means a release is never waiting on one person's availability. The trigger is the sprint boundary, not anyone's judgement about whether it is time. See [Release](ProjectManagement--Sprint-Process#release).
 
 ---
 
@@ -88,4 +88,4 @@ Release approval is the one activity requiring two roles to act: the Tech Lead i
 - [Sprint Process](ProjectManagement--Sprint-Process)
 - [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow)
 - [Ticket Standards](ProjectManagement--Ticket-Standards)
-- [Team Structure & RACI Matrix](Onboarding--Team-Structure-And-RACI-Matrix) — service and repository ownership
+- [Team Structure & RACI Matrix](Onboarding--Team-Structure-And-RACI-Matrix): service and repository ownership

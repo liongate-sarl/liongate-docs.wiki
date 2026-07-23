@@ -8,23 +8,23 @@ Explain how the LionGate team plans, tracks, and delivers work, so any team memb
 
 ## Overview
 
-This section documents how the team organises and delivers its work — the methodology, the sprint rhythm, the ceremonies, the roles, and the path a piece of work takes from request to done. It is written for LionGate engineers and is the source of truth for how we work here.
+This section documents how the team organises and delivers its work: the methodology, the ceremonies, the roles, and the path a piece of work takes from request to done. Written for LionGate engineers, it is the source of truth for how we work here.
 
-Start on this page for the shape of the process, then follow the links into each page for the detail.
+Start here, then follow the links for detail.
 
 ---
 
 ## Methodology
 
-LionGate runs **Scrum** — iterative delivery built around fixed-length sprints, a prioritised backlog, and a small set of recurring ceremonies that keep the team aligned.
+LionGate runs **Scrum**: work is delivered in fixed-length sprints from a prioritised backlog, and the team adjusts both its plan and its process at the end of each one.
 
 In practice:
 
-- Work is delivered in **two-week sprints**.
-- Work is pulled from a **prioritised backlog** managed in GitHub Projects.
-- The team **inspects and adapts** its plan and its process at the end of every sprint.
+- Sprints are two weeks.
+- The backlog lives in GitHub Projects, ordered by the PM.
+- Every sprint ends with a retrospective that can change how the next one runs.
 
-We follow Scrum pragmatically rather than dogmatically. The goal is predictable delivery and a tight feedback loop, not ceremony for its own sake.
+We follow it pragmatically. A ceremony that stops earning its time gets changed at a retrospective rather than endured.
 
 ---
 
@@ -35,10 +35,9 @@ Each sprint runs for two weeks around these ceremonies:
 | Ceremony | When | Timebox |
 | --- | --- | --- |
 | **Daily Stand-up** | Every working day, 08:45–09:00 | 15 min |
-| **Backlog Grooming** | Day before sprint end | — |
-| **Sprint Planning** | Sprint boundary | — |
-| **Sprint Retrospective** | End of sprint | — |
-
+| **Backlog Grooming** | Day before sprint end | _TBD_ |
+| **Sprint Planning** | Sprint boundary | _TBD_ |
+| **Sprint Retrospective** | End of sprint | _TBD_ |
 
 Work ships on the sprint boundary, every fortnight. The Tech Lead and QA approve it together; there is no separate release manager and no Sprint Review. Agendas, facilitators, and the inputs and outputs of each ceremony are on [Sprint Process](ProjectManagement--Sprint-Process).
 
@@ -50,7 +49,7 @@ Work ships on the sprint boundary, every fortnight. The Tech Lead and QA approve
 | --- | --- |
 | **Project Manager (PM)** | Owns priorities, the backlog, and stakeholder communication. |
 | **Tech Lead** | Owns technical direction and quality. |
-| **Reviewer** | Reviews a given pull request — a hat any developer or the Tech Lead wears. |
+| **Reviewer** | Reviews a given pull request. A hat any developer or the Tech Lead wears. |
 | **QA** | Owns verification against the Definition of Done. |
 | **Developers** | Build the work, from a ready ticket to a reviewed, tested change. |
 
@@ -70,15 +69,15 @@ Every piece of work passes through five phases, tracked as columns on the board:
 | **Quality Assurance** | QA | It is verified against its acceptance criteria |
 | **Release** | Tech Lead + QA | It ships at the sprint boundary and reaches the [Definition of Done](ProjectManagement--Ticket-Standards#definition-of-done) |
 
-**Done means deployed.** Work that is merged and verified but not yet released is not finished — it waits in `Ready for Release`. The twelve columns behind these phases are on [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow).
+**Done means deployed.** Work that is merged and verified but not yet released is not finished; it waits in `Ready for Release`. The twelve columns behind these phases are on [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow).
 
-**GitHub Projects** is the system of record throughout — the backlog, the board, and the issue lifecycle all live there.
+**GitHub Projects** is the system of record throughout. The backlog, the board, and the issue lifecycle all live there.
 
 ---
 
 ## Section pages
 
-Read in this order — each page assumes the one before it:
+Read in this order. Each page assumes the one before it.
 
 | # | Page | Covers |
 | --- | --- | --- |
@@ -93,7 +92,7 @@ Read in this order — each page assumes the one before it:
 
 ## Open Points
 
-- [ ] Risk management is not documented in this section. There is no risk register, escalation path, or delivery-risk review defined — decide whether that belongs here or under operations.
+- [ ] Risk management is not documented in this section. There is no risk register, escalation path, or delivery-risk review defined. Decide whether that belongs here or under operations.
 - [ ] Roadmap and longer-range planning are not covered here. Sprint Planning handles the next two weeks only; decide where the product-level roadmap lives.
 - [ ] Assign a named person to each role.
 
@@ -101,5 +100,5 @@ Read in this order — each page assumes the one before it:
 
 ## References
 
-- [Development Workflow](Development--Workflow) — the git side of delivery: branches, commits, and pull requests
-- [Team Structure & RACI Matrix](Onboarding--Team-Structure-And-RACI-Matrix) — service and repository ownership
+- [Development Workflow](Development--Workflow): the git side of delivery, covering branches, commits, and pull requests
+- [Team Structure & RACI Matrix](Onboarding--Team-Structure-And-RACI-Matrix): service and repository ownership

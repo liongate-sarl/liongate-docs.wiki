@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Document the tools the team uses to plan and track work, define every field on the board, and describe what we measure — so tooling is applied consistently and delivery is visible.
+Document the tools the team uses to plan and track work, define every field on the board, and describe what we measure, so tooling is applied consistently and delivery is visible.
 
 ---
 
@@ -16,14 +16,14 @@ Document the tools the team uses to plan and track work, define every field on t
 
 The board holds:
 
-- **The backlog** — every issue, ordered by priority.
-- **The workflow** — the [twelve columns](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states) showing where each item is.
-- **Iterations** — the two-week sprints work is planned into. See [Sprint Process](ProjectManagement--Sprint-Process).
-- **Insights** — the charts behind the metrics below.
+- **The backlog**: every issue, ordered by priority.
+- **The workflow**: the [twelve columns](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states) showing where each item is.
+- **Iterations**: the two-week sprints work is planned into. See [Sprint Process](ProjectManagement--Sprint-Process).
+- **Insights**: the charts behind the metrics below.
 
 **The board holds issues, not pull requests.** A pull request links to the issue it implements; it does not get its own card. Tracking both counts one piece of work twice.
 
-Work in progress is limited **per assignee at Sprint Planning**, not per column — see [Capacity](ProjectManagement--Sprint-Process#capacity). A column count tells you where work has piled up; it cannot stop anyone taking on too much, because the limit has to apply at the moment the commitment is made.
+Work in progress is limited **per assignee at Sprint Planning**, not per column. See [Capacity](ProjectManagement--Sprint-Process#capacity). A column count tells you where work has piled up; it cannot stop anyone taking on too much, because the limit has to apply at the moment the commitment is made.
 
 ---
 
@@ -42,7 +42,7 @@ Each field has one job. Several of them look like they measure the same thing; t
 | **Type** | One of the configured types | Triage | PM | The nature of the work. See the [precedence rule](ProjectManagement--Ticket-And-Issue-Workflow#issue-type). |
 | **Priority** | Critical / High / Medium / Low | Triage | PM | Urgency and ordering. Not a measure of size. |
 | **Size** | XS / S / M / L / XL | Triage | PM + Tech Lead | A coarse first read, before anything has been refined. Lets an Epic or a quarter be sized without grooming every child issue. |
-| **Effort** | Story points — 1, 2, 3, 5, 8, 13 | Grooming | The team, together | Relative complexity. Drives velocity. |
+| **Effort** | Story points: 1, 2, 3, 5, 8, 13 | Grooming | The team, together | Relative complexity. Drives velocity. |
 | **Estimate** | Hours | Grooming | The team, together | The hours equivalent of Effort. **The field the [capacity check](ProjectManagement--Sprint-Process#capacity) uses.** |
 | **Iteration** | Two-week sprint | Sprint Planning | PM | Which sprint the item belongs to. |
 | **Milestone** | `Release vX.Y` | Triage or planning | PM | Which release the item ships in. |
@@ -58,7 +58,7 @@ Size, Effort, and Estimate are **one sizing on three scales**, not three separat
 | **Effort** | How complex, relative to other work? | Velocity |
 | **Estimate** | How many hours? | The 60-hour capacity check at planning |
 
-Points are what a team can actually judge — nobody can intuit "eleven hours", but most people can tell that one job is roughly twice another. Hours are what a capacity rule needs. The [conversion table](ProjectManagement--Work-Intake-And-Prioritization#estimation) ties them together so they cannot drift: an Effort of 5 is always 15 hours and always Size M.
+Points are what a team can actually judge; nobody can intuit "eleven hours", but most people can tell that one job is roughly twice another. Hours are what a capacity rule needs. The [conversion table](ProjectManagement--Work-Intake-And-Prioritization#estimation) ties them together so they cannot drift: an Effort of 5 is always 15 hours and always Size M.
 
 Two rules keep this from decaying:
 
@@ -78,7 +78,7 @@ Labels carry what Type cannot: which part of the product the work touches, and w
 | **Area / domain** | `accessibility`, `branding`, `content`, `design-system`, `i18n`, `mobile`, `performance`, `seo`, `ui`, `ux` |
 | **Triage / state** | `blocked`, `needs-info`, `duplicate`, `invalid`, `question`, `wontfix`, `help wanted`, `good first issue` |
 
-`blocked` and `needs-info` follow the [blocked work rule](ProjectManagement--Ticket-And-Issue-Workflow#blocked-work) — label it, comment why, leave the card where it is.
+`blocked` and `needs-info` follow the [blocked work rule](ProjectManagement--Ticket-And-Issue-Workflow#blocked-work): label it, comment why, leave the card where it is.
 
 **Retired:** `bug`, `enhancement`, and `documentation` duplicate the Type field. Recording the same fact twice means the two eventually disagree, and neither can then be trusted for filtering or reporting.
 
@@ -107,9 +107,9 @@ How we use them:
 | **Cycle time** | How long an item takes from `In Progress` to `Done` | Column timestamps |
 | **Throughput** | Items completed per sprint | Count reaching `Done` |
 | **Release queue** | How much verified work is waiting to ship | Items in `Ready for Release` |
-| **Rework rate** | How often work comes back — a quality signal | Items entering `Changes Requested` or `Bug Fixing` |
+| **Rework rate** | How often work comes back, a quality signal | Items entering `Changes Requested` or `Bug Fixing` |
 
-Velocity is only meaningful once `Effort` is filled consistently. Until then, use **throughput** — a straight count of items — which needs no estimate to be trustworthy.
+Velocity is only meaningful once `Effort` is filled consistently. Until then, use **throughput**, a straight count of items, which needs no estimate to be trustworthy.
 
 A sprint that repeatedly finishes well under its committed hours means the 60-hour figure is too high for how this team actually works, and the [capacity](ProjectManagement--Sprint-Process#capacity) rule should be adjusted rather than quietly ignored.
 
@@ -127,7 +127,7 @@ GitHub Projects is the current tool. A move to Jira or similar is possible as th
 
 ## Open Points
 
-- [ ] Confirm the reporting cadence and audience — whether a stakeholder summary exists beyond the team.
+- [ ] Confirm the reporting cadence and audience: whether a stakeholder summary exists beyond the team.
 - [ ] Capture any other tools in regular use for planning or communication.
 
 ---
