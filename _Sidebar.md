@@ -1,4 +1,4 @@
-# LionGate Documentation
+# Table Of Content
 
 - [Home](Home)
 
