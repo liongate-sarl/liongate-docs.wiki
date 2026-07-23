@@ -2,25 +2,25 @@
 
 ## Purpose
 
-This page documents the standard structure, organization, and maintenance rules for the project documentation wiki.
+This page documents the standard structure, organization, and maintenance rules for the project documentation.
 
 The goal is to provide developers with a predictable documentation experience by defining:
 
-- How wiki pages should be named
+- How pages should be named
 - How documentation should be structured
 - How navigation should work
 - How developers can discover and contribute to documentation
-- How new wiki content should be added and maintained
+- How new content should be added and maintained
 
 ---
 
-# 1. Wiki Navigation Structure (Sidebar)
+# 1. Navigation Structure (Sidebar)
 
 ## Purpose of the Sidebar
 
-The wiki sidebar (`_Sidebar.md`) acts as the **Table of Contents (TOC)** for the entire documentation system.
+The sidebar (`_Sidebar.md`) acts as the **Table of Contents (TOC)** for the entire documentation system.
 
-It provides developers with a single entry point to access all available documentation pages without manually searching through the wiki.
+It provides developers with a single entry point to access all available documentation pages without manually searching through the documentation.
 
 The sidebar should always contain:
 
@@ -63,7 +63,7 @@ Developers should use the sidebar as the primary navigation system.
 
 The expected workflow is:
 
-1. Open the project wiki
+1. Open the project
 2. Start from the Home page
 3. Navigate through the sidebar modules
 4. Select the required documentation page
@@ -73,11 +73,11 @@ The sidebar eliminates the need to search manually for documentation pages and e
 
 ---
 
-# 2. Wiki Page Naming Convention
+# 2. Page Naming Convention
 
 ## Standard Format
 
-All wiki documents must follow this naming convention:
+All documents must follow this naming convention:
 
 ```
 ModuleName--Page-Name.md
@@ -124,9 +124,9 @@ Dev--Start.md
 
 ---
 
-# 3. Standard Wiki Document Structure
+# 3. Document Standard Structure
 
-Every wiki document should follow a consistent structure to improve readability.
+Every document should follow a consistent structure to improve readability.
 
 Recommended structure:
 
@@ -176,7 +176,7 @@ Provide links to related documentation pages.
 
 ---
 
-# 4. Creating New Wiki Pages
+# 4. Creating New Page
 
 When creating a new documentation page:
 
@@ -229,7 +229,7 @@ Every new page should contain:
 
 # 5. Adding Pages to the Sidebar
 
-A wiki page is not automatically accessible through navigation.
+A page is not automatically accessible through navigation.
 
 To make a new page available from the sidebar:
 
@@ -272,8 +272,8 @@ After:
 
 The sidebar link should:
 
-- Match the wiki file name
-- Use the wiki page name without `.md`
+- Match the file name
+- Use the page name without `.md`
 - Open correctly when clicked
 
 Example:
@@ -363,13 +363,13 @@ Developers should verify that the project runs successfully before making change
 | Page          | Status  | Finding                                                | Recommendation |
 | ------------- | ------- | ------------------------------------------------------ | -------------- |
 | `Home.md`     | Current | Contains project introduction, purpose, and navigation | Keep           |
-| `_Sidebar.md` | Current | Main wiki table of contents                            |
+| `_Sidebar.md` | Current | Main table of contents                            |
 
 ---
 
 # 8. Documentation Maintenance Rules
 
-To keep the wiki consistent:
+To keep the consistentency:
 
 - Every new page must follow the naming convention
 - Every page must be added to `_Sidebar.md`
@@ -391,7 +391,7 @@ To keep the wiki consistent:
 
 # 10. Definition of Done
 
-The wiki structure is considered complete when:
+The structure is considered complete when:
 
 - All pages follow `ModuleName--Page-Name.md`
 - Sidebar contains all active documentation pages
