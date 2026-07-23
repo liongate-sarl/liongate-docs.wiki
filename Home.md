@@ -1,4 +1,4 @@
-# LIONGATE Wiki Documentation Structure & Standards
+# LIONGATE Structure & Standards Documentation
 
 ## Purpose
 
