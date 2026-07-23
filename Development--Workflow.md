@@ -1,0 +1,400 @@
+# 01 — Development Workflow (Operational State Machine)
+
+---
+
+## 1. Purpose
+
+This document defines the **standard development workflow** for the engineering organization.
+
+It establishes how work moves from a **raw idea** to **validated production software**, ensuring:
+
+- Consistency across teams
+- Clear ownership and accountability
+- High-quality deliverables
+- Predictable delivery cycles
+
+This workflow acts as the **operational state machine** governing all engineering execution.
+
+---
+
+## 2. Core Principles
+
+### 2.1 Single Source of Truth
+
+Every unit of work must be tracked as a **structured issue**.
+
+---
+
+### 2.2 Explicit State Transitions
+
+Work progresses through clearly defined lifecycle stages with no ambiguity.
+
+---
+
+### 2.3 Quality-First Execution
+
+No work enters development or production without passing defined quality gates.
+
+---
+
+### 2.4 Flexibility with Governance
+
+Processes and templates can evolve—but must be **agreed upon and standardized per use case**.
+
+---
+
+### 2.5 Environment Consistency
+
+Development, staging, and production environments must behave consistently.
+
+---
+
+## 3. Issue Management Standard
+
+### 3.1 Role of an Issue
+
+An issue represents a **unit of work** and is the **authoritative reference** for:
+
+- Requirements
+- Technical scope
+- Implementation details
+- Validation criteria
+- Progress tracking
+
+No work should begin without a properly defined issue.
+
+---
+
+### 3.2 Issue Content Standard
+
+All issues should follow a **structured format** to ensure clarity and completeness.
+
+### Important
+
+The issue template is a **recommended baseline**, not a rigid constraint.
+
+- It **can be adapted** based on the type of work:
+  - Feature
+  - Bug
+  - Technical Task
+  - Spike / Research
+  - DevOps / Infrastructure
+
+- Any variation must:
+  - Be clearly defined
+  - Be documented
+  - Be **approved by the engineering team**
+
+Once approved, that version becomes the **standard template for that issue type**.
+
+### Objective
+
+This approach ensures:
+
+- Consistency across teams
+- Flexibility for different workflows
+- High-quality issue definition without slowing execution
+
+### Reference
+
+The full issue structure (Summary, User Story, Context, Acceptance Criteria, Technical Notes, Test Plan, Dependencies, Risks, Definition of Done, Attachments, etc.) is maintained as its own standalone document:
+
+📄 **[Issue Template](./ISSUE_TEMPLATE.md)**
+
+All new issues must be created from this template.
+
+---
+
+### 3.3 Commit Message Standard
+
+All commits across LIONGATE repositories must follow the organization's Conventional Commits format, with a ticket-reference footer (`Refs: TICKET-ID`) so every commit is traceable back to its issue on the board.
+
+The full format, commit type table, rules, and a worked example are maintained as their own standalone document:
+
+📄 **[Commit Message Guidelines](./COMMIT_MESSSAGE_TEMPLATE.md)**
+
+All commits must be authored according to this template.
+
+---
+
+## 4. Work Lifecycle (State Machine)
+
+All issues must progress through the following lifecycle:
+
+```text
+Ideas → Inbox → Triage → Backlog → 🎯 Ready → 👨‍💻 In Progress → 👥 Code Review → 🔄 Changes Requested → 🧪 QA Testing → 🐞 Bug Fixing → 🚢 Ready for Release → ✔ Done → ✅ Approved
+```
+
+---
+
+## 4.1 Ideas
+
+- **Owner:** Anyone
+- **Purpose:** Capture raw ideas or observations
+- **Characteristics:**
+  - Unstructured
+  - Not validated
+
+- **Exit Criteria:**
+  - Worth evaluating → Inbox
+
+---
+
+## 4.2 Inbox
+
+- **Owner:** Product / Tech Lead
+- **Purpose:** Central intake queue
+- **Activities:**
+  - Initial filtering
+  - Remove duplicates
+
+- **Exit Criteria:**
+  - Ready for evaluation → Triage
+
+---
+
+## 4.3 Triage
+
+- **Owner:** Product + Tech Lead
+- **Purpose:** Decide relevance and priority
+- **Activities:**
+  - Evaluate value and feasibility
+  - Classify type
+
+- **Exit Criteria:**
+  - Accepted → Backlog
+  - Rejected → Closed
+
+---
+
+## 4.4 Backlog
+
+- **Owner:** Product
+- **Purpose:** Prioritized pool of work
+- **Characteristics:**
+  - Not yet fully refined
+
+- **Exit Criteria:**
+  - Selected for refinement → Ready
+
+---
+
+## 4.5 🎯 Ready
+
+- **Owner:** Engineering
+- **Purpose:** Fully defined and ready for execution
+- **Requirements:**
+  - Clear acceptance criteria
+  - Defined scope
+  - Dependencies identified
+
+- **Exit Criteria:**
+  - Picked by developer
+
+---
+
+## 4.6 👨‍💻 In Progress
+
+- **Owner:** Developer
+- **Purpose:** Active implementation
+- **Activities:**
+  - Code development
+  - Unit testing
+
+- **Exit Criteria:**
+  - PR opened → Code Review
+
+---
+
+## 4.7 👥 Code Review
+
+- **Owner:** Reviewers
+- **Purpose:** Validate code quality
+- **Activities:**
+  - PR review
+  - CI checks
+
+- **Exit Criteria:**
+  - Approved → QA Testing
+  - Issues → Changes Requested
+
+---
+
+## 4.8 🔄 Changes Requested
+
+- **Owner:** Developer
+- **Purpose:** Address review feedback
+- **Exit Criteria:**
+  - Fixes applied → Code Review
+
+---
+
+## 4.9 🧪 QA Testing
+
+- **Owner:** QA / Product
+- **Purpose:** Validate behavior in staging
+- **Activities:**
+  - Functional testing
+  - E2E validation
+
+- **Exit Criteria:**
+  - Pass → Ready for Release
+  - Fail → Bug Fixing
+
+---
+
+## 4.10 🐞 Bug Fixing
+
+- **Owner:** Developer
+- **Purpose:** Fix defects identified in QA
+- **Exit Criteria:**
+  - Fix validated → QA Testing
+
+---
+
+## 4.11 🚢 Ready for Release
+
+- **Owner:** Engineering / DevOps
+- **Purpose:** Prepare production deployment
+- **Activities:**
+  - Final validation
+  - Release coordination
+
+- **Exit Criteria:**
+  - Deployment executed
+
+---
+
+## 4.12 ✔ Done
+
+- **Owner:** Engineering
+- **Purpose:** Technical completion (live in production)
+- **Activities:**
+  - Deployment verification
+  - Monitoring
+
+- **Exit Criteria:**
+  - Awaiting business validation
+
+---
+
+## 4.13 ✅ Approved
+
+- **Owner:** Product / Stakeholders
+- **Purpose:** Business validation
+- **Activities:**
+  - Confirm expected outcome delivered
+
+- **Exit Criteria:**
+  - Ticket officially closed
+
+---
+
+## 5. Quality Gates
+
+### 5.1 Definition of Ready (DoR)
+
+An issue is Ready only if:
+
+- Acceptance criteria clearly defined
+- Scope is unambiguous
+- Designs/mockups available (if applicable)
+- API contracts agreed
+- Dependencies identified
+
+---
+
+### 5.2 Definition of Done (DoD)
+
+An issue is Done only if:
+
+- Code merged
+- Tests pass
+- Security checks completed
+- Documentation updated
+- Validated in staging
+- Approved by QA/Product
+
+---
+
+## 6. Lifecycle Governance Rules
+
+### Rule 1 — Status Reflects Reality
+
+Statuses must always represent actual work state.
+
+---
+
+### Rule 2 — Controlled Transitions
+
+Work should follow the lifecycle sequentially unless justified.
+
+---
+
+### Rule 3 — Feedback Loops Are Mandatory
+
+- Code Review ↔ Changes Requested
+- QA Testing ↔ Bug Fixing
+
+These loops ensure quality.
+
+---
+
+### Rule 4 — No Premature Completion
+
+- ✔ Done = Technical completion
+- ✅ Approved = Business completion
+
+Both are required.
+
+---
+
+### Rule 5 — No Work Without Readiness
+
+No issue enters development without meeting DoR.
+
+---
+
+## 7. Local Development Standards
+
+### 7.1 Containerized Environments
+
+All projects must support:
+
+- Docker / Docker Compose / Dev Containers
+- One-command startup
+
+---
+
+### 7.2 Secrets Management
+
+- No secrets in Git
+- `.env.example` required
+- `.env` ignored
+- Use secure storage for real credentials
+
+---
+
+## 8. Outcomes
+
+Adopting this workflow ensures:
+
+- Predictable delivery
+- Clear communication across teams
+- Reduced technical debt
+- High production quality
+- Scalable engineering practices
+
+---
+
+## 9. Final Note
+
+This workflow is the **baseline operating system** for engineering.
+
+It defines:
+
+- How work is created
+- How it progresses
+- When it is considered complete
+
+Strict adherence is required to maintain consistency, quality, and scalability across the organization.

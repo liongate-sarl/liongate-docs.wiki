@@ -35,9 +35,8 @@
 
 ## [Development & Engineering Standards](Development--Index)
 
-- [Development Workflow](Development--Development-Workflow)
-- [Target Branching Strategy](Development--Target-Branching-Strategy)
-- [Current Branching Strategy](Development--Current-Branching-Strategy)
+- [Workflow](Development--Workflow)
+- [Branching Strategy](Development--Branching-Strategy)
 - [Testing Strategy](Development--Testing-Strategy)
 - [Code Style & Formatting](Development--Code-Style-And-Formatting)
 - [API Design Guidelines](Development--API-Design-Guidelines)
