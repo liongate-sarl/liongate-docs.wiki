@@ -125,10 +125,9 @@ Following this strategy improves:
 
 ---
 
-## 8. Risks & Open Points
+## 8. Risks
 
 - **Risk:** developers may not consistently follow the defined workflow → **Mitigation:** enforce branch protection rules and required PR approvals at the repository settings level, not just in documentation
 - **Risk:** the strategy may become outdated as team practices evolve → **Mitigation:** review and update this guide periodically, owned by Engineering
-- **Open Point:** should platform-specific rules (GitHub vs. GitLab) be documented separately from this platform-agnostic guide?
 
 ---
