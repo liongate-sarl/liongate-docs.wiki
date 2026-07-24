@@ -1,4 +1,4 @@
-# `Development--API-Design-Guidelines.md`
+# Development--API-Design-Guidelines
 
 > **Document Purpose:** Establishes company-wide architectural standards, URL design patterns, HTTP semantics, error contracts, and governance rules for all internal microservices, BFFs (Backend-for-Frontend), and external integration APIs across Next.js, Nuxt, and Odoo 18 Enterprise services.
 
