@@ -109,14 +109,14 @@ Some accounts (e.g. MS365) must be prepared **in advance** because they take tim
 
 #### 6.2 Software to Install
 
-| Software             | Purpose               | Depends on    |
-| -------------------- | --------------------- | ------------- |
-| MS365 Office         | Productivity suite    | MS365 account |
-| UID Enterprise (VPN) | Secure network access | UID account   |
-| Bitwarden            | Password manager      | VPN access    |
-| Signal               | Secure messaging      | -             |
-| Thunderbird          | Email client          | MS365 account |
-| Other                | Required work apps    | As required   |
+| Software                | Purpose               | Depends on           |
+| ----------------------- | --------------------- | -------------------- |
+| MS365 Office            | Productivity suite    | MS365 account        |
+| UID Enterprise (VPN)    | Secure network access | UID account          |
+| Bitwarden               | Password manager      | VPN access           |
+| Signal                  | Secure messaging      | None                 |
+| Thunderbird             | Email client          | MS365 account        |
+| Other                   | Required work apps    | As required          |
 
 #### 6.3 Pre-Setup Steps (Before Onboarding Day)
 
@@ -137,13 +137,13 @@ These must be completed **before** the new joiner's first day:
 
 Because some tools depend on others, follow this order:
 
-1. **MS365** - log in with the pre-created account; set up Office and email.
-2. **UID Enterprise (VPN)** - install and connect using the UID account.
-3. **Bitwarden** - install and log in (requires VPN access).
-4. **GitHub** - log in and confirm repository access.
-5. **Odoo** - log in to the business platform.
-6. **Signal** - install and register for secure messaging.
-7. **Thunderbird** - install and configure with the MS365 email account.
+1. **MS365:** log in with the pre-created account; set up Office and email.
+2. **UID Enterprise (VPN):** install and connect using the UID account.
+3. **Bitwarden:** install and log in (requires VPN access).
+4. **GitHub:** log in and confirm repository access.
+5. **Odoo:** log in to the business platform.
+6. **Signal:** install and register for secure messaging.
+7. **Thunderbird:** install and configure with the MS365 email account.
 8. Install any other required work applications.
 
 #### 6.6 Two-Factor Authentication (2FA)

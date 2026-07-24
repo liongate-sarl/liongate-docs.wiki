@@ -364,7 +364,7 @@ Developers should verify that the project runs successfully before making change
 | ------------------------- | ------- | --------------------------------------------------- | -------------- |
 | `Home.md`                 | Current | Structure, naming convention, and maintenance rules | Keep           |
 | `_Sidebar.md`             | Current | Main table of contents                              | Keep           |
-| `ProjectManagement--*.md` | Current | Project Management & Delivery module — 7 pages      | Keep           |
+| `ProjectManagement--*.md` | Current | Project Management & Delivery module: index + 7 pages | Keep           |
 
 ---
 

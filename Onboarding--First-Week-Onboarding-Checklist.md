@@ -4,7 +4,7 @@
 
 This page provides new team members with a structured roadmap for their first five days.
 
-It gives the new joiner a clear, day-by-day plan - including small starter tasks and a buddy assignment - so they ramp up quickly, know what is expected each day, and have a faster, more consistent path to their first contribution.
+It gives the new joiner a clear, day-by-day plan, including small starter tasks and a buddy assignment, so they ramp up quickly, know what is expected each day, and have a faster, more consistent path to their first contribution.
 
 ---
 
@@ -83,15 +83,15 @@ Before the first week begins, ensure:
 
 The new joiner and their manager can track progress against this checklist:
 
-- [ ] Day 1 - Hardware, software, accounts, and communication tools set up
-- [ ] Day 1 - Introduced to the team and onboarding buddy
-- [ ] Day 2 - Local development environment set up and verified
-- [ ] Day 3 - Codebase walkthrough completed
-- [ ] Day 3 - Key documentation reviewed
-- [ ] Day 4 - Starter task picked up
-- [ ] Day 4 - Starter PR opened
-- [ ] Day 5 - Starter PR reviewed and feedback given
-- [ ] Day 5 - Next steps agreed
+- [ ] Day 1: Hardware, software, accounts, and communication tools set up
+- [ ] Day 1: Introduced to the team and onboarding buddy
+- [ ] Day 2: Local development environment set up and verified
+- [ ] Day 3: Codebase walkthrough completed
+- [ ] Day 3: Key documentation reviewed
+- [ ] Day 4: Starter task picked up
+- [ ] Day 4: Starter PR opened
+- [ ] Day 5: Starter PR reviewed and feedback given
+- [ ] Day 5: Next steps agreed
 
 ---
 
