@@ -8,7 +8,7 @@
 
 # 1. Overview
 
-Modern engineering organizations require a complete, automated style and formatting system to ensure that every code contribution is consistent before it reaches review. Manual enforcement of style conventions does not scale — it consumes senior engineering time on decisions a machine can make deterministically, and it produces inconsistent outcomes across reviewers.
+Modern engineering organizations require a complete, automated style and formatting system to ensure that every code contribution is consistent before it reaches review. Manual enforcement of style conventions does not scale - it consumes senior engineering time on decisions a machine can make deterministically, and it produces inconsistent outcomes across reviewers.
 
 This standard establishes a single source of truth for:
 
@@ -158,7 +158,7 @@ Never:
 value == 10;
 ```
 
-Loose equality is a defect, not a style preference — it introduces coercion bugs that are expensive to trace.
+Loose equality is a defect, not a style preference - it introduces coercion bugs that are expensive to trace.
 
 ---
 
@@ -197,7 +197,7 @@ Required:
 const data: UserResponse = response;
 ```
 
-`any` is treated as an explicit, reviewable exception — not a default. Where it is unavoidable, it must be scoped as narrowly as possible and paired with a comment explaining why a proper type could not be derived.
+`any` is treated as an explicit, reviewable exception - not a default. Where it is unavoidable, it must be scoped as narrowly as possible and paired with a comment explaining why a proper type could not be derived.
 
 ---
 
@@ -215,7 +215,7 @@ Complexity limits exist to keep functions reviewable in isolation. A function th
 
 # 5. Automatic Formatting Enforcement
 
-Formatting is applied by tooling, not negotiated by humans. Developers do not manually debate spacing, quote style, indentation, or line breaks in review — the formatter is authoritative.
+Formatting is applied by tooling, not negotiated by humans. Developers do not manually debate spacing, quote style, indentation, or line breaks in review - the formatter is authoritative.
 
 Before:
 
@@ -255,10 +255,10 @@ Any failure halts the sequence:
 Commit rejected
 ```
 
-The developer resolves the failure locally before proceeding. This exists to keep the repository's history free of commits that never should have been committable in the first place — it is not a courtesy step, it is a gate.
+The developer resolves the failure locally before proceeding. This exists to keep the repository's history free of commits that never should have been committable in the first place - it is not a courtesy step, it is a gate.
 
 > [!NOTE]
-> Commit messages are required to follow the Conventional Commits specification. Message structure, allowed types/scopes, and examples are defined in the [Commit Message Template](Commit-Message-Template) — this document governs code style and formatting gates only and defers to that page for commit message format.
+> Commit messages are required to follow the Conventional Commits specification. Message structure, allowed types/scopes, and examples are defined in the [Commit Message Template](Commit-Message-Template) - this document governs code style and formatting gates only and defers to that page for commit message format.
 
 ---
 
@@ -266,29 +266,29 @@ The developer resolves the failure locally before proceeding. This exists to kee
 
 Every Pull Request is independently and automatically validated before it is eligible for merge. Local hooks are a convenience; CI is the actual authority, because local hooks can be skipped, disabled, or run against an out-of-date local environment.
 
-## Step 1 — Install Dependencies
+## Step 1 - Install Dependencies
 
 Establishes a clean, reproducible environment. No validation step is trusted to run against a developer's local cache.
 
-## Step 2 — Formatting Check
+## Step 2 - Formatting Check
 
-Validates correct formatting and flags any style violation. Runs in check-only mode — CI never silently rewrites a contributor's code.
+Validates correct formatting and flags any style violation. Runs in check-only mode - CI never silently rewrites a contributor's code.
 
-## Step 3 — Lint Validation
+## Step 3 - Lint Validation
 
 Checks code quality, engineering standards, and framework-specific rules. Zero warnings are tolerated; a warning left unaddressed today is a defect shipped tomorrow.
 
-## Step 4 — Type Validation
+## Step 4 - Type Validation
 
 Ensures there are no type errors and that application logic is provably safe against the declared type contracts.
 
-## Step 5 — Automated Test Execution
+## Step 5 - Automated Test Execution
 
-Unit, integration, and end-to-end tests are executed as a required gate. Full test scope, tooling, and coverage expectations are defined separately in the [Testing Strategy](Development--Testing-Strategy) — this document requires the gate to exist; the Testing Strategy document defines what runs inside it.
+Unit, integration, and end-to-end tests are executed as a required gate. Full test scope, tooling, and coverage expectations are defined separately in the [Testing Strategy](Development--Testing-Strategy) - this document requires the gate to exist; the Testing Strategy document defines what runs inside it.
 
-## Step 6 — Production Build Validation
+## Step 6 - Production Build Validation
 
-Confirms the application compiles successfully and can be deployed. A change that fails to build in CI must never reach a reviewer's queue for a substantive review — it should already be blocked.
+Confirms the application compiles successfully and can be deployed. A change that fails to build in CI must never reach a reviewer's queue for a substantive review - it should already be blocked.
 
 ---
 
