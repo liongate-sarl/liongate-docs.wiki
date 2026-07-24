@@ -118,11 +118,10 @@ Minimum requirements before code can be merged into a protected branch:
 
 ---
 
-## 8. Risks & Open Points
+## 8. Risks
 
 - **Risk:** teams may interpret testing requirements differently → **Mitigation:** clear definitions and minimum expectations, as documented above
 - **Risk:** excessive testing requirements may slow development → **Mitigation:** focus on valuable tests and maintain the testing pyramid approach rather than maximizing every layer
 - **Risk:** test data rules may be ignored in development environments → **Mitigation:** enforce security checks and automated validation where possible (e.g. secret-scanning, environment-config linting)
-- **Open Point:** should minimum coverage thresholds vary by project type? (to be decided by engineering stakeholders)
 
 ---
