@@ -27,7 +27,9 @@
 
 ## [Onboarding & People Enablement](Onboarding--Index)
 
-- [Hardware, Software & Dev Tools](Onboarding--Hardware-Software-And-Dev-Tools)
+- [Hardware & Equipment](Onboarding--Hardware-And-Equipment)
+- [Software & Accounts](Onboarding--Software-And-Accounts)
+- [Development Tools](Onboarding--Development-Tools)
 - [Getting Started](Onboarding--Getting-Started)
 - [Local Development Setup](Onboarding--Local-Development-Setup)
 - [First Week Onboarding Checklist](Onboarding--First-Week-Onboarding-Checklist)

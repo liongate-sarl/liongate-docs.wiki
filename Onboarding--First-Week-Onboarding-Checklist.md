@@ -26,7 +26,7 @@ This page defines:
 
 Before the first week begins, ensure:
 
-- Hardware, software, accounts, and dev tools are prepared (see [Hardware, Software & Dev Tools](Onboarding--Hardware-Software-And-Dev-Tools))
+- Hardware, software, accounts, and dev tools are prepared (see [Hardware & Equipment](Onboarding--Hardware-And-Equipment), [Software & Accounts](Onboarding--Software-And-Accounts), and [Development Tools](Onboarding--Development-Tools))
 - An onboarding buddy / mentor has been assigned
 - At least one small starter task is available for the new joiner
 - The new joiner has access to communication channels and documentation
@@ -118,8 +118,10 @@ The new joiner and their manager can track progress against this checklist:
 
 ## References
 
-- [Hardware, Software & Dev Tools](Onboarding--Hardware-Software-And-Dev-Tools)
+- [Hardware & Equipment](Onboarding--Hardware-And-Equipment)
+- [Software & Accounts](Onboarding--Software-And-Accounts)
+- [Development Tools](Onboarding--Development-Tools)
 - [Getting Started](Onboarding--Getting-Started)
 - [Local Development Setup](Onboarding--Local-Development-Setup)
 - [Team Structure & RACI Matrix](Onboarding--Team-Structure-And-RACI-Matrix)
-- [Development Workflow](Development--Development-Workflow)
+- [Development Workflow](Development--Workflow)
