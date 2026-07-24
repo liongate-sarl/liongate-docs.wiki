@@ -21,7 +21,7 @@ Covers branching strategy, feature development workflow, pull request process, c
 
 - [Development Workflow](Development--Workflow) - the operational state machine (Ideas → Approved), issue lifecycle, quality gates
 - [Branching Strategy](Development--Branching-Strategy) - how branching actually works today
-- [Release Management Tools](Release-Management-Tools) - full release lifecycle, scoping to post-release follow-up
+- [Release Management Tools](DevOps--Release-Management-Tools) - full release lifecycle, scoping to post-release follow-up
 
 ---
 
@@ -40,8 +40,8 @@ Covers branch naming conventions, commit message conventions, commit structure, 
 
 - [Development Workflow](Development--Workflow) - issue tracking and ticket-to-branch traceability
 - [Branching Strategy](Development--Branching-Strategy) - how branching actually works today
-- `COMMIT_MESSSAGE_TEMPLATE.md` - repo-level Conventional Commits format, type table, and worked example (linked from Development Workflow §3.3)
-- `ISSUE_TEMPLATE.md` - repo-level structured issue template (linked from Development Workflow §3.2)
+- [COMMIT_MESSSAGE_TEMPLATE](Commit-Message-Template) - repo-level Conventional Commits format, type table, and worked example
+- [ISSUE_TEMPLATE](Issue-Template) - repo-level structured issue template
 
 ---
 

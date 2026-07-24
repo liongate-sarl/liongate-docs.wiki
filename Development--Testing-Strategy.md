@@ -94,8 +94,7 @@ Testing follows a **testing pyramid** approach: more fast, isolated tests at the
 Minimum requirements before code can be merged into a protected branch:
 
 - **Automated test execution** - the full relevant test suite runs and passes in CI
-- **Build validation** - the project builds cleanly with no errors
-- **Code quality checks** - lint and static analysis pass
+- **Build, lint, and type-check gates** - see [Code Style & Formatting §7](Development--Code-Style-And-Formatting#7-continuous-integration-protection).
 - **Coverage expectations** - new code is covered by tests proportionate to its risk and complexity; coverage is a signal, not a target to game
 - **CI pipeline requirements** - all required checks pass before a PR is mergeable, per the [Branching Strategy Guide §6](Development--Branching-Strategy.md#6-quality--repository-standards)
 
