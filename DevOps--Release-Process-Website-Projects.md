@@ -1,0 +1,5 @@
+### Release Process – Website Projects
+
+A typical website release process uses automated pipelines to ensure reliability and speed. Developers commit code and open a pull request, triggering CI/CD pipelines to run linting, builds, and automated tests. Once code passes tests, it is deployed to a staging environment that mirrors production. In staging, integration, performance, and user acceptance tests are performed. **Environment parity** is crucial – the staging environment should match production in configuration to catch any bugs early.
+
+After QA approval, the release is promoted to production through an automated deployment. Production deployments often use zero-downtime strategies: for example, **blue-green** or **canary** deployments ensure the old version remains available while the new one is verified. All releases should be tagged, and rollback plans must be in place in case of issues. For static content (web assets), use a CDN with cache invalidation as part of the process. In summary, the website release flow is: _Code Review → CI Build & Test → Staging Deployment → QA Testing → Production Deployment → Monitoring and Rollback if Needed_.
