@@ -26,7 +26,7 @@ This page defines:
 
 Before using the team's communication channels, ensure:
 
-- Your accounts and software are set up (see [Hardware, Software & Dev Tools](Onboarding--Hardware-Software-And-Dev-Tools))
+- Your accounts and software are set up (see [Software & Accounts](Onboarding--Software-And-Accounts))
 - **Thunderbird**, **Signal**, and **Odoo** are installed and you are logged in
 - You have been added to the relevant team groups / contacts
 
@@ -94,7 +94,9 @@ Before using the team's communication channels, ensure:
 
 ## References
 
-- [Hardware, Software & Dev Tools](Onboarding--Hardware-Software-And-Dev-Tools)
+- [Hardware & Equipment](Onboarding--Hardware-And-Equipment)
+- [Software & Accounts](Onboarding--Software-And-Accounts)
+- [Development Tools](Onboarding--Development-Tools)
 - [Local Development Setup](Onboarding--Local-Development-Setup)
 - [First Week Onboarding Checklist](Onboarding--First-Week-Onboarding-Checklist)
 - [Team Structure & RACI Matrix](Onboarding--Team-Structure-And-RACI-Matrix)

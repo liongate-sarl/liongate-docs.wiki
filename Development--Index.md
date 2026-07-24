@@ -75,7 +75,9 @@ Covers secure coding practices, dependency management, environment variable hand
 
 Covers required development tools, local environment setup expectations, recommended extensions/configurations, and development environment consistency.
 
-- [Hardware, Software & Development Tools](Onboarding--Hardware-Software-And-Dev-Tools)
+- [Development Tools](Onboarding--Development-Tools)
+- [Hardware & Equipment](Onboarding--Hardware-And-Equipment)
+- [Software & Accounts](Onboarding--Software-And-Accounts)
 - [Getting Started](Onboarding--Getting-Started) - local setup and developer onboarding
 
 ---

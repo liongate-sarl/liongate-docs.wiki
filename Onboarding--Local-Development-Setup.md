@@ -57,7 +57,7 @@ If each command prints a version number, you're ready to continue.
 
 "Cloning" means downloading your own copy of the project code.
 
-1. Make sure you have GitHub access (see [Hardware, Software & Dev Tools](Onboarding--Hardware-Software-And-Dev-Tools)).
+1. Make sure you have GitHub access (see [Development Tools](Onboarding--Development-Tools)).
 2. Clone the repository and move into the project folder:
 
 ```bash
@@ -229,7 +229,9 @@ If all three are true, your local environment is ready.
 
 ## References
 
-- [Hardware, Software & Dev Tools](Onboarding--Hardware-Software-And-Dev-Tools)
+- [Hardware & Equipment](Onboarding--Hardware-And-Equipment)
+- [Software & Accounts](Onboarding--Software-And-Accounts)
+- [Development Tools](Onboarding--Development-Tools)
 - [Getting Started](Onboarding--Getting-Started)
 - [First Week Onboarding Checklist](Onboarding--First-Week-Onboarding-Checklist)
-- [Development Workflow](Development--Development-Workflow)
+- [Development Workflow](Development--Workflow)
