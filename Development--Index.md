@@ -93,14 +93,6 @@ Shared engineering values guiding all of the above: maintainability, scalability
 
 - Which standards above are **mandatory** vs. **recommended**? (to be decided by engineering stakeholders)
 - Who owns future updates and approvals to this module once created?
-- Coding Standards and Security & Quality Standards currently have no home - need new wiki pages, not just links.
+- [Coding Standards](#2-Coding-Standards) and [Security & Quality Standards](#6-security--quality-standards) currently have no home - need new wiki pages, not just links.
 
 ---
-
-## 10. Definition of Done (for this module)
-
-- [ ] Module created in the project wiki, linked from the main wiki navigation
-- [ ] All 8 sections documented with either a direct link or a called-out gap
-- [ ] Reviewed by engineering stakeholders
-- [ ] Validated against current development practices
-- [ ] Team informed about the new standards

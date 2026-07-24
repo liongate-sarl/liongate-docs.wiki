@@ -126,14 +126,3 @@ Minimum requirements before code can be merged into a protected branch:
 - **Open Point:** should minimum coverage thresholds vary by project type? (to be decided by engineering stakeholders)
 
 ---
-
-## 9. Definition of Done
-
-- [ ] Testing principles and objectives defined
-- [ ] Test categories documented
-- [ ] Testing workflow expectations established
-- [ ] Quality gates and CI requirements documented
-- [ ] Test reliability guidelines included
-- [ ] Test data security rules defined
-- [ ] Documentation follows project wiki standards
-- [ ] Guide linked under [Development & Engineering Standards](Development--Index)

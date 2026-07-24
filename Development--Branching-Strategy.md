@@ -132,13 +132,3 @@ Following this strategy improves:
 - **Open Point:** should platform-specific rules (GitHub vs. GitLab) be documented separately from this platform-agnostic guide?
 
 ---
-
-## 9. Definition of Done
-
-- [ ] Branch types and responsibilities documented
-- [ ] Naming conventions defined
-- [ ] Branch lifecycle rules documented
-- [ ] Pull Request and review requirements documented
-- [ ] Quality checks and merge rules defined
-- [ ] Repository cleanup practices documented
-- [ ] Guide linked under [Development & Engineering Standards](Development--Index)
