@@ -8,9 +8,6 @@ This module is the entry point to LIONGATE's company-level context: what the com
 
 It exists so a reader can pick the page that answers their question without opening every page in the section. It is written for new joiners first - read it before the process modules, which assume this context - and for any team member who needs a company fact, a term, or a dependency checked quickly.
 
-> [!NOTE]
-> The four pages below are being written. Each link goes live as its page lands; until then, this index records the committed shape of the section.
-
 ---
 
 ## Pages
@@ -45,16 +42,15 @@ The other two pages are references, not reading: consult the [Business Domain Gl
 
 ## Open Points
 
-- Convention adopted for this index: while the section is under construction it lists the committed pages and flags them as unwritten; once the section is complete it lists existing documentation only.
-- Re-verify each summary line against the page's actual content as it lands, then remove the note under Purpose.
 - Ownership of this index is unassigned - named owners do not yet exist for any module (same gap recorded in [Project Management & Delivery](ProjectManagement--Index)).
+- Several pages in the section carry their own pending stakeholder confirmations; those are tracked on each page, not here.
 
 ---
 
 ## Definition of Done (for this module)
 
-- [ ] All four content pages written
+- [x] All four content pages written
 - [x] Section index written, with reading order and section boundary
 - [x] Purpose and audience documented
-- [ ] Index re-verified against the completed pages, with no duplicated content
+- [x] Index re-verified against the completed pages, with no duplicated content
 - [x] Open points resolved or recorded above
