@@ -1,6 +1,6 @@
 # Product Overview
 
----
+
 
 ## Purpose
 
@@ -15,10 +15,10 @@ Read this before looking at any code. The delivery process is documented in [Pro
 
 ## LIONGATE in brief
 
-LIONGATE SARL is a Douala-based company - "Big and Global, Go Digital" - positioned as a technology and business partner in Central Africa, backed by a German partnership. It operates two business poles:
+LIONGATE SARL is a Douala-based company - "Big and Global, Go Digital" - positioned as a technology and business partner in Central Africa. It operates two business poles:
 
-- **IT & Software Outsourcing** - DevOps, Odoo ERP, artificial intelligence, and full-stack development services for client teams.
-- **Cosmetics Distribution** - B2B distribution of premium European cosmetics to the Central African market.
+- **IT & Software Outsourcing** - software development and IT solutions for client teams, spanning the full range of engineering work: DevOps, ERP implementation (Odoo), artificial intelligence, and full-stack development.
+- **Cosmetics Distribution** - B2B distribution of a Cameroonian-origin cosmetics brand, built up in international markets, now expanding into the Central African market. Not documented further in this wiki beyond how it's routed on the platforms - see [Distribution](Overview--Business-Domain-Glossary#terms) in the glossary.
 
 **LIONGATE ITDev** is the engineering team behind the IT pole. It has two responsibilities: delivering software for clients under the outsourcing pole, and building and running LIONGATE's own digital platforms. Client engagements keep their own documentation and are out of scope for this wiki; the platforms below are what ITDev owns outright, and what this section documents.
 
@@ -31,7 +31,7 @@ ITDev currently maintains a portfolio of two LIONGATE-owned platforms:
 | Platform | What it is | Users | Status |
 | --- | --- | --- | --- |
 | **Corporate website** | LIONGATE's public face and lead-generation channel | Prospective clients of both poles, job applicants, readers | In development |
-| **Company ERP** | The internal business-management system (built on Odoo) | LIONGATE staff: sales, editorial, management | In development |
+| **Company ERP** | The internal business-management system (built on Odoo, an open-source enterprise resource planning platform) | LIONGATE staff: sales, editorial, management | In development |
 
 ### Corporate website
 
@@ -43,7 +43,7 @@ Its users are outside the company: prospective clients and partners of either po
 
 ### Company ERP
 
-As the company grows, client relationships, published content, and business administration cannot live in individual inboxes and personal spreadsheets - that makes the company dependent on specific people and their availability. The ERP centralises this: it holds the sales pipelines for both poles, manages the website's editorial content and newsletter audience, and carries the company's back-office administration.
+As the company grows, client relationships, published content, and business administration cannot live in individual inboxes and personal spreadsheets - that makes the company dependent on specific people and their availability. The ERP centralises this: it holds the sales pipelines for both poles, manages the website's editorial content and newsletter audience, and carries the company's back-office administration - human resources (recruitment, attendance, payroll, leave, employee records), finance (invoicing and expenses), and project and maintenance operations, alongside day-to-day internal collaboration tools (calendar, tasks, announcements).
 
 Its users are internal only: the sales teams of both poles, whoever manages published content, and management.
 
@@ -58,6 +58,12 @@ The website is the public face; the ERP is the back office behind it. One busine
 1. A visitor finds LIONGATE through the website and submits an enquiry or quote request, tagged for the relevant pole.
 2. The enquiry lands in the ERP as a lead in that pole's sales pipeline, and the sales team follows up.
 3. In the other direction, content managed in the ERP - blog articles, newsletter campaigns - is published to the website's audience.
+
+```mermaid
+flowchart LR
+    A[Corporate website] -- Enquiry or quote request --> B[Company ERP]
+    B -- Blog articles, newsletter campaigns --> A
+```
 
 Neither platform is complete without the other: the website without the ERP is a brochure that collects enquiries nobody tracks; the ERP without the website has no inbound channel.
 
@@ -75,10 +81,8 @@ Neither platform is complete without the other: the website without the ERP is a
 ## Open Points
 
 - **Stakeholder confirmation pending** - this page must be reviewed and approved by a product or business stakeholder before the note under Purpose is removed.
-- The ERP's full back-office scope (which business functions it will cover beyond sales pipelines, editorial, and newsletter) is not yet confirmed; this page states only what the website integration establishes.
-- Ownership for keeping this page current is unassigned - the wiki-wide named-owners gap recorded in [Project Management & Delivery](ProjectManagement--Index).
 
-Resolved during drafting: ITDev maintains a **portfolio** (two platforms), both **LIONGATE-owned**; client work exists as a service line but is documented with each engagement, never in this wiki; the primary audience is **ITDev engineers**, written to stay readable for wider business readers.
+Resolved during drafting: ITDev maintains a **portfolio** (two platforms), both **LIONGATE-owned**; client work exists as a service line but is documented with each engagement, never in this wiki; the primary audience is **ITDev engineers**, written to stay readable for wider business readers. The ERP's back-office scope extends beyond sales pipelines, editorial, and newsletter to human resources (recruitment, attendance, payroll, leave, employee records), finance (invoicing and expenses), and project and maintenance operations, alongside day-to-day internal collaboration tools.
 
 ---
 
