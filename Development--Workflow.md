@@ -99,7 +99,7 @@ This approach ensures:
 
 The full issue structure (Summary, User Story, Context, Acceptance Criteria, Technical Notes, Test Plan, Dependencies, Risks, Definition of Done, Attachments, etc.) is maintained as its own standalone document:
 
-📄 **[Issue Template](./https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/ISSUE_TEMPLATE.md.md)**
+📄 **[Issue Template](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/ISSUE_TEMPLATE.md)**
 
 All new issues must be created from this template.
 
@@ -111,7 +111,7 @@ All commits across LIONGATE repositories must follow the organization's Conventi
 
 The full format, commit type table, rules, and a worked example are maintained as their own standalone document:
 
-📄 **[Commit Message Guidelines](./https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/COMMIT_MESSSAGE_TEMPLATE.md.md)**
+📄 **[Commit Message Guidelines](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/COMMIT_MESSSAGE_TEMPLATE.md)**
 
 All commits must be authored according to this template.
 
@@ -137,6 +137,8 @@ flowchart LR
     I --> K[🚢 Ready for Release]
     K --> L[✔ Done]
     L --> M[✅ Approved]
+```
+
 ---
 
 ## 4.1 Ideas
@@ -198,45 +200,52 @@ flowchart LR
 ## 4.5 🎯 Ready
 
 - **Owner:** Engineering
-- **Purpose:** Fully defined and ready for execution
 
-- **Requirements:**
-  - Clear acceptance criteria
-  - Defined scope
-  - Dependencies identified
+- **Purpose:**
+  Confirm that the issue is prepared for implementation.
+
+- **Activities:**
+  - Review requirements
+  - Confirm technical understanding
+  - Assign implementation owner
 
 - **Exit Criteria:**
-  - Picked by developer → 👨‍💻 In Progress
+  - Developer starts implementation → 👨‍💻 In Progress
 
 ---
 
 ## 4.6 👨‍💻 In Progress
 
 - **Owner:** Developer
-- **Purpose:** Active implementation
+
+- **Purpose:**
+  Active implementation of the assigned work.
 
 - **Activities:**
   - Code development
-  - Unit testing
+  - Local testing
+  - Implementation updates
 
 - **Exit Criteria:**
-  - PR opened → 👥 Code Review
+  - Pull Request created → 👥 Code Review
 
 ---
 
 ## 4.7 👥 Code Review
 
 - **Owner:** Reviewers
-- **Purpose:** Validate code quality and correctness
+
+- **Purpose:**
+  Validate implementation quality before testing.
 
 - **Activities:**
-  - PR review
-  - CI checks
-  - Enforce coding standards
+  - Review code changes
+  - Discuss improvements
+  - Verify standards are followed
 
 - **Exit Criteria:**
   - Approved → 🧪 QA Testing
-  - Issues found → 🔄 Changes Requested
+  - Changes required → 🔄 Changes Requested
 
 ---
 
@@ -257,16 +266,18 @@ flowchart LR
 ## 4.9 🧪 QA Testing
 
 - **Owner:** QA / Product
-- **Purpose:** Validate behavior in staging
+
+- **Purpose:**
+  Validate that the implementation meets expected behavior.
 
 - **Activities:**
   - Functional testing
-  - End-to-end validation
   - Regression testing
+  - User acceptance validation
 
 - **Exit Criteria:**
-  - Pass → 🚢 Ready for Release
-  - Fail → 🐞 Bug Fixing
+  - Passed → 🚢 Ready for Release
+  - Failed → 🐞 Bug Fixing
 
 ---
 
@@ -306,15 +317,16 @@ flowchart LR
 ## 4.12 ✔ Done
 
 - **Owner:** Engineering
-- **Purpose:** Technical completion (live in production)
+
+- **Purpose:**
+  Confirm successful production deployment.
 
 - **Activities:**
   - Deployment verification
-  - Monitoring
-  - Smoke checks in production
+  - Production monitoring
 
 - **Exit Criteria:**
-  - Awaiting business validation → ✅ Approved
+  - Business validation required → ✅ Approved
 
 ---
 
@@ -329,32 +341,49 @@ flowchart LR
 
 - **Exit Criteria:**
   - Ticket officially closed
+
 ---
 
-## 5. Quality Gates
+# 5. Quality Gates
+
+Quality gates define the minimum conditions required before work can move between important lifecycle stages.
+
+They do not represent workflow states. They are validation checkpoints applied during the lifecycle.
 
 ### 5.1 Definition of Ready (DoR)
 
-An issue is Ready only if:
+Before entering 👨‍💻 In Progress, an issue must satisfy:
 
-- Acceptance criteria clearly defined
-- Scope is unambiguous
-- Designs/mockups available (if applicable)
-- API contracts agreed
+- Clear objective
+- Defined scope
+- Acceptance criteria available
 - Dependencies identified
+- Required designs or specifications available
+- Technical approach understood
 
----
+## If these conditions are not met, the issue remains in 🎯 Ready.
 
 ### 5.2 Definition of Done (DoD)
 
-An issue is Done only if:
+Before reaching ✔ Done, the work must satisfy:
 
-- Code merged
-- Tests pass
-- Security checks completed
-- Documentation updated
-- Validated in staging
-- Approved by QA/Product
+- Implementation completed
+- Code reviewed and approved
+- Automated tests passing
+- Documentation updated where required
+- Successfully validated in QA
+- Successfully deployed
+
+---
+
+### 5.3 Business Approval Gate
+
+Before reaching ✅ Approved:
+
+- Expected outcome confirmed
+- Acceptance criteria validated
+- Product/stakeholder approval received
+- Issue can be officially closed
 
 ---
 
@@ -439,4 +468,7 @@ It defines:
 - When it is considered complete
 
 Strict adherence is required to maintain consistency, quality, and scalability across the organization.
+
+```
+
 ```
