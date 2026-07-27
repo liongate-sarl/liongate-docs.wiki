@@ -99,7 +99,7 @@ This approach ensures:
 
 The full issue structure (Summary, User Story, Context, Acceptance Criteria, Technical Notes, Test Plan, Dependencies, Risks, Definition of Done, Attachments, etc.) is maintained as its own standalone document:
 
-📄 **[Issue Template](./Issue-Template.md)**
+📄 **[Issue Template](./https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/ISSUE_TEMPLATE.md.md)**
 
 All new issues must be created from this template.
 
