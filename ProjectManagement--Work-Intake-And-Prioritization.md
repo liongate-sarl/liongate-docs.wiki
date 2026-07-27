@@ -1,4 +1,3 @@
-# Work Intake & Prioritization
 
 ## Purpose
 

@@ -1,4 +1,3 @@
-# Ticket & Issue Workflow
 
 ## Purpose
 

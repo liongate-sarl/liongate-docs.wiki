@@ -1,4 +1,3 @@
-# Sprint Process
 
 ## Purpose
 
