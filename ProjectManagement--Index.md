@@ -1,6 +1,4 @@
-# Project Management & Delivery
 
----
 
 ## Purpose
 

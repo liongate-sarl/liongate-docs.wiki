@@ -1,6 +1,3 @@
-# Third-Party Integrations Directory
-
----
 
 ## Purpose
 

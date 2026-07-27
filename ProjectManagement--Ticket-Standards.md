@@ -1,4 +1,3 @@
-# Ticket Standards
 
 ## Purpose
 

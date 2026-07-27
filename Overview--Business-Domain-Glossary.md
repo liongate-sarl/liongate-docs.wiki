@@ -1,6 +1,4 @@
-# Business Domain Glossary
 
----
 
 ## Purpose
 

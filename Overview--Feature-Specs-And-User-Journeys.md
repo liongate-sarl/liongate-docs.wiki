@@ -1,6 +1,4 @@
-# Feature Specs & User Journeys
 
----
 
 ## Purpose
 
