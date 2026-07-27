@@ -121,16 +121,29 @@ All commits must be authored according to this template.
 
 All issues must progress through the following lifecycle:
 
-```text
-Ideas → Inbox → Triage → Backlog → 🎯 Ready → 👨‍💻 In Progress → 👥 Code Review → 🔄 Changes Requested → 🧪 QA Testing → 🐞 Bug Fixing → 🚢 Ready for Release → ✔ Done → ✅ Approved
-```
-
+```mermaid
+flowchart LR
+    A[Ideas] --> B[Inbox]
+    B --> C[Triage]
+    C --> D[Backlog]
+    D --> E[🎯 Ready]
+    E --> F[👨‍💻 In Progress]
+    F --> G[👥 Code Review]
+    G --> H[🔄 Changes Requested]
+    H --> F
+    G --> I[🧪 QA Testing]
+    I --> J[🐞 Bug Fixing]
+    J --> G
+    I --> K[🚢 Ready for Release]
+    K --> L[✔ Done]
+    L --> M[✅ Approved]
 ---
 
 ## 4.1 Ideas
 
 - **Owner:** Anyone
 - **Purpose:** Capture raw ideas or observations
+
 - **Characteristics:**
   - Unstructured
   - Not validated
@@ -144,6 +157,7 @@ Ideas → Inbox → Triage → Backlog → 🎯 Ready → 👨‍💻 In Progres
 
 - **Owner:** Product / Tech Lead
 - **Purpose:** Central intake queue
+
 - **Activities:**
   - Initial filtering
   - Remove duplicates
@@ -157,6 +171,7 @@ Ideas → Inbox → Triage → Backlog → 🎯 Ready → 👨‍💻 In Progres
 
 - **Owner:** Product + Tech Lead
 - **Purpose:** Decide relevance and priority
+
 - **Activities:**
   - Evaluate value and feasibility
   - Classify type
@@ -171,11 +186,12 @@ Ideas → Inbox → Triage → Backlog → 🎯 Ready → 👨‍💻 In Progres
 
 - **Owner:** Product
 - **Purpose:** Prioritized pool of work
+
 - **Characteristics:**
   - Not yet fully refined
 
 - **Exit Criteria:**
-  - Selected for refinement → Ready
+  - Selected for refinement → 🎯 Ready
 
 ---
 
@@ -183,13 +199,14 @@ Ideas → Inbox → Triage → Backlog → 🎯 Ready → 👨‍💻 In Progres
 
 - **Owner:** Engineering
 - **Purpose:** Fully defined and ready for execution
+
 - **Requirements:**
   - Clear acceptance criteria
   - Defined scope
   - Dependencies identified
 
 - **Exit Criteria:**
-  - Picked by developer
+  - Picked by developer → 👨‍💻 In Progress
 
 ---
 
@@ -197,26 +214,29 @@ Ideas → Inbox → Triage → Backlog → 🎯 Ready → 👨‍💻 In Progres
 
 - **Owner:** Developer
 - **Purpose:** Active implementation
+
 - **Activities:**
   - Code development
   - Unit testing
 
 - **Exit Criteria:**
-  - PR opened → Code Review
+  - PR opened → 👥 Code Review
 
 ---
 
 ## 4.7 👥 Code Review
 
 - **Owner:** Reviewers
-- **Purpose:** Validate code quality
+- **Purpose:** Validate code quality and correctness
+
 - **Activities:**
   - PR review
   - CI checks
+  - Enforce coding standards
 
 - **Exit Criteria:**
-  - Approved → QA Testing
-  - Issues → Changes Requested
+  - Approved → 🧪 QA Testing
+  - Issues found → 🔄 Changes Requested
 
 ---
 
@@ -224,8 +244,13 @@ Ideas → Inbox → Triage → Backlog → 🎯 Ready → 👨‍💻 In Progres
 
 - **Owner:** Developer
 - **Purpose:** Address review feedback
+
+- **Activities:**
+  - Apply requested changes
+  - Update PR
+
 - **Exit Criteria:**
-  - Fixes applied → Code Review
+  - Fixes applied → 👥 Code Review
 
 ---
 
@@ -233,22 +258,33 @@ Ideas → Inbox → Triage → Backlog → 🎯 Ready → 👨‍💻 In Progres
 
 - **Owner:** QA / Product
 - **Purpose:** Validate behavior in staging
+
 - **Activities:**
   - Functional testing
-  - E2E validation
+  - End-to-end validation
+  - Regression testing
 
 - **Exit Criteria:**
-  - Pass → Ready for Release
-  - Fail → Bug Fixing
+  - Pass → 🚢 Ready for Release
+  - Fail → 🐞 Bug Fixing
 
 ---
 
 ## 4.10 🐞 Bug Fixing
 
 - **Owner:** Developer
-- **Purpose:** Fix defects identified in QA
-- **Exit Criteria:**
-  - Fix validated → QA Testing
+- **Purpose:** Resolve defects identified during QA
+
+- **Activities:**
+  - Fix bugs
+  - Add/adjust tests if necessary
+
+- **Exit Criteria (STRICT):**
+  - Fix completed → 👥 Code Review
+
+> [!CAUTION]
+> All bug fixes must go through **Code Review again** before returning to QA.
+> Direct transitions from Bug Fixing → QA Testing are not allowed.
 
 ---
 
@@ -256,12 +292,14 @@ Ideas → Inbox → Triage → Backlog → 🎯 Ready → 👨‍💻 In Progres
 
 - **Owner:** Engineering / DevOps
 - **Purpose:** Prepare production deployment
+
 - **Activities:**
   - Final validation
   - Release coordination
+  - Ensure deployment readiness
 
 - **Exit Criteria:**
-  - Deployment executed
+  - Deployment executed → ✔ Done
 
 ---
 
@@ -269,25 +307,28 @@ Ideas → Inbox → Triage → Backlog → 🎯 Ready → 👨‍💻 In Progres
 
 - **Owner:** Engineering
 - **Purpose:** Technical completion (live in production)
+
 - **Activities:**
   - Deployment verification
   - Monitoring
+  - Smoke checks in production
 
 - **Exit Criteria:**
-  - Awaiting business validation
+  - Awaiting business validation → ✅ Approved
 
 ---
 
 ## 4.13 ✅ Approved
 
 - **Owner:** Product / Stakeholders
-- **Purpose:** Business validation
+- **Purpose:** Business validation and closure
+
 - **Activities:**
   - Confirm expected outcome delivered
+  - Validate against acceptance criteria
 
 - **Exit Criteria:**
   - Ticket officially closed
-
 ---
 
 ## 5. Quality Gates
@@ -398,3 +439,4 @@ It defines:
 - When it is considered complete
 
 Strict adherence is required to maintain consistency, quality, and scalability across the organization.
+```
