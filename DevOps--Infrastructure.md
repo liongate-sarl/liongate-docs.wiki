@@ -17,13 +17,6 @@ flowchart LR
     C --> D[Cloud Platforms<br/>AWS / Azure / GCP]
     D --> E[Containerization<br/>Docker / Kubernetes]
     E --> F[Monitoring & Observability<br/>Prometheus / Grafana / ELK]
-
-    style A fill:#e1f0ff,stroke:#3b82f6
-    style B fill:#e1f0ff,stroke:#3b82f6
-    style C fill:#fff3cd,stroke:#f59e0b
-    style D fill:#fff3cd,stroke:#f59e0b
-    style E fill:#d1fae5,stroke:#10b981
-    style F fill:#fee2e2,stroke:#ef4444
 ```
 
 These components work together as a stack: code and config are versioned, pipelines automate build and test, IaC provisions the environments those pipelines deploy to, cloud platforms supply the underlying resources, containers standardize how workloads run, and monitoring closes the loop by reporting back on system health.

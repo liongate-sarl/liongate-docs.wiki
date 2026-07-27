@@ -19,13 +19,6 @@ flowchart LR
     C --> D[QA Testing]
     D --> E[Production Deployment]
     E --> F[Monitoring & Rollback if Needed]
-
-    style A fill:#e1f0ff,stroke:#3b82f6
-    style B fill:#e1f0ff,stroke:#3b82f6
-    style C fill:#fff3cd,stroke:#f59e0b
-    style D fill:#fff3cd,stroke:#f59e0b
-    style E fill:#d1fae5,stroke:#10b981
-    style F fill:#fee2e2,stroke:#ef4444
 ```
 
 ---
