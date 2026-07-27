@@ -19,7 +19,7 @@ This page provides an at-a-glance reference for:
 - A RACI matrix for key services and processes
 - How to contact the right person
 
-> **Open point:** Names below are placeholders. Confirm the current people for each role, owner, and expert before relying on this page.
+> **Note:** Ownership and subject matter expert assignments reflect the current setup and may change as the team grows. Individual services and repositories will be listed as they are defined.
 
 ---
 
@@ -40,13 +40,13 @@ The diagram below shows how the team is organized and the reporting lines.
 
 ```mermaid
 flowchart TD
-    EM["Engineering Manager"]
-    TL["Tech Lead"]
+    EM["Engineer Manager"]
+    TL["Team Lead"]
     PM["Project Manager"]
 
     BE["Backend Engineers"]
     FE["Frontend Engineers"]
-    DO["DevOps / SRE"]
+    DO["DevOps"]
     QA["QA / Testing"]
 
     EM --> TL
@@ -59,17 +59,17 @@ flowchart TD
 
 **Roles overview**
 
-| Role                | Focus                                                        |
-| ------------------- | ------------------------------------------------------------ |
-| Engineering Manager | People management, hiring, and overall delivery              |
-| Tech Lead           | Technical direction, architecture, and code quality          |
-| Project Manager     | Planning, delivery coordination, and stakeholder updates     |
-| Backend Engineers   | Server-side services and APIs                                |
-| Frontend Engineers  | User interfaces and client applications                      |
-| DevOps / SRE        | Infrastructure, deployments, and reliability                 |
-| QA / Testing        | Test strategy, quality, and release verification             |
+| Role             | Focus                                                    |
+| ---------------- | -------------------------------------------------------- |
+| Engineer Manager | People management, hiring, and overall delivery          |
+| Team Lead        | Technical direction, architecture, and code quality      |
+| Project Manager  | Planning, delivery coordination, and stakeholder updates |
+| Backend Engineers | Server-side services and APIs                           |
+| Frontend Engineers | User interfaces and client applications               |
+| DevOps           | Infrastructure, deployments, and reliability             |
+| QA / Testing     | Test strategy, quality, and release verification         |
 
-> **Open point:** Confirm the actual roles, reporting lines, and people.
+> **Note:** The reporting lines in the diagram are indicative and may change as the team grows.
 
 ---
 
@@ -77,30 +77,30 @@ flowchart TD
 
 **Service owners** (who owns each service):
 
-| Service        | Owner            |
-| -------------- | ---------------- |
-| _Service A_    | _To be assigned_ |
-| _Service B_    | _To be assigned_ |
-| _Service C_    | _To be assigned_ |
+All services are currently owned by the IT account.
+
+| Service      | Owner            |
+| ------------ | ---------------- |
+| All services | `it@liongate.cm` |
 
 **Repository maintainers** (who maintains each repository):
 
-| Repository     | Maintainer       |
-| -------------- | ---------------- |
-| _Repo A_       | _To be assigned_ |
-| _Repo B_       | _To be assigned_ |
-| _Repo C_       | _To be assigned_ |
+All repositories are currently maintained by the **Team Lead**.
+
+| Repository       | Maintainer |
+| ---------------- | ---------- |
+| All repositories | Team Lead  |
 
 **Subject matter experts** (who to ask about a topic/domain):
 
-| Topic / Domain      | Expert           |
-| ------------------- | ---------------- |
-| Architecture        | _To be assigned_ |
-| CI/CD & Deployments | _To be assigned_ |
-| Database            | _To be assigned_ |
-| Security            | _To be assigned_ |
+| Topic / Domain      | Expert(s)                              |
+| ------------------- | -------------------------------------- |
+| Architecture        | Team Lead, DevOps, Engineer Manager    |
+| CI/CD & Deployments | DevOps, Engineer Manager               |
+| Database            | Team Lead, Engineer Manager            |
+| Security            | Team Lead, DevOps, Engineer Manager    |
 
-> **Open points:** Confirm the current service owners, repository maintainers, and subject matter experts per domain.
+> **Note:** This reflects the current setup and may change as the team grows.
 
 ---
 
@@ -119,14 +119,14 @@ The RACI matrix shows, for each key process, who is **R**esponsible, **A**ccount
 
 **RACI for key processes:**
 
-| Process / Service      | Engineering Manager | Tech Lead | Project Manager | Engineers | DevOps / SRE | QA  |
-| ---------------------- | :-----------------: | :-------: | :-------------: | :-------: | :----------: | :-: |
-| Feature development    |          I          |     A     |        C        |     R     |      C       |  C  |
-| Code review            |          I          |     A     |        I        |     R     |      I       |  C  |
-| Release / deployment   |          I          |     C     |        I        |     C     |      R/A     |  C  |
-| Incident response      |          A          |     C     |        I        |     C     |      R       |  I  |
-| Sprint planning        |          C          |     C     |        A        |     R     |      C       |  C  |
-| Documentation          |          I          |     A     |        I        |     R     |      C       |  C  |
+| Process / Service    | Engineer Manager | Team Lead | Project Manager | Engineers | DevOps | QA  |
+| -------------------- | :--------------: | :-------: | :-------------: | :-------: | :----: | :-: |
+| Feature development  |        I         |     A     |        C        |     R     |   C    |  C  |
+| Code review          |        I         |     A     |        I        |     R     |   I    |  C  |
+| Release / deployment |        I         |     C     |        I        |     C     |  R/A   |  C  |
+| Incident response    |        A         |     C     |        I        |     C     |   R    |  I  |
+| Sprint planning      |        C         |     C     |        A        |     R     |   C    |  C  |
+| Documentation        |        I         |     A     |        I        |     R     |   C    |  C  |
 
 > **Open point:** Confirm the scope of the RACI matrix (which services/processes to include) and the assignments.
 
@@ -165,7 +165,7 @@ The RACI matrix shows, for each key process, who is **R**esponsible, **A**ccount
 | Not sure who owns a service             | Check the Ownership Mapping tables; if unclear, ask your onboarding buddy. |
 | RACI roles unclear for a process        | Review the "What each RACI role means" table.                           |
 | Contact details out of date             | Raise it with the page owner so it can be updated.                      |
-| Role or reporting line looks wrong      | Confirm with the Engineering Manager and update the diagram.            |
+| Role or reporting line looks wrong      | Confirm with the Engineer Manager and update the diagram.               |
 
 ---
 
