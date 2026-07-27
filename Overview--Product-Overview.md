@@ -12,7 +12,7 @@ Read this before looking at any code. The delivery process is documented in [Pro
 
 ## LIONGATE in brief
 
-LIONGATE SARL is a Douala-based company - "Big and Global, Go Digital" - positioned as a technology and business partner in Central Africa. It operates two business poles:
+LIONGATE SARL is a Douala-based company - "Creating Purpose, Shaping Tomorrow" - positioned as a technology and business partner in Central Africa. It operates two business poles:
 
 - **IT & Software Outsourcing** - software development and IT solutions for client teams, spanning the full range of engineering work: DevOps, ERP implementation (Odoo), artificial intelligence, and full-stack development.
 - **Cosmetics Distribution** - B2B distribution of a Cameroonian-origin cosmetics brand, built up in international markets, now expanding into the Central African market. Not documented further in this wiki beyond how it's routed on the platforms - see [Distribution](Overview--Business-Domain-Glossary#terms) in the glossary.
