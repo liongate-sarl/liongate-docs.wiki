@@ -292,78 +292,43 @@ Sidebar:
 
 ---
 
-# 6. Project Setup: Cloning a Project
+# 6. Project Setup: Accessing the Wiki
 
-Before contributing to documentation or development tasks, developers should clone the project repository locally.
+Before contributing to documentation, ensure you have access to the project repository and its wiki.
 
-## Clone Repository
+> [!NOTE]
+> Repository cloning and local environment setup are documented in:
+> [Local Development Setup](Onboarding--Local-Development-Setup)
 
-Example:
+### Access the Wiki
 
-```bash
-git clone <repository-url>
-```
+- Navigate to the repository on GitHub
+- Click on the **Wiki** tab
+- Select or create a page to edit
 
-Example:
+### Editing the Wiki
 
-```bash
-git clone https://github.com/company/project-name.git
-```
+You can contribute in two ways:
 
----
+#### 1. GitHub UI (Recommended for small edits)
 
-## Navigate Into the Project
+- Click "Edit"
+- Make changes
+- Submit a commit
 
-```bash
-cd project-name
-```
-
----
-
-## Install Dependencies
-
-The installation command depends on the project stack.
-
-Examples:
-
-Node.js project:
+#### 2. Local Wiki Clone (Advanced)
 
 ```bash
-npm install
+git clone https://github.com/company/project-name.wiki.git
+cd project-name.wiki
 ```
-
-or:
-
-```bash
-pnpm install
-```
-
----
-
-## Start Development Environment
-
-Example:
-
-```bash
-npm run dev
-```
-
-or:
-
-```bash
-pnpm dev
-```
-
-Developers should verify that the project runs successfully before making changes.
-
----
 
 # 7. Current Page Inventory & Findings
 
-| Page                      | Status  | Finding                                             | Recommendation |
-| ------------------------- | ------- | --------------------------------------------------- | -------------- |
-| `Home.md`                 | Current | Structure, naming convention, and maintenance rules | Keep           |
-| `_Sidebar.md`             | Current | Main table of contents                              | Keep           |
+| Page                      | Status  | Finding                                               | Recommendation |
+| ------------------------- | ------- | ----------------------------------------------------- | -------------- |
+| `Home.md`                 | Current | Structure, naming convention, and maintenance rules   | Keep           |
+| `_Sidebar.md`             | Current | Main table of contents                                | Keep           |
 | `ProjectManagement--*.md` | Current | Project Management & Delivery module: index + 7 pages | Keep           |
 
 ---
