@@ -8,8 +8,6 @@ A single register of every external service LIONGATE's platforms depend on: what
 
 **Deliberately absent, always:** credentials, key names, and anything about handling secrets - that belongs to [Secret Management Guidelines](Security--Secret-Management-Guidelines). Approved technology choices are also out of scope: this register records what **is in use**, not what is permitted - see [Tech Radar](Architecture--Tech-Radar-Approved-Stack) for that.
 
-> [!IMPORTANT]
-> The platforms are [in development](Overview--Product-Overview#the-platforms) - nothing is in production yet. Entries under *Verified services* were checked against the platforms' actual configuration on 2026-07-24; the register must be re-verified when the platforms go live, and again whenever an integration is added or removed.
 
 ---
 

@@ -12,7 +12,7 @@ They are separated because they change at different rates. A specification chang
 
 ## User journeys
 
-Four journeys are proposed as the canonical set, pending stakeholder confirmation (see Open Points). Each is described as **what the user does and experiences** - never how the system implements it. Terms used here are defined in the [Business Domain Glossary](Overview--Business-Domain-Glossary).
+Five journeys are proposed as the canonical set, pending stakeholder confirmation (see Open Points). Each is described as **what the user does and experiences** - never how the system implements it. Terms used here are defined in the [Business Domain Glossary](Overview--Business-Domain-Glossary).
 
 > [!NOTE]
 > The user-visible steps below are validated against the current build of the website. The hand-offs into the ERP describe designed behaviour - both platforms are [in development](Overview--Product-Overview#the-platforms) - and every journey must be revalidated when the platforms go live.
@@ -81,6 +81,14 @@ The other journeys run straight enough that a diagram would not add anything; th
 
 **Outcome:** the audience reads the article on the website; subscribers receive the campaign by email. This journey is the internal half of journey 3.
 
+### 5. Unsubscribing from the newsletter
+
+**Trigger:** a subscriber no longer wants LIONGATE's newsletter.
+
+**Steps:** they use the unsubscribe mechanism included in a campaign email; they see a confirmation.
+
+**Outcome:** they are removed as a newsletter subscriber and receive no further campaigns. Unsubscribing does not affect any lead or sales relationship they may separately have with LIONGATE.
+
 ---
 
 ## Feature specifications
@@ -108,11 +116,11 @@ The six-section format and its copy-paste template are defined once, in [Ticket 
 
 ## Open Points
 
-- **Canonical journeys pending confirmation** - the four above are proposed from the platforms' actual behaviour; a product stakeholder must confirm the set is complete and correctly bounded.
+- **Canonical journeys pending confirmation** - the five above are proposed from the platforms' actual behaviour; a product stakeholder must confirm the set is complete and correctly bounded.
 - **Revalidation at launch** - journeys were validated against the current build; the ERP hand-offs are designed behaviour until the platforms are live.
-- Ownership for maintaining the journeys is unassigned - the wiki-wide named-owners gap recorded in [Project Management & Delivery](ProjectManagement--Index).
+- **Journey 1's internal half is undocumented.** Journey 4 documents journey 3's internal half (editor publishes, subscriber reads); journey 1 has no equivalent - nothing documents a lead being worked through the pipeline to a closed outcome. Candidate for the same confirmation pass, once the ERP's CRM behaviour is live to describe accurately.
 
-Resolved during drafting: a specification **template already exists** ([Ticket Standards](ProjectManagement--Ticket-Standards#template); whether per-type variants are needed is tracked as that page's own open point); the **labelling convention** is the one documented in [Tools & Reporting](ProjectManagement--Tools-And-Reporting#labels); journeys and specifications stay **one page** - the specification half is pointers, not content, so splitting would add navigation for no gain. Revisit if the journey set grows.
+Resolved during drafting: a specification **template already exists** ([Ticket Standards](ProjectManagement--Ticket-Standards#template); whether per-type variants are needed is tracked as that page's own open point); the **labelling convention** is the one documented in [Tools & Reporting](ProjectManagement--Tools-And-Reporting#labels); journeys and specifications stay **one page** - the specification half is pointers, not content, so splitting would add navigation for no gain; this page **does not enumerate features** as a standing list - a copied list would drift from the board within a sprint, so pointers replace it by design; and the **business rules** shaping the platforms are documented once, on [Product Overview](Overview--Product-Overview), not duplicated here. Revisit the journey count if the set grows.
 
 ---
 
