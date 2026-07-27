@@ -1,5 +1,3 @@
-# Development Tools
-
 ## Purpose
 
 This page documents the development tools that must be set up for new developers during onboarding.
