@@ -258,7 +258,7 @@ Commit rejected
 The developer resolves the failure locally before proceeding. This exists to keep the repository's history free of commits that never should have been committable in the first place - it is not a courtesy step, it is a gate.
 
 > [!NOTE]
-> Commit messages are required to follow the Conventional Commits specification. Message structure, allowed types/scopes, and examples are defined in the [Commit Message Template](Commit-Message-Template) - this document governs code style and formatting gates only and defers to that page for commit message format.
+> Commit messages are required to follow the Conventional Commits specification. Message structure, allowed types/scopes, and examples are defined in the [Commit Message Template](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/COMMIT_MESSSAGE_TEMPLATE.md) - this document governs code style and formatting gates only and defers to that page for commit message format.
 
 ---
 
@@ -296,10 +296,10 @@ Confirms the application compiles successfully and can be deployed. A change tha
 
 This document governs code style and formatting enforcement specifically. It intentionally defers to the following existing standards rather than duplicating their content:
 
-| Concern                                                                         | Governing Document                                |
-| ------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Commit message format (Conventional Commits structure, types, scopes, examples) | [Commit Message Template](Commit-Message-Guide)   |
-| Testing scope and strategy (unit, integration, end-to-end coverage and tooling) | [Testing Strategy](Development--Testing-Strategy) |
+| Concern                                                                         | Governing Document                                                                                                        |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Commit message format (Conventional Commits structure, types, scopes, examples) | [Commit Message Template](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/COMMIT_MESSSAGE_TEMPLATE.md) |
+| Testing scope and strategy (unit, integration, end-to-end coverage and tooling) | [Testing Strategy](Development--Testing-Strategy)                                                                         |
 
 > [!CAUTION]
 > If either linked document changes in a way that affects the gates described in Sections 6 and 7 of this standard (for example, a new required commit type, or a new mandatory test suite), update the corresponding gate description here as well. Cross-referenced documents must not drift out of sync.

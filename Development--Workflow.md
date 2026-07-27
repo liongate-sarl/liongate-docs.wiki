@@ -111,7 +111,7 @@ All commits across LIONGATE repositories must follow the organization's Conventi
 
 The full format, commit type table, rules, and a worked example are maintained as their own standalone document:
 
-📄 **[Commit Message Guidelines](./Commit-Message-Guide.md)**
+📄 **[Commit Message Guidelines](./https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/COMMIT_MESSSAGE_TEMPLATE.md.md)**
 
 All commits must be authored according to this template.
 

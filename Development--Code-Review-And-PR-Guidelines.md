@@ -8,14 +8,14 @@
 
 **Scope:** These guidelines apply to all Pull Requests across LIONGATE engineering repositories, regardless of team or project.
 
-This document is part of the [Development & Engineering Standards](Development--Index) module and complements the [Branching Strategy Guide](Development--Branching-Strategy), which covers branch mechanics, and the [Pull Request Template](Pull-Request-Template), which this document governs the use of.
+This document is part of the [Development & Engineering Standards](Development--Index) module and complements the [Branching Strategy Guide](Development--Branching-Strategy), which covers branch mechanics, and the [Pull Request Template](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/PULL_REQUEST_TEMPLATE.md), which this document governs the use of.
 
 ---
 
 ## 2. Pull Request (PR) Submission Standards
 
 - **Size limits** - keep PRs small and reviewable; a PR that grows far beyond a few hundred changed lines should usually be split into smaller, independently mergeable pieces
-- **PR template** - every PR is opened using the standard [Pull Request Template](Pull-Request-Template) (Summary, Related Ticket, Type of Change, Changes Made, Screenshots/Evidence, How to Test, Additional Notes, Checklist) - see [Branching Strategy Guide §5](Development--Branching-Strategy#5-pull-request--review-process)
+- **PR template** - every PR is opened using the standard [Pull Request Template](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/PULL_REQUEST_TEMPLATE.md) (Summary, Related Ticket, Type of Change, Changes Made, Screenshots/Evidence, How to Test, Additional Notes, Checklist) - see [Branching Strategy Guide §5](Development--Branching-Strategy#5-pull-request--review-process)
 - **Context** - the PR must link its ticket via `Closes #<issue-number>`, and include screenshots or a short GIF for any UI-visible change
 - **Testing requirements** - the author self-tests the change before requesting review, and includes or updates automated tests per the [Testing Strategy](Development--Testing-Strategy):
   - **Unit tests** for any new or changed business logic, written in the same PR as the code

@@ -96,7 +96,7 @@ release/2026.08.0
 ## 6. Quality & Repository Standards
 
 - **Required checks before merge:** CI must pass (lint, test, build) before a PR is mergeable
-- **Merge practice:** squash noisy WIP commits before merging where the workflow allows it, so `develop`/`main` history reads cleanly - see [Commit Message Guidelines](Commit-Message-Guide)
+- **Merge practice:** squash noisy WIP commits before merging where the workflow allows it, so `develop`/`main` history reads cleanly - see [Commit Message Guidelines](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/COMMIT_MESSSAGE_TEMPLATE.md)
 - **Branch cleanup:** merged branches are deleted from the remote immediately; stale unmerged branches are reviewed and pruned periodically
 
 ---

@@ -40,7 +40,7 @@ Covers branch naming conventions, commit message conventions, commit structure, 
 
 - [Development Workflow](Development--Workflow) - issue tracking and ticket-to-branch traceability
 - [Branching Strategy](Development--Branching-Strategy) - how branching actually works today
-- [COMMIT_MESSSAGE_TEMPLATE](Commit-Message-Template) - repo-level Conventional Commits format, type table, and worked example
+- [COMMIT_MESSSAGE_TEMPLATE](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/COMMIT_MESSSAGE_TEMPLATE.md) - repo-level Conventional Commits format, type table, and worked example
 - [ISSUE_TEMPLATE](Issue-Template) - repo-level structured issue template
 
 ---
