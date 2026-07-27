@@ -63,7 +63,7 @@
 - [Release Management Tools](DevOps--Release-Management-Tools)
 - [Release Process - Website Projects](DevOps--Release-Process-Website-Projects)
 - [Release Process - Marketplace Projects](DevOps--Release-Process-Marketplace-Projects)
-- [DevOps & Infrastructure](DevOps--DevOps-And-Infrastructure)
+- [Infrastructure](DevOps--Infrastructure)
 - [Deployment - Production](DevOps--Deployment-Production)
 - [Deployment - Staging](DevOps--Deployment-Staging)
 - [Backup & Restore Process](DevOps--Backup-And-Restore-Process)
