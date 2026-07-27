@@ -29,7 +29,8 @@ One agreed definition for each business term used across tickets, conversations,
 | --- | --- | --- |
 | **Application** | A candidacy for a vacancy - or a spontaneous one - submitted through the careers form with the candidate's details and the position of interest. FR public label: *candidature spontanée* for the unsolicited kind. | Careers form → `ApplicationPayload`; routed separately from sales enquiries |
 | **Blog post** | An editorial article LIONGATE publishes to its audience, categorised *Tech* or *News*, in every public language. Synonym: article. | `BlogPost` on the website; `blog.post` in the ERP, where content is managed |
-| **Distribution** | The cosmetics pole's business model: sourcing premium European products through the German partnership and supplying them to business customers in Central Africa. | No system record - a B2B relationship handled by the sales team |
+| **Campaign** | An email sent to LIONGATE's newsletter subscribers, composed and dispatched from the ERP. Distinct from a blog post: a campaign is pushed by email, a blog post is published on the website - the same editor may produce both. | ERP mailing tool; exact model unverified |
+| **Distribution** | The cosmetics pole's business model: bringing a Cameroonian-origin cosmetics brand, established internationally, to business customers in Central Africa. | No system record - a B2B relationship handled by the sales team |
 | **Enquiry** | A message a visitor submits through the contact form: identity, contact details, subject, message, tagged with a pole and optionally marked as a quote request. Synonym: contact request. See [divergences](#where-business-and-code-disagree). | Contact form → lead record; see *Lead* |
 | **Lead** | A potential business relationship for one pole, tracked in that pole's sales pipeline from first contact to a closed outcome. Every website enquiry becomes one. See [divergences](#where-business-and-code-disagree). | `crm.lead` in the ERP; created from the website's `LeadPayload` |
 | **Newsletter subscriber** | A person who opted in to receive LIONGATE's newsletter by email. See [divergences](#where-business-and-code-disagree). | `mailing.contact` in the ERP |
@@ -63,7 +64,7 @@ Three places where the word in the code does not mean what the business means. I
 ## Open Points
 
 - **Stakeholder confirmation pending** - definitions must be reviewed by a business stakeholder before the note under Purpose is removed. The authority rule (business definition wins) was adopted during drafting and needs the same ratification.
-- Ownership for maintaining the glossary is unassigned - the wiki-wide named-owners gap recorded in [Project Management & Delivery](ProjectManagement--Index).
+- **ERP vocabulary incomplete.** The term list reflects the enquiry-to-sales and content funnel; it does not yet cover the ERP's confirmed HR, finance, and project/maintenance functions (see [Product Overview](Overview--Product-Overview)). Add terms for that scope once verified against the real system, following the same discipline as the terms above.
 
 Resolved during drafting: **one glossary covers the whole portfolio** - the two platforms share one business domain; revisit only if a platform grows a domain of its own. Working language is English, with public French labels recorded per entry.
 

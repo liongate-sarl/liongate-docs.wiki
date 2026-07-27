@@ -1,6 +1,5 @@
 # Overview & Product Domain
 
----
 
 ## Purpose
 
@@ -8,7 +7,7 @@ This module is the entry point to LIONGATE's company-level context: what the com
 
 It exists so a reader can pick the page that answers their question without opening every page in the section. It is written for new joiners first - read it before the process modules, which assume this context - and for any team member who needs a company fact, a term, or a dependency checked quickly.
 
----
+
 
 ## Pages
 
@@ -38,19 +37,3 @@ The other two pages are references, not reading: consult the [Business Domain Gl
 - **Client-project documentation** - each client project keeps its own documentation; this wiki documents LIONGATE only
 - **Business strategy and roadmap** - deliberately outside this wiki
 
----
-
-## Open Points
-
-- Ownership of this index is unassigned - named owners do not yet exist for any module (same gap recorded in [Project Management & Delivery](ProjectManagement--Index)).
-- Several pages in the section carry their own pending stakeholder confirmations; those are tracked on each page, not here.
-
----
-
-## Definition of Done (for this module)
-
-- [x] All four content pages written
-- [x] Section index written, with reading order and section boundary
-- [x] Purpose and audience documented
-- [x] Index re-verified against the completed pages, with no duplicated content
-- [x] Open points resolved or recorded above
