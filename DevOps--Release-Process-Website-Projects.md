@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document exists to give everyone on the team - developers, QA, and operations - a single, shared reference for how code moves from a developer's machine into production on website projects. Without a documented process, releases become inconsistent: some changes skip testing, staging environments drift from production, and rollbacks become guesswork under pressure. This page standardizes the release flow so that every deployment is reliable, repeatable, fast to execute, and easy to reverse if something goes wrong.
+This document exists to give everyone on the team — developers, QA, and operations — a single, shared reference for how code moves from a developer's machine into production on website projects. Without a documented process, releases become inconsistent: some changes skip testing, staging environments drift from production, and rollbacks become guesswork under pressure. This page standardizes the release flow so that every deployment is reliable, repeatable, fast to execute, and easy to reverse if something goes wrong.
 
 ---
 
@@ -28,7 +28,7 @@ flowchart LR
 Before following this release process, you should have:
 
 - **Repository access** with permission to open pull requests and, for approvers, permission to merge to the main/release branch.
-- **CI/CD pipeline access** (e.g., GitHub Actions, GitLab CI, Jenkins) - familiarity with reading pipeline logs and re-running failed jobs.
+- **CI/CD pipeline access** (e.g., GitHub Actions, GitLab CI, Jenkins) — familiarity with reading pipeline logs and re-running failed jobs.
 - **Staging environment credentials** to view deployed builds and run manual QA checks where needed.
 - **Basic understanding of the deployment strategy in use** (blue-green or canary) for this project.
 - **CDN / cache management access**, if your role involves invalidating caches for static assets.
@@ -46,23 +46,23 @@ Developers commit their changes to a feature branch and open a pull request (PR)
 
 The CI/CD pipeline runs automatically on every PR and includes:
 
-- **Linting** - enforces code style and catches simple errors early.
-- **Build** - compiles/bundles the application to confirm it builds successfully.
-- **Automated tests** - unit and integration tests validate functionality.
+- **Linting** — enforces code style and catches simple errors early.
+- **Build** — compiles/bundles the application to confirm it builds successfully.
+- **Automated tests** — unit and integration tests validate functionality.
 
 If any step fails, the pipeline blocks merging until the issue is fixed.
 
 ### 3. Staging Deployment
 
-Once tests pass and the PR is merged, the build is deployed automatically to a **staging environment**. Environment parity is critical here - staging should mirror production in configuration (infrastructure, environment variables, dependencies, data shape) so that bugs surface before release rather than after.
+Once tests pass and the PR is merged, the build is deployed automatically to a **staging environment**. Environment parity is critical here — staging should mirror production in configuration (infrastructure, environment variables, dependencies, data shape) so that bugs surface before release rather than after.
 
 ### 4. QA Testing
 
 In staging, the team performs:
 
-- **Integration testing** - verifying that services and components work together correctly.
-- **Performance testing** - checking load times, responsiveness, and resource usage.
-- **User acceptance testing (UAT)** - confirming the feature meets business/user requirements.
+- **Integration testing** — verifying that services and components work together correctly.
+- **Performance testing** — checking load times, responsiveness, and resource usage.
+- **User acceptance testing (UAT)** — confirming the feature meets business/user requirements.
 
 Only after QA approval does the release move toward production.
 
@@ -70,8 +70,8 @@ Only after QA approval does the release move toward production.
 
 Approved releases are promoted to production via automated deployment. To avoid downtime, teams typically use:
 
-- **Blue-green deployment** - a new ("green") environment is deployed alongside the current ("blue") one; traffic is switched over only once the green environment is verified healthy.
-- **Canary deployment** - the new version is rolled out to a small subset of users/traffic first, then gradually expanded as confidence builds.
+- **Blue-green deployment** — a new ("green") environment is deployed alongside the current ("blue") one; traffic is switched over only once the green environment is verified healthy.
+- **Canary deployment** — the new version is rolled out to a small subset of users/traffic first, then gradually expanded as confidence builds.
 
 Every release is **tagged** (e.g., via Git tags or version numbers) so it can be uniquely identified and referenced later. A **rollback plan** must be defined and ready before deployment begins.
 
@@ -109,16 +109,16 @@ flowchart TD
 
 In day-to-day work, developers should follow this sequence:
 
-1. **Branch and code** - create a feature branch, implement changes, commit locally.
-2. **Open a PR** - push the branch and open a pull request against the main/release branch. This automatically triggers linting, build, and test jobs.
-3. **Address CI feedback** - if the pipeline fails, fix the issue and push again; do not attempt to bypass failing checks.
-4. **Get review approval** - request review from a teammate; incorporate feedback as needed.
-5. **Merge and verify staging** - once merged, confirm the change appears correctly in staging and coordinate with QA for integration, performance, and UAT sign-off.
-6. **Request release promotion** - after QA approval, follow the team's process to promote the build to production (this may be automatic on merge to a release branch, or may require a manual approval step, depending on the project).
-7. **Tag the release** - ensure the deployed version is tagged for traceability.
-8. **Watch monitoring dashboards** - after deployment, keep an eye on error rates and performance metrics for a defined window (e.g., 30–60 minutes) to catch regressions early.
-9. **Invalidate CDN cache** - if static assets changed, confirm the cache invalidation step ran as part of the pipeline.
-10. **Roll back if necessary** - if monitoring reveals a critical issue, trigger the rollback plan immediately rather than attempting a hot fix under pressure.
+1. **Branch and code** — create a feature branch, implement changes, commit locally.
+2. **Open a PR** — push the branch and open a pull request against the main/release branch. This automatically triggers linting, build, and test jobs.
+3. **Address CI feedback** — if the pipeline fails, fix the issue and push again; do not attempt to bypass failing checks.
+4. **Get review approval** — request review from a teammate; incorporate feedback as needed.
+5. **Merge and verify staging** — once merged, confirm the change appears correctly in staging and coordinate with QA for integration, performance, and UAT sign-off.
+6. **Request release promotion** — after QA approval, follow the team's process to promote the build to production (this may be automatic on merge to a release branch, or may require a manual approval step, depending on the project).
+7. **Tag the release** — ensure the deployed version is tagged for traceability.
+8. **Watch monitoring dashboards** — after deployment, keep an eye on error rates and performance metrics for a defined window (e.g., 30–60 minutes) to catch regressions early.
+9. **Invalidate CDN cache** — if static assets changed, confirm the cache invalidation step ran as part of the pipeline.
+10. **Roll back if necessary** — if monitoring reveals a critical issue, trigger the rollback plan immediately rather than attempting a hot fix under pressure.
 
 ---
 
@@ -128,7 +128,7 @@ In day-to-day work, developers should follow this sequence:
 | ------------------------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | CI build fails on lint step                      | Code style violations                                      | Run the linter locally before pushing; fix reported issues                                   |
 | Tests pass locally but fail in CI                | Environment differences (Node/package versions, env vars)  | Align local dev environment with CI configuration; check pipeline logs for exact error       |
-| Staging behaves differently than local dev       | Staging config drift from production/local                 | Verify environment parity - check environment variables, feature flags, and service versions |
+| Staging behaves differently than local dev       | Staging config drift from production/local                 | Verify environment parity — check environment variables, feature flags, and service versions |
 | QA finds bugs late in staging                    | Insufficient test coverage earlier in pipeline             | Add missing unit/integration tests; consider adding checks earlier in CI                     |
 | Production deployment causes errors post-release | Untested edge case, bad config, or dependency issue        | Trigger rollback plan immediately; investigate root cause in staging before re-attempting    |
 | Blue-green switch causes downtime                | Health checks on green environment insufficient or skipped | Strengthen health check criteria before allowing traffic switch                              |
