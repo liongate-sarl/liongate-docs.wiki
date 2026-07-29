@@ -1,5 +1,3 @@
-# SEO Guidelines
-
 > [!NOTE]
 > This page defines general SEO standards applicable to any web project, independent of framework or stack. Rules are written as principles and structure, not framework-specific code - adapt the implementation pattern to whatever templating/rendering system the project uses.
 
