@@ -1,5 +1,3 @@
-# First-Week Onboarding Checklist
-
 ## Purpose
 
 This page provides new team members with a structured roadmap for their first five days.
