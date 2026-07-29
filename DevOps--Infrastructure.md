@@ -1,5 +1,3 @@
-# DevOps & Infrastructure
-
 ## Purpose
 
 This document exists to explain the systems, tools, and practices that make up our DevOps infrastructure, and why they matter. Without a shared reference, teams risk provisioning resources inconsistently, letting environments drift apart, or shipping changes without adequate monitoring — all of which lead to outages and hard-to-diagnose bugs. This page gives engineers a common understanding of the infrastructure foundation so that deployments stay reproducible, environments stay consistent, and issues are caught early.
