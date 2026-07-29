@@ -1,5 +1,3 @@
-# Local Development Setup
-
 ## Purpose
 
 This is a step-by-step **"Zero-to-Hero"** guide for setting up your local development environment.
