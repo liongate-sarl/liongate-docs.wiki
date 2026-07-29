@@ -1,7 +1,3 @@
-# Code Review & PR Guidelines
-
----
-
 ## 1. Introduction & Objectives
 
 **Purpose:** Code review exists to maintain code quality, spread knowledge across the team, and catch bugs before they reach production - not to gatekeep or slow delivery down.
