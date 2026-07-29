@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Purpose
 
 This page documents the official communication channels used by the team.
