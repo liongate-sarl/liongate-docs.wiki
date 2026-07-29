@@ -1,5 +1,3 @@
-# Hardware & Equipment
-
 ## Purpose
 
 This page documents the hardware, equipment, and network connectivity provided to new team members during onboarding.
