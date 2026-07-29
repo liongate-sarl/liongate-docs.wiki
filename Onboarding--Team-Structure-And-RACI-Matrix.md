@@ -1,5 +1,3 @@
-# Team Structure & RACI Matrix
-
 ## Purpose
 
 This page maps the team's structure, service owners, repository maintainers, and subject matter experts.
