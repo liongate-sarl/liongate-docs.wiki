@@ -1,5 +1,3 @@
-# Software & Accounts
-
 ## Purpose
 
 This page documents the software and accounts that must be set up for new team members during onboarding.
