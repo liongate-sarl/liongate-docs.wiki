@@ -30,7 +30,6 @@
 - [Hardware & Equipment](Onboarding--Hardware-And-Equipment)
 - [Software & Accounts](Onboarding--Software-And-Accounts)
 - [Development Tools](Onboarding--Development-Tools)
-- [Getting Started](Onboarding--Getting-Started)
 - [Local Development Setup](Onboarding--Local-Development-Setup)
 - [First Week Onboarding Checklist](Onboarding--First-Week-Onboarding-Checklist)
 - [Team Structure & RACI Matrix](Onboarding--Team-Structure-And-RACI-Matrix)
