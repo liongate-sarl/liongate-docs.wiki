@@ -82,22 +82,21 @@ It is set at triage and can change at any time. It reflects what matters now, no
 
 Estimation happens at [Backlog Grooming](ProjectManagement--Sprint-Process#backlog-grooming) and is agreed by the team together, for example with planning poker, rather than assigned by one person. An item cannot leave `Ready` without an estimate, because the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready) requires one.
 
-The team agrees an **Effort** in story points on a Fibonacci scale: 1, 2, 3, 5, 8, 13. Points express relative complexity, which is what a team can judge reliably; nobody can intuit "eleven hours", but most people can tell that one job is roughly twice another.
+The team agrees an **Effort** in story points on a Fibonacci scale: 1, 2, 3, 5, 8. Points express relative complexity, which is what a team can judge reliably; nobody can intuit "eleven hours", but most people can tell that one job is roughly twice another.
 
-Each point value has a fixed **Estimate** in hours. That is the number the [capacity check](ProjectManagement--Sprint-Process#capacity) uses, since a commitment measured in hours needs hours to check it:
+Each point value maps to an **Estimate** in hours. That is the number the [capacity check](ProjectManagement--Sprint-Process#capacity) uses, since a commitment measured in hours needs hours to check it:
 
 | Effort | Estimate | Size |
 | --- | --- | --- |
-| 1 | 1 h | XS |
-| 2 | 4 h | XS |
-| 3 | 5–7 h | S |
-| 5 | 15 h | M |
-| 8 | 16–24 h | L |
-| 13 | 40 h | XL |
+| 1 | ≤ 2 h | XS |
+| 2 | 3–4 h | S |
+| 3 | 5–6 h | M |
+| 5 | 7–8 h | L |
+| 8 | 9–24 h | XL |
 
 The three scales are one sizing seen three ways: coarse at triage, relative at grooming, and in hours for planning. The table is the conversion between them, so they cannot drift apart. Where a refined Effort lands outside the Size set at triage, the Size is corrected.
 
-**13 points, or 40 hours, is the ceiling for a single issue.** That is already two thirds of one person's [sprint capacity](ProjectManagement--Sprint-Process#capacity). Anything the team sizes above it is split before planning, or it was never an executable issue and belongs as a Story or Epic with children beneath it.
+**8 points, or 24 hours, is the ceiling for a single issue.** That is already two fifths of one person's [sprint capacity](ProjectManagement--Sprint-Process#capacity). Anything the team sizes above it is split before planning, or it was never an executable issue and belongs as a Story or Epic with children beneath it.
 
 Both fields are defined on [Tools & Reporting](ProjectManagement--Tools-And-Reporting#fields).
 
