@@ -133,7 +133,7 @@ flowchart LR
     H --> F
     G --> I[🧪 QA Testing]
     I --> J[🐞 Bug Fixing]
-    J --> G
+    J --> F
     I --> K[🚢 Ready for Release]
     K --> L[✔ Done]
     L --> M[✅ Approved]
