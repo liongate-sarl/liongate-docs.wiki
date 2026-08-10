@@ -31,7 +31,7 @@ The other two pages are references, not reading: consult the [Business Domain Gl
 - **How work is planned and delivered** - methodology, roles, tickets, sprints: [Project Management & Delivery](ProjectManagement--Index)
 - **Engineering practice** - git workflow, branching, testing, code style: [Development & Engineering Standards](Development--Index)
 - **System internals** - architecture, component diagrams, data flows: [Technical Architecture & Governance](Architecture--Index)
-- **Getting set up** - accounts, tools, local environment: [Onboarding & People Enablement](Onboarding--Getting-Started)
+- **Getting set up** - accounts, tools, local environment: [Onboarding & People Enablement](Onboarding--Index)
 - **Client-project documentation** - each client project keeps its own documentation; this wiki documents LIONGATE only
 - **Business strategy and roadmap** - deliberately outside this wiki
 

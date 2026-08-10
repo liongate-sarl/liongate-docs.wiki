@@ -131,6 +131,6 @@ Use this ordered checklist for each new joiner:
 
 - [Hardware & Equipment](Onboarding--Hardware-And-Equipment)
 - [Development Tools](Onboarding--Development-Tools)
-- [Getting Started](Onboarding--Getting-Started)
+- [Getting Started](Onboarding--Index)
 - [First Week Onboarding Checklist](Onboarding--First-Week-Onboarding-Checklist)
 - [Team Structure & RACI Matrix](Onboarding--Team-Structure-And-RACI-Matrix)

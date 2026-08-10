@@ -119,7 +119,7 @@ The new joiner and their manager can track progress against this checklist:
 - [Hardware & Equipment](Onboarding--Hardware-And-Equipment)
 - [Software & Accounts](Onboarding--Software-And-Accounts)
 - [Development Tools](Onboarding--Development-Tools)
-- [Getting Started](Onboarding--Getting-Started)
+- [Getting Started](Onboarding--Index)
 - [Local Development Setup](Onboarding--Local-Development-Setup)
 - [Team Structure & RACI Matrix](Onboarding--Team-Structure-And-RACI-Matrix)
 - [Development Workflow](Development--Workflow)

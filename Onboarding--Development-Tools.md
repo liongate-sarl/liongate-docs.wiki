@@ -80,7 +80,7 @@ git config --global user.email "you@company-domain"
 
 ### 3. Getting Started
 
-- Review the [Development Workflow](Development--Workflow) and [Getting Started](Onboarding--Getting-Started) documentation.
+- Review the [Development Workflow](Development--Workflow) and [Getting Started](Onboarding--Index) documentation.
 - Complete the day-one development environment checklist below.
 
 ### 4. Day-One Development Environment Readiness Checklist
@@ -125,5 +125,5 @@ Use this checklist for each new developer:
 - [Hardware & Equipment](Onboarding--Hardware-And-Equipment)
 - [Software & Accounts](Onboarding--Software-And-Accounts)
 - [Local Development Setup](Onboarding--Local-Development-Setup)
-- [Getting Started](Onboarding--Getting-Started)
+- [Getting Started](Onboarding--Index)
 - [Development Workflow](Development--Workflow)

@@ -230,6 +230,6 @@ If all three are true, your local environment is ready.
 - [Hardware & Equipment](Onboarding--Hardware-And-Equipment)
 - [Software & Accounts](Onboarding--Software-And-Accounts)
 - [Development Tools](Onboarding--Development-Tools)
-- [Getting Started](Onboarding--Getting-Started)
+- [Getting Started](Onboarding--Index)
 - [First Week Onboarding Checklist](Onboarding--First-Week-Onboarding-Checklist)
 - [Development Workflow](Development--Workflow)

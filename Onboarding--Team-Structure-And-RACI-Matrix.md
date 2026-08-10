@@ -25,7 +25,7 @@ This page provides an at-a-glance reference for:
 
 To get the most from this page, you should have:
 
-- Access to the team's communication channels (see [Getting Started](Onboarding--Getting-Started))
+- Access to the team's communication channels (see [Getting Started](Onboarding--Index))
 - Access to the relevant repositories (see [Development Tools](Onboarding--Development-Tools))
 
 ---
@@ -134,13 +134,13 @@ The RACI matrix shows, for each key process, who is **R**esponsible, **A**ccount
 
 **How to reach each owner / maintainer / expert:**
 
-- Use the team's communication channels (see [Getting Started](Onboarding--Getting-Started)).
+- Use the team's communication channels (see [Getting Started](Onboarding--Index)).
 - For quick questions, message the relevant person or team on Signal.
 - For work items, use Odoo.
 
 **Related onboarding pages:**
 
-- [Getting Started](Onboarding--Getting-Started) (communication channels)
+- [Getting Started](Onboarding--Index) (communication channels)
 - [First Week Onboarding Checklist](Onboarding--First-Week-Onboarding-Checklist)
 
 > **Open point:** Confirm the preferred contact method for each owner/maintainer/expert.
@@ -169,7 +169,7 @@ The RACI matrix shows, for each key process, who is **R**esponsible, **A**ccount
 
 ## References
 
-- [Getting Started](Onboarding--Getting-Started)
+- [Getting Started](Onboarding--Index)
 - [First Week Onboarding Checklist](Onboarding--First-Week-Onboarding-Checklist)
 - [Hardware & Equipment](Onboarding--Hardware-And-Equipment)
 - [Software & Accounts](Onboarding--Software-And-Accounts)

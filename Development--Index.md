@@ -58,7 +58,7 @@ Covers required testing levels, unit testing practices, integration testing guid
 Covers when documentation is required, documentation structure rules, naming conventions, and maintenance responsibilities.
 
 - [Home](Home) - wiki entry point and structure; supersedes the earlier Wiki Structure Review page
-- [Getting Started](Onboarding--Getting-Started) - onboarding doc, references setup and conventions
+- [Getting Started](Onboarding--Index) - onboarding doc, references setup and conventions
 
 ---
 
@@ -78,7 +78,7 @@ Covers required development tools, local environment setup expectations, recomme
 - [Development Tools](Onboarding--Development-Tools)
 - [Hardware & Equipment](Onboarding--Hardware-And-Equipment)
 - [Software & Accounts](Onboarding--Software-And-Accounts)
-- [Getting Started](Onboarding--Getting-Started) - local setup and developer onboarding
+- [Getting Started](Onboarding--Index) - local setup and developer onboarding
 
 ---
 
