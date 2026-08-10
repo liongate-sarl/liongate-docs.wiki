@@ -179,6 +179,6 @@ To avoid duplication across engineering standards, specific operational topics a
 - **Authentication, OAuth 2.0, JWTs & RBAC:** Governed by the [Access Control & IAM Matrix](Security--Access-Control-And-IAM-Matrix).
 - **API Keys, Secrets & Vault Injection:** Governed by the [Secret Management Guidelines](Security--Secret-Management-Guidelines).
 - **Security Scanning & OWASP Compliance:** Governed by the [Information Security Policy](Security--Information-Security-Policy).
-- **API Gateway Rate Limiting & NGINX Infrastructure:** Governed by [DevOps & Infrastructure](DevOps--DevOps-And-Infrastructure).
+- **API Gateway Rate Limiting & NGINX Infrastructure:** Governed by [DevOps & Infrastructure](DevOps--Infrastructure).
 
 ---

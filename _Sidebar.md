@@ -89,5 +89,5 @@
 
 ## [Growth, Content & Meta Administration](Growth--Index)
 
-- [SEO Guidelines](Growth--SEO-Guidelines)
+- [SEO Guidelines](Growth--Seo-Guidelines)
 - [Wiki Structure Review](Growth--Wiki-Structure-Review)

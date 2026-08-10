@@ -36,7 +36,7 @@ This documentation covers:
 
 ## Infrastructure
 
-- [DevOps & Infrastructure](DevOps--DevOps-And-Infrastructure)
+- [DevOps & Infrastructure](DevOps--Infrastructure)
 
 ---
 
