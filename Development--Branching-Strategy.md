@@ -67,7 +67,7 @@ release/2026.08.0
 ```
 
 > [!NOTE]
-> A branch with no issue number is a signal the work doesn't have an issue yet - see [Development Workflow §3.1](Development--Workflow).
+> A branch with no issue number is a signal the work doesn't have an issue yet - see [Development Workflow](Development--Workflow#1-start-from-a-ticket).
 
 ---
 

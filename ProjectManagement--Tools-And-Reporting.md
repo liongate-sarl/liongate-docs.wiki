@@ -16,11 +16,11 @@ Document the tools the team uses to plan and track work, define every field on t
 The board holds:
 
 - **The backlog**: every issue, ordered by priority.
-- **The workflow**: the [twelve columns](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states) showing where each item is.
+- **The workflow**: the [fifteen columns](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states) showing where each item is.
 - **Iterations**: the two-week sprints work is planned into. See [Sprint Process](ProjectManagement--Sprint-Process).
 - **Insights**: the charts behind the metrics below.
 
-**The board holds issues, not pull requests.** A pull request links to the issue it implements; it does not get its own card. Tracking both counts one piece of work twice.
+The board holds **issues, not pull requests** — a pull request rides on the card of the issue it implements. See [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow#overview).
 
 Work in progress is limited **per assignee at Sprint Planning**, not per column. See [Capacity](ProjectManagement--Sprint-Process#capacity). A column count tells you where work has piled up; it cannot stop anyone taking on too much, because the limit has to apply at the moment the commitment is made.
 
@@ -41,7 +41,7 @@ Each field has one job. Several of them look like they measure the same thing; t
 | **Type** | One of the configured types | Triage | PM | The nature of the work. See the [precedence rule](ProjectManagement--Ticket-And-Issue-Workflow#issue-type). |
 | **Priority** | Critical / High / Medium / Low | Triage | PM | Urgency and ordering. Not a measure of size. |
 | **Size** | XS / S / M / L / XL | Triage | PM + Tech Lead | A coarse first read, before anything has been refined. Lets an Epic or a quarter be sized without grooming every child issue. |
-| **Effort** | Story points: 1, 2, 3, 5, 8, 13 | Grooming | The team, together | Relative complexity. Drives velocity. |
+| **Effort** | Story points: 1, 2, 3, 5, 8 | Grooming | The team, together | Relative complexity. Drives velocity. 8 is the ceiling; larger items are split. |
 | **Estimate** | Hours | Grooming | The team, together | The hours equivalent of Effort. **The field the [capacity check](ProjectManagement--Sprint-Process#capacity) uses.** |
 | **Iteration** | Two-week sprint | Sprint Planning | PM | Which sprint the item belongs to. |
 | **Milestone** | `Release vX.Y` | Triage or planning | PM | Which release the item ships in. |
@@ -57,7 +57,7 @@ Size, Effort, and Estimate are **one sizing on three scales**, not three separat
 | **Effort** | How complex, relative to other work? | Velocity |
 | **Estimate** | How many hours? | The 60-hour capacity check at planning |
 
-Points are what a team can actually judge; nobody can intuit "eleven hours", but most people can tell that one job is roughly twice another. Hours are what a capacity rule needs. The [conversion table](ProjectManagement--Work-Intake-And-Prioritization#estimation) ties them together so they cannot drift: an Effort of 5 is always 15 hours and always Size M.
+Points are what a team can actually judge; nobody can intuit "eleven hours", but most people can tell that one job is roughly twice another. Hours are what a capacity rule needs. The [conversion table](ProjectManagement--Work-Intake-And-Prioritization#estimation) ties them together so they cannot drift: an Effort of 5 is always 7–8 hours and always Size L.
 
 Two rules keep this from decaying:
 
@@ -89,6 +89,9 @@ A milestone is a **release**, named `Release vX.Y`. It answers "what is shipping
 
 An item is assigned to a milestone at triage or planning, and the milestone closes when everything in it is in production. The milestone's completion percentage is the readiness view for the [release](ProjectManagement--Sprint-Process#release).
 
+> [!IMPORTANT]
+> **The milestone is the only record of what is in production.** The board stops at `Done`, which means verified on staging. If milestones are not closed promptly, nothing anywhere answers "has this shipped?".
+
 ---
 
 ## Metrics
@@ -105,8 +108,9 @@ How we use them:
 | **Sprint burndown** | Whether the sprint is on track for its committed scope | Remaining work over the sprint |
 | **Cycle time** | How long an item takes from `In Progress` to `Done` | Column timestamps |
 | **Throughput** | Items completed per sprint | Count reaching `Done` |
-| **Release queue** | How much verified work is waiting to ship | Items in `Ready for Release` |
-| **Rework rate** | How often work comes back, a quality signal | Items entering `Changes Requested` or `Bug Fixing` |
+| **Verification queue** | How much deployed work is waiting on QA | Items in `To Test` |
+| **Release queue** | How much verified work is waiting to ship | Items in `Done` whose milestone is still open |
+| **Rework rate** | How often work comes back, a quality signal | Items entering `Changes Requested` or `Bug` |
 
 Velocity is only meaningful once `Effort` is filled consistently. Until then, use **throughput**, a straight count of items, which needs no estimate to be trustworthy.
 

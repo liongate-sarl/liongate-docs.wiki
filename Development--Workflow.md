@@ -1,474 +1,112 @@
-# 01 - Development Workflow (Operational State Machine)
+
+## Purpose
+
+Describe the git side of delivery: what a developer does between picking up a planned ticket and handing the change to QA on staging. Branches, commits, pull requests, merges.
+
+The board lifecycle — the columns, who owns each one, what moves a ticket between them — is owned by [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow). This page does not restate it.
 
 ---
 
-## 1. Purpose
+## Overview
 
-This document defines the **standard development workflow** for the engineering organization.
+Two systems track the same piece of work and have to move together:
 
-It establishes how work moves from a **raw idea** to **validated production software**, ensuring:
+- **The board** records *where* the work is: one card, moving through the columns from `Ideas` to `Done`.
+- **Git** records *what* the work changed: one branch, its commits, one pull request.
 
-- Consistency across teams
-- Clear ownership and accountability
-- High-quality deliverables
-- Predictable delivery cycles
+The contract between them is that a card moves because a git event happened, never ahead of it. A card in `To Review` with no open pull request is the failure this rule exists to prevent.
 
-This workflow acts as the **operational state machine** governing all engineering execution.
+The columns below are the ones a developer acts in. Their definitions, owners, and exit criteria are on [Workflow states](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states); this table only says what has to be true in git for each one.
 
----
+| Column | What has happened in git |
+| --- | --- |
+| `To Do` | Nothing yet |
+| `In Progress` | Branch cut from `develop` |
+| `To Review` | Pull request opened against `develop` |
+| `In Review` | — |
+| `Changes Requested` | — |
+| `Approved` | Pull request approved, not yet merged |
+| `To Deploy` | Merged into `develop` |
+| `To Test` | Deployed to staging |
 
-## 2. Core Principles
+`In Review` and `Changes Requested` have no git event of their own: both are review activity on the pull request opened at `To Review`.
 
-### 2.1 Single Source of Truth
-
-Every unit of work must be tracked as a **structured issue**.
-
----
-
-### 2.2 Explicit State Transitions
-
-Work progresses through clearly defined lifecycle stages with no ambiguity.
-
----
-
-### 2.3 Quality-First Execution
-
-No work enters development or production without passing defined quality gates.
+> [!IMPORTANT]
+> `Approved` is a pull-request outcome, not a sign-off. It means a reviewer approved the change and it is not yet merged, which is why it sits mid-flow rather than at the end. `To Test` is where a developer's involvement normally ends, and [`Done` stops at staging](ProjectManagement--Ticket-Standards#definition-of-done).
 
 ---
 
-### 2.4 Flexibility with Governance
+## Working a ticket
 
-Processes and templates can evolve-but must be **agreed upon and standardized per use case**.
+### 1. Start from a ticket
 
----
+Work begins from an issue that is in `To Do` and assigned to you. The issue is the reference for scope and acceptance criteria — see [Ticket Standards](ProjectManagement--Ticket-Standards) for what it must contain.
 
-### 2.5 Environment Consistency
+If there is no issue, raise one first. Everything downstream — branch name, commit footer, pull request link — is keyed to the issue number, so work started without one has no traceable path back to the board.
 
-Development, staging, and production environments must behave consistently.
+### 2. Branch
 
----
+Cut from `develop` (from `main` for a hotfix), named `<type>/<issue-number>-<short-description>`. Full rules, protected branches, and merge targets: [Branching Strategy](Development--Branching-Strategy).
 
-## 3. Issue Management Standard
+### 3. Commit
 
-### 3.1 Role of an Issue
+Conventional Commits with a `Refs: <TICKET-ID>` footer on every commit, one logical change per commit. Format, type table, and a worked example: [Commit Message Guidelines](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/COMMIT_MESSSAGE_TEMPLATE.md).
 
-An issue represents a **unit of work** and is the **authoritative reference** for:
+The footer is what makes a commit traceable in isolation — a `git log` line has to be readable without the pull request that carried it.
 
-- Requirements
-- Technical scope
-- Implementation details
-- Validation criteria
-- Progress tracking
+### 4. Open a pull request
 
-No work should begin without a properly defined issue.
+Against `develop`, using the [Pull Request Template](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/PULL_REQUEST_TEMPLATE.md), linking the issue with `Closes #<issue-number>`. Self-test before requesting review, and include the automated tests the change calls for. Submission standards: [Code Review & PR Guidelines §2](Development--Code-Review-And-PR-Guidelines#2-pull-request-pr-submission-standards).
 
----
+The pull request is attached to the issue's card and never gets one of its own — see [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow#overview).
 
-### 3.2 Issue Content Standard
+### 5. Review and merge
 
-All issues should follow a **structured format** to ensure clarity and completeness.
+Reviewer expectations, comment severity, approval criteria, and the squash-and-merge default: [Code Review & PR Guidelines](Development--Code-Review-And-PR-Guidelines).
 
-### Important
+Rework re-enters at `To Review`, whether it came from `Changes Requested` or from a defect QA found after deployment. No fix reaches QA without being reviewed again.
 
-The issue template is a **recommended baseline**, not a rigid constraint.
+### 6. Hand over to staging
 
-- It **can be adapted** based on the type of work:
-  - Feature
-  - Bug
-  - Technical Task
-  - Spike / Research
-  - DevOps / Infrastructure
-
-- Any variation must:
-  - Be clearly defined
-  - Be documented
-  - Be **approved by the engineering team**
-
-Once approved, that version becomes the **standard template for that issue type**.
-
-### Objective
-
-This approach ensures:
-
-- Consistency across teams
-- Flexibility for different workflows
-- High-quality issue definition without slowing execution
-
-### Reference
-
-The full issue structure (Summary, User Story, Context, Acceptance Criteria, Technical Notes, Test Plan, Dependencies, Risks, Definition of Done, Attachments, etc.) is maintained as its own standalone document:
-
-📄 **[Issue Template](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/ISSUE_TEMPLATE.md)**
-
-All new issues must be created from this template.
+Merging into `develop` puts the card in `To Deploy`; the deployment to staging puts it in `To Test`. The developer's part ends there — QA verifies against the acceptance criteria, and only then does the card reach `Done`.
 
 ---
 
-### 3.3 Commit Message Standard
+## Hotfixes
 
-All commits across LIONGATE repositories must follow the organization's Conventional Commits format, with a ticket-reference footer (`Refs: TICKET-ID`) so every commit is traceable back to its issue on the board.
+A hotfix takes the same columns and the same review and verification as anything else. Two things differ, and both are git-side:
 
-The full format, commit type table, rules, and a worked example are maintained as their own standalone document:
+- **The branch is cut from `main`, not `develop`**, and merges back into both — see [Branching Strategy §4](Development--Branching-Strategy#4-branch-lifecycle).
+- **It does not wait for the sprint boundary.** It ships as soon as QA confirms it, per [Release](ProjectManagement--Sprint-Process#release).
 
-📄 **[Commit Message Guidelines](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/COMMIT_MESSSAGE_TEMPLATE.md)**
-
-All commits must be authored according to this template.
-
----
-
-## 4. Work Lifecycle (State Machine)
-
-All issues must progress through the following lifecycle:
-
-```mermaid
-flowchart LR
-    A[Ideas] --> B[Inbox]
-    B --> C[Triage]
-    C --> D[Backlog]
-    D --> E[🎯 Ready]
-    E --> F[👨‍💻 In Progress]
-    F --> G[👥 Code Review]
-    G --> H[🔄 Changes Requested]
-    H --> F
-    G --> I[🧪 QA Testing]
-    I --> J[🐞 Bug Fixing]
-    J --> F
-    I --> K[🚢 Ready for Release]
-    K --> L[✔ Done]
-    L --> M[✅ Approved]
-```
+The urgency is carried by `Priority: Critical` and `Type: Hotfix` on the ticket, not by skipping columns.
 
 ---
 
-## 4.1 Ideas
+## Local environment standards
 
-- **Owner:** Anyone
-- **Purpose:** Capture raw ideas or observations
+Two rules every repository is held to, independent of stack:
 
-- **Characteristics:**
-  - Unstructured
-  - Not validated
+- **One-command startup.** Docker Compose or a dev container brings the full local environment up. A README describing a manual sequence of installs is not a substitute.
+- **No secrets in git.** `.env.example` is committed with every key present and no real values; `.env` is git-ignored. Real credentials come from the approved secret store.
 
-- **Exit Criteria:**
-  - Worth evaluating → Inbox
+Step-by-step setup for a new machine is on [Local Development Setup](Onboarding--Local-Development-Setup).
 
 ---
 
-## 4.2 Inbox
+## Open Points
 
-- **Owner:** Product / Tech Lead
-- **Purpose:** Central intake queue
-
-- **Activities:**
-  - Initial filtering
-  - Remove duplicates
-
-- **Exit Criteria:**
-  - Ready for evaluation → Triage
+- [ ] **How is a hotfix verified?** It is cut from `main`, but `To Deploy` deploys `develop` to staging. Confirm what a hotfix is verified against before it ships.
+- [ ] Confirm whether `To Deploy` → `To Test` is automated by the pipeline on merge or moved by hand. The [column owner](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states) is the Tech Lead either way.
+- [ ] The commit and pull request templates exist both in the `liongate-docs` repository and as wiki pages ([Commit Message Guide](Commit-Message-Guide), [Pull Request Template](Pull-Request-Template), [Issue Template](Issue-Template)). Decide which copy is canonical and retire the other; the wiki copies are currently unlinked from the sidebar.
 
 ---
 
-## 4.3 Triage
-
-- **Owner:** Product + Tech Lead
-- **Purpose:** Decide relevance and priority
-
-- **Activities:**
-  - Evaluate value and feasibility
-  - Classify type
-
-- **Exit Criteria:**
-  - Accepted → Backlog
-  - Rejected → Closed
-
----
-
-## 4.4 Backlog
-
-- **Owner:** Product
-- **Purpose:** Prioritized pool of work
-
-- **Characteristics:**
-  - Not yet fully refined
-
-- **Exit Criteria:**
-  - Selected for refinement → 🎯 Ready
-
----
-
-## 4.5 🎯 Ready
-
-- **Owner:** Engineering
-
-- **Purpose:**
-  Confirm that the issue is prepared for implementation.
-
-- **Activities:**
-  - Review requirements
-  - Confirm technical understanding
-  - Assign implementation owner
-
-- **Exit Criteria:**
-  - Developer starts implementation → 👨‍💻 In Progress
-
----
-
-## 4.6 👨‍💻 In Progress
-
-- **Owner:** Developer
-
-- **Purpose:**
-  Active implementation of the assigned work.
-
-- **Activities:**
-  - Code development
-  - Local testing
-  - Implementation updates
-
-- **Exit Criteria:**
-  - Pull Request created → 👥 Code Review
-
----
-
-## 4.7 👥 Code Review
-
-- **Owner:** Reviewers
-
-- **Purpose:**
-  Validate implementation quality before testing.
-
-- **Activities:**
-  - Review code changes
-  - Discuss improvements
-  - Verify standards are followed
-
-- **Exit Criteria:**
-  - Approved → 🧪 QA Testing
-  - Changes required → 🔄 Changes Requested
-
----
-
-## 4.8 🔄 Changes Requested
-
-- **Owner:** Developer
-- **Purpose:** Address review feedback
-
-- **Activities:**
-  - Apply requested changes
-  - Update PR
-
-- **Exit Criteria:**
-  - Fixes applied → 👥 Code Review
-
----
-
-## 4.9 🧪 QA Testing
-
-- **Owner:** QA / Product
-
-- **Purpose:**
-  Validate that the implementation meets expected behavior.
-
-- **Activities:**
-  - Functional testing
-  - Regression testing
-  - User acceptance validation
-
-- **Exit Criteria:**
-  - Passed → 🚢 Ready for Release
-  - Failed → 🐞 Bug Fixing
-
----
-
-## 4.10 🐞 Bug Fixing
-
-- **Owner:** Developer
-- **Purpose:** Resolve defects identified during QA
-
-- **Activities:**
-  - Fix bugs
-  - Add/adjust tests if necessary
-
-- **Exit Criteria (STRICT):**
-  - Fix completed → 👥 Code Review
-
-> [!CAUTION]
-> All bug fixes must go through **Code Review again** before returning to QA.
-> Direct transitions from Bug Fixing → QA Testing are not allowed.
-
----
-
-## 4.11 🚢 Ready for Release
-
-- **Owner:** Engineering / DevOps
-- **Purpose:** Prepare production deployment
-
-- **Activities:**
-  - Final validation
-  - Release coordination
-  - Ensure deployment readiness
-
-- **Exit Criteria:**
-  - Deployment executed → ✔ Done
-
----
-
-## 4.12 ✔ Done
-
-- **Owner:** Engineering
-
-- **Purpose:**
-  Confirm successful production deployment.
-
-- **Activities:**
-  - Deployment verification
-  - Production monitoring
-
-- **Exit Criteria:**
-  - Business validation required → ✅ Approved
-
----
-
-## 4.13 ✅ Approved
-
-- **Owner:** Product / Stakeholders
-- **Purpose:** Business validation and closure
-
-- **Activities:**
-  - Confirm expected outcome delivered
-  - Validate against acceptance criteria
-
-- **Exit Criteria:**
-  - Ticket officially closed
-
----
-
-# 5. Quality Gates
-
-Quality gates define the minimum conditions required before work can move between important lifecycle stages.
-
-They do not represent workflow states. They are validation checkpoints applied during the lifecycle.
-
-### 5.1 Definition of Ready (DoR)
-
-Before entering 👨‍💻 In Progress, an issue must satisfy:
-
-- Clear objective
-- Defined scope
-- Acceptance criteria available
-- Dependencies identified
-- Required designs or specifications available
-- Technical approach understood
-
-## If these conditions are not met, the issue remains in 🎯 Ready.
-
-### 5.2 Definition of Done (DoD)
-
-Before reaching ✔ Done, the work must satisfy:
-
-- Implementation completed
-- Code reviewed and approved
-- Automated tests passing
-- Documentation updated where required
-- Successfully validated in QA
-- Successfully deployed
-
----
-
-### 5.3 Business Approval Gate
-
-Before reaching ✅ Approved:
-
-- Expected outcome confirmed
-- Acceptance criteria validated
-- Product/stakeholder approval received
-- Issue can be officially closed
-
----
-
-## 6. Lifecycle Governance Rules
-
-### Rule 1 - Status Reflects Reality
-
-Statuses must always represent actual work state.
-
----
-
-### Rule 2 - Controlled Transitions
-
-Work should follow the lifecycle sequentially unless justified.
-
----
-
-### Rule 3 - Feedback Loops Are Mandatory
-
-- Code Review ↔ Changes Requested
-- QA Testing ↔ Bug Fixing
-
-These loops ensure quality.
-
----
-
-### Rule 4 - No Premature Completion
-
-- ✔ Done = Technical completion
-- ✅ Approved = Business completion
-
-Both are required.
-
----
-
-### Rule 5 - No Work Without Readiness
-
-No issue enters development without meeting DoR.
-
----
-
-## 7. Local Development Standards
-
-### 7.1 Containerized Environments
-
-All projects must support:
-
-- Docker / Docker Compose / Dev Containers
-- One-command startup
-
----
-
-### 7.2 Secrets Management
-
-- No secrets in Git
-- `.env.example` required
-- `.env` ignored
-- Use secure storage for real credentials
-
----
-
-## 8. Outcomes
-
-Adopting this workflow ensures:
-
-- Predictable delivery
-- Clear communication across teams
-- Reduced technical debt
-- High production quality
-- Scalable engineering practices
-
----
-
-## 9. Final Note
-
-This workflow is the **baseline operating system** for engineering.
-
-It defines:
-
-- How work is created
-- How it progresses
-- When it is considered complete
-
-Strict adherence is required to maintain consistency, quality, and scalability across the organization.
-
-```
-
-```
+## References
+
+- [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow): the board lifecycle this page hangs off
+- [Ticket Standards](ProjectManagement--Ticket-Standards): ticket format, Definition of Ready, Definition of Done
+- [Branching Strategy](Development--Branching-Strategy)
+- [Code Review & PR Guidelines](Development--Code-Review-And-PR-Guidelines)
+- [Testing Strategy](Development--Testing-Strategy)
+- [Local Development Setup](Onboarding--Local-Development-Setup)

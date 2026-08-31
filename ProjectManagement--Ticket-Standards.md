@@ -80,7 +80,7 @@ An item is **Ready** to be pulled into a sprint when:
 - [ ] It has an **Effort** and the matching **Estimate**.
 - [ ] It is small enough to complete within one sprint; larger items are split.
 
-The Definition of Ready is checked during [Backlog Grooming](ProjectManagement--Sprint-Process#backlog-grooming), and it is the gate for leaving the `Ready` column. An item that fails any line goes back for refinement rather than into a sprint.
+The Definition of Ready is checked during [Backlog Grooming](ProjectManagement--Sprint-Process#backlog-grooming), and it is the gate for entering the `To Do` column. An item that fails any line goes back for refinement rather than into a sprint.
 
 ---
 
@@ -90,13 +90,15 @@ An item is **Done** when:
 
 - [ ] All acceptance criteria are met.
 - [ ] Code is reviewed and approved.
-- [ ] Tests are written and passing.
-- [ ] QA has verified the work.
+- [ ] Tests are written and passing, at the levels the [Testing Strategy](Development--Testing-Strategy#3-test-taxonomy) calls for.
 - [ ] Relevant documentation is updated.
 - [ ] The change is merged.
-- [ ] **The change is deployed to production**, and the issue closed.
+- [ ] The change is deployed to staging.
+- [ ] **QA has verified the work on staging**, and the issue closed.
 
-**Done means live.** Work that is merged and verified but not yet deployed sits in `Ready for Release`, not `Done`. See [Release](ProjectManagement--Sprint-Process#release). Treating merge as the finish line hides everything waiting to ship.
+**Done means verified on staging.** The change is deployed before it is tested, so a merge alone is not enough — an item sits in `To Test` until QA picks it up. See [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states).
+
+**Live is a separate question, answered by the milestone.** Reaching `Done` does not mean the change is in production; it means it is ready to be. The [milestone](ProjectManagement--Tools-And-Reporting#milestones) closes when everything in it has shipped, and that is the only record of a production release. Treating `Done` as shipped hides everything waiting to go out.
 
 ---
 
@@ -104,7 +106,6 @@ An item is **Done** when:
 
 - [ ] Decide whether distinct templates are needed per work type: Bug, Feature, Spike, and the rest.
 - [ ] Review and ratify both checklists with the team.
-- [ ] Confirm what "tests are written and passing" requires per work type. An Epic or a Spike will not meet it the same way a Feature does.
 
 ---
 
@@ -115,3 +116,4 @@ An item is **Done** when:
 - [Work Intake & Prioritization](ProjectManagement--Work-Intake-And-Prioritization)
 - [Tools & Reporting](ProjectManagement--Tools-And-Reporting)
 - [Code Review & PR Guidelines](Development--Code-Review-And-PR-Guidelines): what "reviewed and approved" requires
+- [Testing Strategy](Development--Testing-Strategy): what "tests written and passing" requires

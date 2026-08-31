@@ -44,7 +44,7 @@ This document is part of the [Development & Engineering Standards](Development--
 
 ## 5. Merging & Approval Workflow
 
-- **Approval criteria** - a PR requires at least one approval before merge; changes to shared infrastructure, security-sensitive code, or core architecture require a tech lead's approval specifically
+- **Approval criteria** - a PR requires at least one approval before merge; changes to shared infrastructure, security-sensitive code, or core architecture require a Tech Lead's approval specifically. A [Reviewer](ProjectManagement--Roles-And-Responsibilities#reviewer) is a hat any developer wears, never for their own change
 - **CI/CD checks** - all required CI checks must pass before a PR is mergeable, per [Branching Strategy Guide §6](Development--Branching-Strategy#6-quality--repository-standards) and the [Testing Strategy §5](Development--Testing-Strategy#5-quality-gates) quality gates: automated test execution (unit + integration, and E2E where applicable), build validation, lint/static analysis, and coverage expectations proportionate to the change's risk - no merging with a red or skipped check
 - **Flaky tests** - a failing check caused by a known flaky test (per [Testing Strategy §6](Development--Testing-Strategy#6-test-reliability--maintenance)) is not grounds to bypass the gate; flag it, link the existing flaky-test ticket (or open one), and get it fixed or quarantined rather than re-running until green
 - **Merge strategy** - Squash and Merge is the default, so `develop`/`main` history stays one commit per PR; noisy WIP commits are squashed away automatically rather than needing manual cleanup
@@ -54,6 +54,11 @@ This document is part of the [Development & Engineering Standards](Development--
 ## 6. Escalation & Conflict Resolution
 
 - **Deadlock protocol** - if author and reviewer can't reach agreement after discussing in the PR thread, the next step is a short synchronous conversation (call or in-person) rather than continuing to go back and forth in comments; if still unresolved, escalate to a tech lead
-- **Tie-breaker** - the Tech Lead (or Engineering Manager, if the Tech Lead is a party to the disagreement) has final say when a decision can't be reached through discussion
+- **Tie-breaker** - the Tech Lead has final say when a decision can't be reached through discussion, being [accountable for code review](ProjectManagement--Roles-And-Responsibilities#raci); where the Tech Lead is a party to the disagreement, a reviewer not involved in it decides
 
 ---
+
+## 7. Open Points
+
+- [ ] Confirm whether changes to shared infrastructure need a **second** reviewer, or whether a single Tech Lead approval is enough. §5 currently says the latter.
+- [ ] Confirm who arbitrates a review deadlock the Tech Lead is themselves party to.

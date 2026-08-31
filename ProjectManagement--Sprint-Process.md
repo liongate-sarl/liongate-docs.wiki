@@ -38,7 +38,7 @@ This is a team synchronisation point, not a status report to management.
 - **When:** the day before the sprint ends.
 - **Goal:** get the top of the backlog ready to be planned.
 - **Activities:** clarify requirements and acceptance criteria, break down items that are too large, and estimate, until they meet the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready).
-- **Output:** groomed, estimated items moved from `Backlog` to `Ready`.
+- **Output:** groomed, estimated items moved from `Triage` to `Backlog`.
 
 Grooming is the qualification step of the [workflow](ProjectManagement--Ticket-And-Issue-Workflow#phases). Nothing reaches a sprint without passing through it. Estimation practice is on [Work Intake & Prioritization](ProjectManagement--Work-Intake-And-Prioritization#estimation).
 
@@ -48,7 +48,8 @@ Grooming is the qualification step of the [workflow](ProjectManagement--Ticket-A
 
 - **When:** the sprint boundary, at the start of the new sprint.
 - **Goal:** agree the sprint scope and goal.
-- **Activities:** review priorities, pull items from `Ready` into the sprint, assign them, run the capacity check below, set the Iteration field, and confirm the sprint goal.
+- **Activities:** review priorities, pull items from `Backlog` into the sprint, assign them, run the capacity check below, set the Iteration field, and confirm the sprint goal.
+- **Output:** items moved to `To Do`, each one meeting the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready).
 - **Output:** a committed sprint backlog on the board, with no assignee over capacity.
 
 ---
@@ -65,14 +66,14 @@ At planning, sum the [Estimate](ProjectManagement--Work-Intake-And-Prioritizatio
 
 ```text
 bangsiren    15 + 15 + 24 + 4   =  58 h  ✔
-dev-two      40 + 15 + 8        =  63 h  ✘  move one item out
+dev-two      24 + 24 + 15       =  63 h  ✘  move one item out
 ```
 
 Anyone over 60 has work moved out before the sprint is committed. Team capacity is the number of people multiplied by 60 hours.
 
 What this means in practice:
 
-- **A 13-point item (40 h) uses two thirds of someone's sprint.** It is the largest a single issue gets; one of those plus 20 hours of anything else is a full commitment. Anything bigger is split before planning.
+- **An 8-point item (24 h) uses two fifths of someone's sprint.** 8 is the top of the [Effort scale](ProjectManagement--Work-Intake-And-Prioritization#estimation), so it is the largest a single issue gets. Anything the team sizes above it is split before planning.
 
 Capacity is enforced per assignee rather than per column. A column count only shows where work has piled up after the fact; what someone commits to at planning is the part we can actually decide.
 
@@ -92,9 +93,11 @@ Capacity is enforced per assignee rather than per column. A column count only sh
 Verified work does not wait for someone to decide it is time to ship. **The sprint boundary is the trigger.**
 
 - **When:** at every sprint boundary, once per fortnight.
-- **What:** everything in `Ready for Release` belonging to the target [milestone](ProjectManagement--Tools-And-Reporting#milestones).
+- **What:** everything in `Done` belonging to the target [milestone](ProjectManagement--Tools-And-Reporting#milestones). `Done` means verified on staging, so a release promotes staging-verified work to production.
 - **Who:** the **Tech Lead** confirms technical readiness and the **QA** confirms every item passed verification. Both are required; there is no separate release manager, and neither role releases alone.
-- **After:** deployed items move to `Done`, and the milestone closes once all of its items are in production.
+- **After:** the milestone closes once all of its items are in production.
+
+The board does not move when a release happens — items are already in `Done`. **The milestone closing is the only record that work went live**, which is why closing it promptly matters. See [Milestones](ProjectManagement--Tools-And-Reporting#milestones).
 
 A **Hotfix** does not wait for the boundary. It follows the same review and verification path, then ships as soon as QA confirms it.
 
@@ -114,6 +117,7 @@ This is a deliberate choice for the team's current size, not an oversight. If st
 - [ ] Confirm whether the retrospective facilitator rotates, and in what order.
 - [ ] Decide how retrospective actions are tracked so they are not lost between sprints.
 - [ ] Confirm the deployment window at the sprint boundary: same day as planning, or the day before.
+- [ ] Confirm who promotes staging-verified work to production, and how the milestone gets closed once it is there.
 
 ---
 

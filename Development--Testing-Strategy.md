@@ -66,8 +66,8 @@ Testing follows a **testing pyramid** approach: more fast, isolated tests at the
 ### 3.4 Manual & Exploratory Testing
 
 - **What's tested:** scenarios that benefit from human judgment - visual/UX quality, unscripted exploration for unexpected behavior, usability, accessibility with assistive technology
-- **How it's run:** performed by QA and/or the developer/reviewer during the QA Testing stage of the [Development Workflow](Development--Workflow), guided by the ticket's acceptance criteria and test plan rather than a fixed script
-- **Ownership:** QA/Product for structured validation; any team member can do exploratory testing on a staging build
+- **How it's run:** performed by QA and/or the developer/reviewer while the ticket sits in [Testing](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states), guided by the ticket's acceptance criteria and test plan rather than a fixed script
+- **Ownership:** [QA](ProjectManagement--Roles-And-Responsibilities#qa) for structured validation; any team member can do exploratory testing on a staging build
 - **When to reach for it:** new UI, ambiguous edge cases not yet worth automating, and as a final sanity check before release - findings that recur should graduate into automated tests over time
 
 ---
@@ -96,7 +96,9 @@ Minimum requirements before code can be merged into a protected branch:
 - **Automated test execution** - the full relevant test suite runs and passes in CI
 - **Build, lint, and type-check gates** - see [Code Style & Formatting §7](Development--Code-Style-And-Formatting#7-continuous-integration-protection).
 - **Coverage expectations** - new code is covered by tests proportionate to its risk and complexity; coverage is a signal, not a target to game
-- **CI pipeline requirements** - all required checks pass before a PR is mergeable, per the [Branching Strategy Guide §6](Development--Branching-Strategy.md#6-quality--repository-standards)
+- **CI pipeline requirements** - all required checks pass before a PR is mergeable, per the [Branching Strategy Guide §6](Development--Branching-Strategy#6-quality--repository-standards)
+
+These are **merge** gates, checked by CI on the pull request. They are not the [Definition of Done](ProjectManagement--Ticket-Standards#definition-of-done), which is checked by QA on staging after the change is deployed. A change can clear every gate here and still not be Done.
 
 ---
 
@@ -124,3 +126,10 @@ Minimum requirements before code can be merged into a protected branch:
 - **Risk:** test data rules may be ignored in development environments → **Mitigation:** enforce security checks and automated validation where possible (e.g. secret-scanning, environment-config linting)
 
 ---
+
+---
+
+## 9. Open Points
+
+- [ ] Define what "tests are written and passing" requires per work type - an Epic or a Spike does not meet it the way a Feature does. The [Definition of Done](ProjectManagement--Ticket-Standards#definition-of-done) defers to this page for the answer.
+- [ ] Set the coverage expectation in §5 concretely enough to be checkable in CI, or state that it stays a reviewer judgement.

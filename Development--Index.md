@@ -19,9 +19,12 @@ It exists to remove inconsistency that comes from technical practices living acr
 
 Covers branching strategy, feature development workflow, pull request process, code review expectations, merge requirements, and release preparation.
 
-- [Development Workflow](Development--Workflow) - the operational state machine (Ideas → Approved), issue lifecycle, quality gates
+- [Development Workflow](Development--Workflow) - the git side of delivery: branch, commit, pull request, merge, and how each maps to a board column
 - [Branching Strategy](Development--Branching-Strategy) - how branching actually works today
 - [Release Management Tools](DevOps--Release-Management-Tools) - full release lifecycle, scoping to post-release follow-up
+
+> [!NOTE]
+> The ticket lifecycle itself - the board columns, their owners, and the Definition of Ready and Done - is owned by [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow) and [Ticket Standards](ProjectManagement--Ticket-Standards). This module covers what happens in git between those columns.
 
 ---
 
@@ -38,10 +41,10 @@ Covers code organization principles, naming conventions, file/folder structure r
 
 Covers branch naming conventions, commit message conventions, commit structure, pull request standards, and conflict resolution practices.
 
-- [Development Workflow](Development--Workflow) - issue tracking and ticket-to-branch traceability
+- [Development Workflow](Development--Workflow) - ticket-to-branch-to-PR traceability
 - [Branching Strategy](Development--Branching-Strategy) - how branching actually works today
 - [COMMIT_MESSSAGE_TEMPLATE](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/COMMIT_MESSSAGE_TEMPLATE.md) - Conventional Commits format, type table, and worked example
-- [ISSUE_TEMPLATE](https://github.com/liongate-sarl/liongate-docs/blob/main/Templates/ISSUE_TEMPLATE.md) - Structured issue template
+- [Ticket Standards](ProjectManagement--Ticket-Standards) - the ticket format a branch is cut against
 
 ---
 
@@ -95,6 +98,6 @@ Shared engineering values guiding all of the above: maintainability, scalability
 
 - Which standards above are **mandatory** vs. **recommended**? (to be decided by engineering stakeholders)
 - Who owns future updates and approvals to this module once created?
-- [Coding Standards](#2-Coding-Standards) and [Security & Quality Standards](#6-security--quality-standards) currently have no home - need new wiki pages, not just links.
+- [Coding Standards](#2-coding-standards) and [Security & Quality Standards](#6-security--quality-standards) currently have no home - need new wiki pages, not just links.
 
 ---

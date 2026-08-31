@@ -40,7 +40,7 @@ No work starts from a verbal ask alone. If it is not an issue, it does not exist
 The PM reviews the Inbox on a regular cadence, with the Tech Lead where technical judgement is needed, and decides:
 
 - **Is it valid?** Is the problem real, and understood well enough to act on?
-- **Is it a duplicate?** If so, close it as *not planned* and link to the original.
+- **Is it a duplicate?** If so, close it as *not planned*, apply `duplicate`, and link to the original. Duplicates are closed, not parked — an open duplicate inflates the board permanently and stops the Inbox ever reaching zero.
 - **Is it in scope?** Work we are not going to do is closed with a reason, not left open indefinitely.
 
 Accepted items are classified before they move on:
@@ -52,12 +52,15 @@ Accepted items are classified before they move on:
 | **Size** | A coarse XS–XL read, refined into an Effort and Estimate at grooming |
 | **Area labels** | The domains the work touches |
 | **Parent** | The Epic or Story it belongs to |
+| **Milestone** | The release it is expected to ship in, where that is already known |
 
 The item then moves to `Backlog`.
 
 ### Backlog
 
-Accepted, classified, and ordered by priority, but not yet refined. Items wait here until grooming.
+Accepted, classified, groomed, and ordered by priority. Items wait here until they are planned into a sprint.
+
+The board grooms inside `Triage` rather than in a separate refinement column, so an item reaching `Backlog` is already estimated. See [Open Points](#open-points).
 
 ---
 
@@ -80,7 +83,7 @@ It is set at triage and can change at any time. It reflects what matters now, no
 
 ## Estimation
 
-Estimation happens at [Backlog Grooming](ProjectManagement--Sprint-Process#backlog-grooming) and is agreed by the team together, for example with planning poker, rather than assigned by one person. An item cannot leave `Ready` without an estimate, because the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready) requires one.
+Estimation happens at [Backlog Grooming](ProjectManagement--Sprint-Process#backlog-grooming) and is agreed by the team together, for example with planning poker, rather than assigned by one person. An item cannot enter `To Do` without an estimate, because the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready) requires one.
 
 The team agrees an **Effort** in story points on a Fibonacci scale: 1, 2, 3, 5, 8. Points express relative complexity, which is what a team can judge reliably; nobody can intuit "eleven hours", but most people can tell that one job is roughly twice another.
 

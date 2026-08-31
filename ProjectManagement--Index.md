@@ -15,7 +15,7 @@ It exists so that delivery practice does not live in individual memory, chat thr
 
 ## 1. Delivery Model
 
-Covers the methodology, the sprint rhythm at a glance, the roles involved, and the five phases every piece of work passes through.
+Covers the methodology, the sprint rhythm at a glance, the roles involved, and the six phases every piece of work passes through.
 
 - [Project Overview](ProjectManagement--Project-Overview) - the delivery model at a glance, and the recommended reading order for this module
 
@@ -57,7 +57,7 @@ Covers the two-week cadence, each ceremony, the per-assignee capacity rule, and 
 
 Covers the board columns, the issue hierarchy, how a type is chosen, and how blocked work is handled.
 
-- [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow) - the twelve columns, the Epic to Story hierarchy, and the type precedence rule
+- [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow) - the fifteen columns, the Epic to Story hierarchy, and the type precedence rule
 
 ---
 
@@ -71,16 +71,19 @@ Covers the GitHub Projects conventions that make the rest of this module enforce
 
 ## 8. Open Points
 
-- [Development Workflow](Development--Workflow) documents the same board lifecycle as [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow), with a thirteenth `Approved` state and a different Definition of Done. One module has to own the lifecycle; the other links to it.
 - Named owners are not yet assigned to the PM, Tech Lead, and QA roles.
-- Several conventions on the child pages are still marked unconfirmed (ceremony timeboxes, triage cadence, board column names).
+- Ceremony timeboxes and the triage cadence are still unconfirmed. Board column names are now verified against the live board.
+- **Production release has no board state.** `Done` means verified on staging, so the [milestone](ProjectManagement--Tools-And-Reporting#milestones) is the only record of what is live. Decide whether to add a `Released` column or to rely on disciplined milestone closure.
+- **Effort 8 maps to a 15-hour band** (9–24 h), where every other value maps to a 1–2 hour range. That makes "read the Estimate off the table" impossible at XL. Either the band splits, or the rule admits an exception.
+- The `Duplicate` and `Needs Clarification` columns still exist on the board. Both are documented as retired here, in favour of closing duplicates and labelling blocked work.
 
 ---
 
 ## 9. Definition of Done (for this module)
 
-- [ ] Module created and linked from the main navigation
-- [ ] All 7 topic areas documented with a direct link
-- [ ] Lifecycle ownership resolved against the Development module
+- [x] Module created and linked from the main navigation
+- [x] All 7 topic areas documented with a direct link
+- [x] Lifecycle verified against the live board (2026-08-28)
+- [x] Lifecycle ownership resolved against the Development module
 - [ ] Reviewed and ratified by the team
 - [ ] Named owners assigned to each role

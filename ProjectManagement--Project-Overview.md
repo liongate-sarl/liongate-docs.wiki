@@ -29,16 +29,11 @@ We follow it pragmatically. A ceremony that stops earning its time gets changed 
 
 ## Sprint cadence
 
-Each sprint runs for two weeks around these ceremonies:
+Each sprint runs for two weeks — ten working days, 80 hours per person — around four ceremonies: a **Daily Stand-up** every morning, **Backlog Grooming** the day before the sprint ends, **Sprint Planning** on the boundary, and a **Sprint Retrospective** at the end.
 
-| Ceremony | When | Timebox |
-| --- | --- | --- |
-| **Daily Stand-up** | Every working day, 08:45–09:00 | 15 min |
-| **Backlog Grooming** | Day before sprint end | _TBD_ |
-| **Sprint Planning** | Sprint boundary | _TBD_ |
-| **Sprint Retrospective** | End of sprint | _TBD_ |
+Timeboxes, facilitators, agendas, and the inputs and outputs of each are on [Sprint Process](ProjectManagement--Sprint-Process), which holds the authoritative copy.
 
-Work ships on the sprint boundary, every fortnight. The Tech Lead and QA approve it together; there is no separate release manager and no Sprint Review. Agendas, facilitators, and the inputs and outputs of each ceremony are on [Sprint Process](ProjectManagement--Sprint-Process).
+Work ships on the sprint boundary, every fortnight. The Tech Lead and QA approve it together; there is no separate release manager and no Sprint Review.
 
 ---
 
@@ -58,17 +53,20 @@ The team is currently around ten people and grows as members join. Full responsi
 
 ## How work flows
 
-Every piece of work passes through five phases, tracked as columns on the board:
+Every piece of work passes through six phases, tracked as columns on the board:
 
 | Phase | Accountable | What happens |
 | --- | --- | --- |
-| **Intake** | PM | A request is captured, triaged, and either accepted or closed with a reason |
-| **Qualification** | PM + Tech Lead | It is refined and estimated at grooming until it meets the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready) |
+| **Intake** | PM | A request is captured and queued for review |
+| **Qualification** | PM + Tech Lead | It is triaged, classified, groomed and estimated until it meets the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready) |
 | **Development** | Developer / Reviewer | It is planned into a sprint, built, and reviewed |
-| **Quality Assurance** | QA | It is verified against its acceptance criteria |
-| **Release** | Tech Lead + QA | It ships at the sprint boundary and reaches the [Definition of Done](ProjectManagement--Ticket-Standards#definition-of-done) |
+| **Deployment** | Tech Lead | The approved change is deployed to staging |
+| **Verification** | QA | It is verified on staging against its acceptance criteria |
+| **Completion** | QA + Tech Lead | It reaches the [Definition of Done](ProjectManagement--Ticket-Standards#definition-of-done) and waits in its milestone for release |
 
-**Done means deployed.** Work that is merged and verified but not yet released is not finished; it waits in `Ready for Release`. The twelve columns behind these phases are on [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow).
+**We deploy before we verify.** The change goes to staging first and QA tests it there, so `Done` means verified on staging — not live.
+
+**Live means the milestone is closed.** Production is tracked by the milestone, not by a board column. The fifteen columns behind these phases are on [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow).
 
 **GitHub Projects** is the system of record throughout. The backlog, the board, and the issue lifecycle all live there.
 
@@ -91,7 +89,7 @@ Read in this order. Each page assumes the one before it.
 
 ## Open Points
 
-- [ ] Assign a named person to each role.
+This page summarises; the open questions sit with the pages that own them. The one affecting everything here is that no role has a named person yet — tracked on [Roles & Responsibilities](ProjectManagement--Roles-And-Responsibilities#open-points).
 
 ---
 
