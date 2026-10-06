@@ -1,7 +1,7 @@
 
 ## Purpose
 
-This module is the entry point to LIONGATE's company-level context: what the company does, the vocabulary its business runs on, how the systems it operates behave, and the external services it depends on.
+This module is the entry point to LIONGATE's company-level context: what the company does, the vocabulary its business runs on, how the systems operates and behave, and the external services it depends on.
 
 It exists so a reader can pick the page that answers their question without opening every page in the section. It is written for new joiners first - read it before the process modules, which assume this context - and for any team member who needs a company fact, a term, or a dependency checked quickly.
 
