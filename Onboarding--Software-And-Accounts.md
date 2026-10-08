@@ -50,8 +50,8 @@ Before setting up a new joiner's software and accounts, ensure:
 | Software    | Purpose               | Depends on    |
 | ----------- | --------------------- | ------------- |
 | Bitwarden   | Password manager      | None          |
-| Signal      | Secure messaging      | None          |
 | Thunderbird | Email client          | Email account |
+| Odoo        | Communication / business platform | Odoo account |
 | Other       | Required work apps    | As required   |
 
 ### 3. Pre-Setup Steps (Before Onboarding Day)
@@ -75,10 +75,9 @@ Because some tools depend on others, follow this order:
 1. **Email (United Domains):** log in with the pre-created account.
 2. **Bitwarden:** install and log in.
 3. **GitHub:** log in and confirm repository access.
-4. **Odoo:** log in to the business platform.
-5. **Signal:** install and register for secure messaging.
-6. **Thunderbird:** install and configure with the company email account.
-7. Install any other required work applications.
+4. **Thunderbird:** install and configure with the company email account.
+5. **Odoo:** log in to the business platform (used for all team communication).
+6. Install any other required work applications.
 
 ### 6. Two-Factor Authentication (2FA)
 
@@ -100,7 +99,6 @@ Use this ordered checklist for each new joiner:
 - [ ] Bitwarden installed and logged in
 - [ ] GitHub account access confirmed
 - [ ] Odoo account access confirmed
-- [ ] Signal installed and registered
 - [ ] Thunderbird installed and configured with the company email
 - [ ] Other required work applications installed
 - [ ] 2FA enabled on all supported accounts
