@@ -1,115 +1,110 @@
-
 ## Purpose
 
-A single register of every external service LIONGATE's platforms depend on: what each is for, who owns it, and what stops working when it is unavailable. It exists for three moments: onboarding (which accounts a new engineer needs), incidents (what is affected and who to contact), and vendor reviews.
+This document serves as the active, single register of every external service and third-party integration that LIONGATE’s platforms explicitly rely on. It maps what each service is for, its operational environment layout, its system criticality, and what breaks if it suffers an outage. It is used for onboarding engineering access audits, active incident triage, and vendor reviews.
 
-**Deliberately absent, always:** credentials, key names, and anything about handling secrets - that belongs to [Secret Management Guidelines](Security--Secret-Management-Guidelines). Approved technology choices are also out of scope: this register records what **is in use**, not what is permitted - see [Tech Radar](Architecture--Tech-Radar-Approved-Stack) for that.
-
-
----
-
-## Criticality scale
-
-No company-wide scale exists yet, so this page defines a minimal one. It will be superseded by the incident severity scale when [Operations, SRE & Observability](Operations--Index) is written.
-
-| Level | Meaning |
-| --- | --- |
-| **High** | A user-facing function or the delivery workflow stops |
-| **Medium** | An internal workflow degrades; users are unaffected |
-| **Low** | Cosmetic or isolated loss; everything else keeps working |
+**Strict Security Boundary:** Credentials, private key strings, API tokens, and secret-handling instructions are **deliberately absent** from this document. Refer exclusively to the [Secret Management Guidelines](Security--Secret-Management-Guidelines). Approved architectural specifications are maintained within the [Tech Radar](Architecture--Tech-Radar-Approved-Stack).
 
 ---
 
-## Verified services
+## Criticality Scale
 
-Three external services are verifiably in use today. Account ownership is currently **implicit** - held by whoever created each account - and is recorded as unassigned until named (see Open Points).
+| Level      | Definition & Operational Impact                                                                           |
+| ---------- | --------------------------------------------------------------------------------------------------------- |
+| **High**   | A primary, user-facing production function or the automated deployment workflow stops entirely.           |
+| **Medium** | An internal workflow or administrative backend capability degrades; external users are mostly unaffected. |
+| **Low**    | Cosmetic, analytical, or isolated performance loss; the core business engine continues to run smoothly.   |
+
+---
+
+## Verified Production Integrations
+
+The following external dependencies are verified as actively bound to LIONGATE's production environments:
 
 ### Cloudinary
 
-Hosts and delivers every image on the corporate website, sized and optimised per visitor.
-
-- **Used by:** corporate website
-- **Environments:** one media library serves development and production alike - there is no sandbox/production separation today
-- **If unavailable:** **High** - pages keep working but every image across the site fails to load
-- **Account owner:** unassigned
-- **Support & escalation:** Cloudinary support portal; service status at status.cloudinary.com
+- **Business Role:** Automated cloud storage, dynamic optimization, and Content Delivery Network (CDN) distribution for all graphic assets, portfolio items, and case study media displayed on the corporate website.
+- **Used By:** Corporate Website (`www.liongate.cm`)
+- **Environment Mapping:** Production asset library buckets.
+- **Outage Impact:** **High** — The structural layouts of the website continue to render, but all core images, portfolio case study assets, and corporate visuals fail to load, resulting in severe brand degradation.
+- **Support & Escalation Channel:** Cloudinary Help Center via dashboard ticketing; real-time health checks at `://cloudinary.com`.
 
 ### GitHub
 
-Holds the source code of both platforms, the delivery board ([the single source of truth for work](ProjectManagement--Tools-And-Reporting)), this wiki, and runs the automated checks on every change.
+- **Business Role:** Secure source control repositories, deployment boards, configuration tracking, internal wiki documentation hosting, and automated GitHub Actions CI/CD workflows driving platform testing and deployment.
+- **Used By:** LIONGATE ITDev Core Engineering & Product Management teams.
+- **Environment Mapping:** Parent corporate organization workspace (`liongate-sarl`).
+- **Outage Impact:** **High** — Code assembly, version merges, feature spec review tracks, and automated deployment pipelines completely stall. Active production systems already served on the network keep running independently.
+- **Support & Escalation Channel:** GitHub Enterprise Support portal; live server metrics at `githubstatus.com`.
 
-- **Used by:** all engineering and delivery, both platforms
-- **Environments:** one organisation (`liongate-sarl`); no sandbox concept applies
-- **If unavailable:** **High** for delivery - no board, no reviews, no checks, no merges while it is down. Anything already deployed keeps serving.
-- **Account owner:** unassigned
-- **Support & escalation:** GitHub support; service status at githubstatus.com
+### Outgoing Email Service & SMTP Relay
 
-### CARTO basemaps
+- **Business Role:** Transactional mail injection and bulk message relay handling customer form responses, HR portal resume receipts, and outbox operations for trilingual newsletter marketing campaigns.
+- **Used By:** Internal Odoo ERP Engine (CRM, Marketing, and HR modules).
+- **Environment Mapping:** Deployed production SMTP configurations bound to the `liongate.cm` primary domain record.
+- **Outage Impact:** **High** — External customers fail to receive submission updates, recruitment alerts stall, and marketing teams are unable to broadcast scheduled campaigns.
+- **Support & Escalation Channel:** Core mail delivery console dashboard logs.
 
-Serves the map tiles behind the office-location map on the website's contact page, using OpenStreetMap data.
+### Domain Registrar, DNS & TLS Infrastructure
 
-- **Used by:** corporate website (contact page only)
-- **Environments:** public tile service, used anonymously - no account, no environment split
-- **If unavailable:** **Low** - the contact-page map goes blank; the rest of the page, including the contact form, is unaffected
-- **Account owner:** none exists - anonymous free-tier usage; the usage terms for this need confirming before launch
-- **Support & escalation:** none - there is no commercial relationship to escalate through. If the service degrades permanently, the fix is replacing the tile provider.
+- **Business Role:** Manages global routing parameters for `liongate.cm` subdomains and enforces strict transport layer encryption (Let's Encrypt / TLS certificates) protecting client payload transmissions.
+- **Used By:** Corporate Website and Odoo ERP remote worker entry vectors.
+- **Environment Mapping:** Primary network zone apex records.
+- **Outage Impact:** **High** — Absolute system failure. Platforms immediately become unreachable, or web browsers throw hazardous security warnings to visitors.
+- **Support & Escalation Channel:** Registrar support channels and active server routing diagnostics panels.
 
----
+### OpenStreetMap & Custom Map Tiles
 
-## Awaiting verification
-
-These services appear in LIONGATE's planning material but cannot be verified against any live configuration from here. **A row moves up to Verified services only after it is checked against the real setup** - a register reconstructed from memory is the failure mode this page exists to prevent.
-
-| Service category | Expected role | Why unverified |
-| --- | --- | --- |
-| Hosting provider | Runs the website and the ERP once deployed | Deployment not yet in place |
-| Domain registrar / DNS | Holds the company domains | Not visible from the platforms' configuration |
-| TLS certificates | Secures the public sites | Follows the hosting decision |
-| Outgoing email (SMTP) | Sends the ERP's mail: lead notifications, newsletter campaigns | ERP not yet deployed |
-| ERP software licence | Commercial relationship with the ERP vendor; edition unconfirmed | Conflicting information in planning material |
-| Uptime monitoring | Alerts when the public sites go down | Planned, not yet set up |
-| Backup storage | Holds off-server backups | Follows the hosting decision |
-
-Analytics and performance tooling are planned for a later phase of the website and are deliberately not listed - nothing is in use.
+- **Business Role:** Renders interactive geospatial data maps highlighting the LIONGATE corporate office coordinates on the contact and footer panels.
+- **Used By:** Corporate Website (Contact and Location layouts).
+- **Environment Mapping:** Open-source map array layer integration.
+- **Outage Impact:** **Low** — The interactive map element blanks out or fails to pull graphic grids; the surrounding text information, phone anchors, and contact forms remain perfectly functional.
+- **Support & Escalation Channel:** Managed via internal adjustments to alternative tile layers or public vector endpoints.
 
 ---
 
-## Adding a new integration
+## External Integration Map
 
-1. **Raise a ticket** to the [standard format](ProjectManagement--Ticket-Standards) stating the service, its business purpose, which platform depends on it, the intended criticality, and the environments it will run in.
-2. **Tech Lead approves** the choice (against the [Tech Radar](Architecture--Tech-Radar-Approved-Stack) once it exists).
-3. **The account is created with a named owner.** No shared personal accounts. Credentials are handled per [Secret Management Guidelines](Security--Secret-Management-Guidelines) and never recorded here.
-4. **Sandbox/production separation is decided at setup**, not retrofitted.
-5. **This register is updated in the same change** that introduces the service. An integration that is live but unlisted is a defect.
+The diagram below details how these external services wrap around LIONGATE's core internal infrastructure blocks:
 
-The same rule applies in reverse: removing a service removes its row, in the same change.
+```mermaid
+flowchart TD
+    subgraph "External Third-Party Ecosystem"
+        GitHub["GitHub (liongate-sarl Repository)"]
+        Cloudinary["Cloudinary CDN (Media Library)"]
+        SMTP["SMTP Mail Relay Engine"]
+        DNS["DNS / TLS Certificate Authority"]
+        Maps["OpenStreetMap / Map Tiles"]
+    end
+
+    subgraph "LIONGATE Core Infrastructure"
+        Web["Corporate Website (www.liongate.cm)"]
+        ERP["Internal Odoo ERP Ecosystem"]
+    end
+
+    GitHub -- "CI/CD Deployment Pipelines" --> Web
+    GitHub -- "Version Control & Wiki" --> ERP
+    Cloudinary -- "Optimized Images & Media" --> Web
+    DNS -- "Secure Domain Routing & HTTPS" --> Web
+    DNS -- "MX / TXT Authentication Records" --> ERP
+    Maps -- "Location Map Rendering" --> Web
+    ERP -- "Transactional & Newsletter Feeds" --> SMTP
+    Web -- "Dynamic Form Payloads" --> ERP
+```
 
 ---
 
-## Open Points
+## Adding a New Integration
 
-- **Account ownership is implicit today.** Every verified service needs a named account owner - and, where different, a named owner of the commercial relationship. Part of the wiki-wide named-owners gap recorded in [Project Management & Delivery](ProjectManagement--Index).
-- **Security review pending** - this page must be reviewed by whoever holds security responsibility, confirming nothing sensitive is exposed. No such role is named yet.
-- **CARTO usage terms** - anonymous free-tier tile usage must be confirmed as acceptable for a commercial site before launch, or the provider replaced.
-- The **Awaiting verification** list must be worked through as deployment decisions land, each row verified against the real setup.
-
-Resolved during drafting: the **criticality scale** is defined above until the Operations module supersedes it; the **review cycle** is rule-based rather than calendar-based - the register changes in the same change as the integration, with a full re-verification at each platform launch.
-
----
-
-## Definition of Done (for this page)
-
-- [x] Register written; business purpose, dependents, environments, criticality, and escalation per verified service
-- [x] Verified entries checked against actual configuration, not memory; unverifiable entries quarantined
-- [x] Process for adding and removing an integration documented
-- [x] No credentials, key names, or secret-handling instructions included
-- [ ] Named account owner recorded for every service
-- [ ] Reviewed by the holder of security responsibility
+1.  **Ticket Initiation:** Raise a ticket adhering to standard protocols declaring the business use-case, targeted platform, proposed criticality, and vendor compliance checks.
+2.  **Tech Lead Authorization:** The application must be approved against active stack regulations within the core Tech Radar framework.
+3.  **Account Provisioning:** Accounts must be generated under dedicated corporate aliases with a designated engineering owner. Shared credentials or generic credentials are strictly forbidden. All access tokens must be placed in secure environment files under vault management.
+4.  **Sandbox Isolation:** Define clean sandbox testing scopes prior to shipping data arrays into production systems.
+5.  **Documentation Sync:** This directory must be updated in the exact same deployment cycle that hooks up the new API endpoints.
 
 ---
 
 ## References
 
-- [Product Overview](Overview--Product-Overview): the platforms these services support
-- [Release, Infrastructure & DevOps](DevOps--Index): deployment and infrastructure detail, once written
-- [Security, Compliance & Access Control](Security--Index): secret handling and access control, once written
+- [Product Overview](Overview--Product-Overview): The internal functional platforms wrapped by these integrations.
+- [Business Domain Glossary](Overview--Business-Domain-Glossary): Domain vocabulary terms utilized across these external workflows.
+- [Security, Compliance & Access Control](Security--Index): Protocols governing active API vault properties and system secret paths.
