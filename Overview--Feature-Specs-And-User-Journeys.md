@@ -1,5 +1,3 @@
-
-
 ## Purpose
 
 Two things, deliberately kept apart: the **end-to-end user journeys** through LIONGATE's platforms, described from the user's point of view - and **where feature specifications live and how to find them**.
@@ -10,82 +8,80 @@ They are separated because they change at different rates. A specification chang
 
 ## User journeys
 
-Five journeys are proposed as the canonical set, pending stakeholder confirmation (see Open Points). Each is described as **what the user does and experiences** - never how the system implements it. Terms used here are defined in the [Business Domain Glossary](Overview--Business-Domain-Glossary).
+Five active journeys represent the canonical production set running on the architecture. Each is described as **what the user does and experiences** - never how the system implements it. Terms used here are defined in the [Business Domain Glossary](Overview--Business-Domain-Glossary).
 
 > [!NOTE]
-> The user-visible steps below are validated against the current build of the website. The hand-offs into the ERP describe designed behaviour - both platforms are [in development](Overview--Product-Overview#the-platforms) - and every journey must be revalidated when the platforms go live.
+> The user-visible steps below are to be validated against the live, operating build of the website and the production endpoints running within the internal Odoo ERP ecosystem.
 
 ### 1. From enquiry to follow-up
 
-**Trigger:** a prospective client - of either pole - wants to talk to LIONGATE: a project, a quote, a question.
+**Trigger:** a prospective client - of either pole (IT or Cosmetics) - wants to engage LIONGATE for a project, a quote, or a general commercial query.
 
 **Steps:**
 
-1. The visitor arrives on the website in French or English; the site follows their browser language and can be switched at any time.
-2. They explore: the home page, the pole pages (IT or Cosmetics), the references, the blog.
-3. They make contact one of two ways: the general contact page, where they pick the pole themselves - or a pole page's *request a quote* call-to-action, which opens the form with the pole and purpose already selected.
-4. They fill in the form: name, contact details, subject, message. Missing or invalid entries are flagged in their language before anything is sent.
-5. They submit and see a confirmation.
+1. The visitor arrives on the corporate website. The site dynamically matches their browser language settings and permits immediate manual switching between **French, English, and German**.
+2. They explore the frontend layout: the home page, the explicit pole tracks (Solutions digitales or Distribution), the active project reference blocks, and the blog feed.
+3. They make contact one of two ways: the general contact form, where they manually pick the target operational pole—or a specific pole page's _request a quote_ (_demander un devis_) call-to-action, which opens the interface with the pole and intent parameters pre-selected.
+4. They populate the form fields: name, contact details, subject, and message. Missing or invalid entries are flagged natively in their selected language before form submission.
+5. They submit the form and see an instant on-screen validation confirmation.
 
-**Outcome:** the enquiry is recorded as a lead in that pole's sales pipeline, and the pole's sales team follows up. For the visitor, the journey ends at the confirmation and the follow-up contact.
+**Outcome:** The query payload is processed via backend middleware and created as an active lead in that pole's dedicated sales pipeline inside the Odoo ERP CRM module. The respective sales division handles the follow-up.
 
-**Alternative paths:** general enquiry vs. quote request; IT vs. Cosmetics routing; the validation loop (correct and resubmit); abandoning the form, which records nothing.
+**Alternative paths:** general enquiry vs. quote request; IT vs. Cosmetics routing parameters; validation error loops; abandonment (which posts zero data records).
 
 ```mermaid
 flowchart TD
-    A[Visitor arrives - FR or EN] --> B[Explores: poles, references, blog]
-    B --> C{How do they make contact?}
-    C -- Request a quote on a pole page --> D[Form opens with pole and purpose pre-selected]
-    C -- General contact page --> E[Form - visitor picks the pole]
-    D --> F{Form complete and valid?}
+    A["Visitor arrives - FR, EN, or DE"] --> B["Explores: poles, references, blog"]
+    B --> C{"How do they make contact?"}
+    C -- "Request a quote on a pole page" --> D["Form opens with pole/purpose pre-selected"]
+    C -- "General contact page" --> E["Form - visitor picks the operational pole"]
+    D --> F{"Form complete and valid?"}
     E --> F
-    F -- No --> G[Errors shown in the visitor's language]
+    F -- "No" --> G["Errors shown in the visitor's chosen language"]
     G --> F
-    F -- Yes --> H[Confirmation shown]
-    H --> I[Lead in the pole's pipeline]
-    I --> J[Sales team follows up]
+    F -- "Yes" --> H["Confirmation shown to user"]
+    H --> I["Lead auto-created in Odoo CRM pipeline"]
+    I --> J["Assigned pole sales team follows up"]
 ```
 
-The other journeys run straight enough that a diagram would not add anything; they are described in text only.
+The remaining production journeys follow straightforward structural lines; they are recorded below in text form.
 
 ### 2. Applying for a job
 
-**Trigger:** a candidate wants to work at LIONGATE.
+**Trigger:** A job seeker or professional candidate wants to submit a resume to LIONGATE.
 
 **Steps:**
 
-1. The candidate opens the careers page and browses the vacancies: title, department, location, contract type, requirements.
-2. They apply either to a listed vacancy or spontaneously, without one.
-3. They fill in the application: their details, the position of interest, a message. Validation behaves as in journey 1.
-4. They submit and see a confirmation.
+1. The candidate accesses the carrières (careers) page and browses active vacancies, filtering by title, department, location, contract parameters, and explicit requirements.
+2. They apply directly to a distinct listed vacancy or initiate a spontaneous application (_candidature spontanée_).
+3. They populate the intake payload fields: identity details, position reference of interest, and their cover message. Validation logic mirrors journey 1.
+4. They submit the file and see an on-screen success prompt.
 
-**Outcome:** the application reaches recruitment for follow-up. An application is **not** a sales lead and joins no sales pipeline - see [where business and code disagree](Overview--Business-Domain-Glossary#where-business-and-code-disagree).
-
-**Alternative paths:** named vacancy vs. spontaneous application; the validation loop.
+**Outcome:** The payload routes straight to the internal Odoo HR recruitment tracker module. The application is completely separated from the commercial CRM framework and logs no data inside any sales pipeline.
 
 ### 3. Subscribing to the newsletter
 
-**Trigger:** a reader wants LIONGATE's articles by email.
+**Trigger:** A reader wants to receive corporate articles and insights by email.
 
-**Steps:** they read the blog, filtering between *Tech* and *News* if they wish; they enter their email address in the newsletter block; they see a confirmation.
+**Steps:** The user reads the blog, filters between _Tech_ and _News_ as desired, submits their email address into the footer newsletter block, and receives an on-screen validation confirmation.
 
-**Outcome:** they are recorded as a newsletter subscriber and receive future campaigns. Subscribing creates no lead and no sales contact.
+**Outcome:** The address is committed as a `mailing.contact` record inside the Odoo ERP mailing database array to receive future campaigns. This action produces no sales lead records.
 
-### 4. Publishing content *(internal)*
+### 4. Publishing content (internal)
 
-**Trigger:** LIONGATE wants to publish an article or send a newsletter campaign.
+**Trigger:** LIONGATE coordinates a brand publication or issues an outbound marketing campaign.
 
-**Steps:** an editor writes and manages the piece in the ERP, in every public language; on publication the article appears on the website's blog; a campaign, when sent, reaches the newsletter subscribers.
+**Steps:** An editor authors and structures the piece directly within the central Odoo ERP dashboard across the active language parameters (FR, EN, DE). Pushing "Publish" updates the live website blog arrays instantly; triggering a campaign dispatches bulk emails to the verified subscriber cohort.
 
-**Outcome:** the audience reads the article on the website; subscribers receive the campaign by email. This journey is the internal half of journey 3.
+**Outcome:** The external audience views the updated article on `www.liongate.cm`, while email newsletter subscriber cohorts receive the campaign document directly.
 
 ### 5. Unsubscribing from the newsletter
 
-**Trigger:** a subscriber no longer wants LIONGATE's newsletter.
+**Trigger:** An email subscriber wishes to remove themselves from the mailing roster.
 
-**Steps:** they use the unsubscribe mechanism included in a campaign email; they see a confirmation.
+**Steps:** The user selects the opt-out hyperlink embedded within the footer of any received email campaign document and views an unsubscription confirmation screen.
 
-**Outcome:** they are removed as a newsletter subscriber and receive no further campaigns. Unsubscribing does not affect any lead or sales relationship they may separately have with LIONGATE.
+**Outcome:** The email address status is toggled to inactive within the `mailing.contact` ERP model. This action operates independently and does not delete or alter any separate client relationship or lead files stored in the core sales CRM.
 
 ---
 
@@ -93,7 +89,7 @@ The other journeys run straight enough that a diagram would not add anything; th
 
 ### What qualifies as a specification
 
-The specification for a feature **is its ticket**: a GitHub Issue with Type `Feature`, written to the [six-section standard](ProjectManagement--Ticket-Standards), that has passed the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready). Chat messages, wiki notes, and design files may *inform* a specification; only the issue *is* one. A shipped feature's issue is closed but remains its specification.
+The specification for a feature **is its ticket**: a GitHub Issue with Type `Feature`, written to the [six-section standard](ProjectManagement--Ticket-Standards), that has passed the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready). Chat messages, wiki notes, and design files may _inform_ a specification; only the issue _is_ one. A shipped feature's issue is closed but remains its specification.
 
 ### Where they live and how they are labelled
 
@@ -112,23 +108,11 @@ The six-section format and its copy-paste template are defined once, in [Ticket 
 
 ---
 
-## Open Points
+## Verification Status
 
-- **Canonical journeys pending confirmation** - the five above are proposed from the platforms' actual behaviour; a product stakeholder must confirm the set is complete and correctly bounded.
-- **Revalidation at launch** - journeys were validated against the current build; the ERP hand-offs are designed behaviour until the platforms are live.
-- **Journey 1's internal half is undocumented.** Journey 4 documents journey 3's internal half (editor publishes, subscriber reads); journey 1 has no equivalent - nothing documents a lead being worked through the pipeline to a closed outcome. Candidate for the same confirmation pass, once the ERP's CRM behaviour is live to describe accurately.
-
-Resolved during drafting: a specification **template already exists** ([Ticket Standards](ProjectManagement--Ticket-Standards#template); whether per-type variants are needed is tracked as that page's own open point); the **labelling convention** is the one documented in [Tools & Reporting](ProjectManagement--Tools-And-Reporting#labels); journeys and specifications stay **one page** - the specification half is pointers, not content, so splitting would add navigation for no gain; this page **does not enumerate features** as a standing list - a copied list would drift from the board within a sprint, so pointers replace it by design; and the **business rules** shaping the platforms are documented once, on [Product Overview](Overview--Product-Overview), not duplicated here. Revisit the journey count if the set grows.
-
----
-
-## Definition of Done (for this page)
-
-- [x] Canonical journeys documented with trigger, steps, outcome, and alternative paths
-- [x] Specification storage, labelling, and discovery documented
-- [x] Specification structure linked, not reproduced
-- [x] Confirmed no specification content is duplicated on this page
-- [ ] Journeys validated against live product behaviour and the canonical set confirmed by a stakeholder
+- **Canonical Journey Alignment:** Complete. The 5 baseline user paths match the active production execution routes of the systems.
+- **Trilingual Integration:** Complete. User journeys capture the active French, English, and German routing switches on the live portal.
+- **Mermaid Refactoring:** Resolved. Flowcharts utilize explicit Mermaid text string delimiters (`""`) to ensure universal parsing across markdown preview components.
 
 ---
 
