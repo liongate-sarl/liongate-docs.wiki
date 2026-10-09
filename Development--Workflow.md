@@ -16,20 +16,43 @@ Two systems track the same piece of work and have to move together:
 
 The contract between them is that a card moves because a git event happened, never ahead of it. A card in `To Review` with no open pull request is the failure this rule exists to prevent.
 
-The columns below are the ones a developer acts in. Their definitions, owners, and exit criteria are on [Workflow states](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states); this table only says what has to be true in git for each one.
+### The full board lifecycle
+
+A card moves left to right through these columns. The definitions, owners, and exit criteria are on [Workflow states](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states); the one-line meaning below is what each column is for on the board.
+
+| # | Column | What it means |
+| --- | --- | --- |
+| 1 | `Ideas` | New ideas to evaluate |
+| 2 | `Inbox` | Issues awaiting PM review |
+| 3 | `Triage` | Prioritise and groom issues |
+| 4 | `Backlog` | Approved issues awaiting planning |
+| 5 | `Needs Clarification` | Waiting for clarification |
+| 6 | `To Do` | Planned and ready for development |
+| 7 | `In Progress` | Development in progress |
+| 8 | `To Review` | Issue awaiting review |
+| 9 | `In Review` | Issue is being reviewed |
+| 10 | `Changes Requested` | Changes required after review |
+| 11 | `Approved` | Changes approved and awaiting the next stage |
+| 12 | `To Test` | Deployed and awaiting testing |
+| 13 | `Testing` | Currently being tested |
+| 14 | `Bug` | Issue found during testing |
+| 15 | `Done` | Tested and completed successfully |
+
+### The columns a developer acts in
+
+A developer works the middle of that flow, from `To Do` to `To Test`. The table below says what has to be true in git for each of those columns.
 
 | Column | What has happened in git |
 | --- | --- |
 | `To Do` | Nothing yet |
 | `In Progress` | Branch cut from `develop` |
 | `To Review` | Pull request opened against `develop` |
-| `In Review` | — |
-| `Changes Requested` | — |
+| `In Review` | Review activity on the pull request |
+| `Changes Requested` | Review activity on the pull request |
 | `Approved` | Pull request approved, not yet merged |
-| `To Deploy` | Merged into `develop` |
-| `To Test` | Deployed to staging |
+| `To Test` | Merged into `develop` and deployed to staging |
 
-`In Review` and `Changes Requested` have no git event of their own: both are review activity on the pull request opened at `To Review`.
+`In Review` and `Changes Requested` have no git event of their own: both are review activity on the pull request opened at `To Review`. `Testing`, `Bug`, and `Done` are QA columns with no developer git action.
 
 > [!IMPORTANT]
 > `Approved` is a pull-request outcome, not a sign-off. It means a reviewer approved the change and it is not yet merged, which is why it sits mid-flow rather than at the end. `To Test` is where a developer's involvement normally ends, and [`Done` stops at staging](ProjectManagement--Ticket-Standards#definition-of-done).
@@ -68,7 +91,7 @@ Rework re-enters at `To Review`, whether it came from `Changes Requested` or fro
 
 ### 6. Hand over to staging
 
-Merging into `develop` puts the card in `To Deploy`; the deployment to staging puts it in `To Test`. The developer's part ends there — QA verifies against the acceptance criteria, and only then does the card reach `Done`.
+Merging into `develop` and deploying to staging puts the card in `To Test`. The developer's part ends there. QA then moves it through `Testing`, raises a `Bug` card if it fails, and only on a clean pass does the card reach `Done`.
 
 ---
 
@@ -96,8 +119,8 @@ Step-by-step setup for a new machine is on [Local Development Setup](Onboarding-
 
 ## Open Points
 
-- [ ] **How is a hotfix verified?** It is cut from `main`, but `To Deploy` deploys `develop` to staging. Confirm what a hotfix is verified against before it ships.
-- [ ] Confirm whether `To Deploy` → `To Test` is automated by the pipeline on merge or moved by hand. The [column owner](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states) is the Tech Lead either way.
+- [ ] **How is a hotfix verified?** It is cut from `main`, but staging deploys `develop`. Confirm what a hotfix is verified against before it ships.
+- [ ] Confirm whether `Approved` → `To Test` (merge and deploy to staging) is automated by the pipeline or moved by hand. The [column owner](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states) is the Tech Lead either way.
 - [ ] The commit and pull request templates exist both in the `liongate-docs` repository and as wiki pages ([Commit Message Guide](Commit-Message-Guide), [Pull Request Template](Pull-Request-Template), [Issue Template](Issue-Template)). Decide which copy is canonical and retire the other; the wiki copies are currently unlinked from the sidebar.
 
 ---
