@@ -1,132 +1,88 @@
-# Deployment – Staging
-
 ## Purpose
 
-This document exists to define how and why code is deployed to a staging environment before it reaches production. Staging is the last line of defense for catching bugs, performance problems, and configuration issues before real users are affected. This page standardizes how staging is deployed to, isolated, and maintained so that it reliably reflects what will happen in production.
+Say what the staging environment is, how a release candidate gets onto it, what QA can and cannot conclude from it, and what is not confirmed.
 
 ---
 
 ## Overview
 
-The staging environment is a close replica of production used for final validation. It is deployed to automatically via the CI/CD pipeline whenever new code is merged (e.g., into the `develop` branch), and it is isolated from production — with its own databases and credentials — so that testing activity can never affect real users or data. On staging, teams run full integration tests, performance tests, and manual QA/user acceptance testing before code is promoted further.
+Staging exists for the website only. It is a **Render** free-tier service reachable at `stag.liongate.cm`. Odoo has no staging and goes straight to production, which was a decision about cost, not a claim that it is safe.
 
-```mermaid
-flowchart LR
-    A[Code Merged to develop] --> B[CI/CD Pipeline Triggered]
-    B --> C[Automated Deploy to Staging]
-    C --> D[Integration & Regression Tests]
-    D --> E[Performance Tests]
-    E --> F[Manual QA / UAT]
-    F --> G{Issues Found?}
-    G -->|Yes| H[Fix, Merge, Redeploy to Staging]
-    G -->|No| I[Ready for Production Promotion]
-    H --> C
-```
+> [!NOTE]
+> On 2026-10-12 `stag.liongate.cm` resolved to Render but the TLS handshake failed, so staging could not be reached. The steps below cannot be followed end to end until DevOps confirms the service is running.
+
+| | Staging | Production |
+| --- | --- | --- |
+| Platform | Render, free tier | OVHcloud VPS, Docker Compose behind Traefik |
+| Data | None of ours; the website reads Odoo | The live Odoo |
+| Managed by | Render's own settings. Ansible has no access | Ansible and Coolify |
+| Covers | Website | Website, Odoo, other apps |
 
 ---
 
-## Prerequisites
+## How code gets there
 
-Before working with the staging environment, you should have:
+The release path promotes `develop` → `stage` by a pull request titled "Deploy to Stage" (for example #470 in `liongate-website`). Merging it is what puts the candidate on staging.
 
-- **Access to the staging environment**, restricted to development and QA teams as appropriate.
-- **Understanding of the CI/CD trigger** that deploys to staging (e.g., merges to `develop`).
-- **Familiarity with staging's isolation boundaries** — separate databases, credentials, and services from production.
-- **Access to test data** — knowledge of how staging data is refreshed or anonymized from production.
-- **Ability to run integration, performance, and regression test suites** against staging.
-- **QA/UAT process knowledge**, if you're involved in manual acceptance testing.
+**To confirm with DevOps:** how Render picks it up. Two designs exist and the repositories do not say which is live:
 
----
+- Render deploys from the `stage` branch of the website repository. This fits the "Deploy to Stage" pull requests, but the `stage` branch returned 404 on 2026-10-12.
+- Render pulls an image tag from Docker Hub, told to by a pipeline. This is the documented design in [`deployment.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/deployment.md), but that pipeline has never run, because GitHub Actions is off.
 
-## Main Content
-
-### 1. Environment Parity
-
-Staging configurations and infrastructure should match production as closely as possible — same service versions, similar scale, equivalent configuration. This is what makes staging results predictive of production behavior; without parity, staging gives false confidence.
-
-### 2. Automated Deployment
-
-Every merge into the designated branch (commonly `develop`) automatically triggers a deployment to staging through the CI/CD pipeline. This keeps staging continuously up to date with the latest integrated code, rather than relying on manual, infrequent deployments.
-
-### 3. Isolation from Production
-
-Staging must be fully isolated from production: separate databases, separate credentials, and separate external service connections where applicable. This prevents test activity — including destructive tests — from ever touching real user data or production systems.
-
-### 4. Automated Testing
-
-On each staging deployment, the pipeline runs:
-
-- **Unit tests** — validate individual components.
-- **Integration tests** — validate that services and components work together.
-- **Regression tests** — confirm existing functionality hasn't broken.
-- **Performance tests** — check load times, throughput, and resource usage under realistic conditions.
-
-### 5. Manual QA and User Acceptance Testing
-
-Beyond automated tests, QA testers perform manual acceptance testing on staging to validate that new features meet business and user requirements — the kind of validation that's difficult to fully automate.
-
-### 6. Access Control
-
-Access to staging should be restricted to development and QA teams only, reducing the risk of accidental changes or exposure of pre-release features.
-
-### 7. Realistic Data
-
-Staging should use a recent copy or anonymized snapshot of production data. This makes testing far more representative of real-world conditions than synthetic or stale test data, while protecting sensitive information through anonymization.
-
-### 8. Regular Refresh
-
-Staging environments should be periodically re-created or refreshed to avoid configuration drift — the gradual accumulation of manual changes or leftover state that causes staging to diverge from a true production replica over time.
-
-### Staging Validation Loop
-
-```mermaid
-flowchart TD
-    A[New Code Deployed to Staging] --> B[Run Automated Test Suites]
-    B --> C{Tests Pass?}
-    C -->|No| D[Report Failure, Block Promotion]
-    D --> E[Developer Fixes Issue]
-    E --> A
-    C -->|Yes| F[QA Manual / UAT Testing]
-    F --> G{QA Approved?}
-    G -->|No| E
-    G -->|Yes| H[Promote to Production Deployment]
-```
+[Development Workflow](Development--Workflow) says a change merged into `develop` is deployed to staging. That conflicts with the promotion pull request above, and which one is right depends on the answer to this question.
 
 ---
 
-## Usage / Workflow
+## What QA does there
 
-In day-to-day work, developers and QA should apply this process as follows:
+1. Open `stag.liongate.cm`. The first request after about 15 minutes of idleness takes about a minute while the container wakes ([Render audit](https://github.com/liongate-sarl/liongate-website/blob/main/docs/RENDER_AUDIT_REPORT.md)); wait before reporting it as slow.
+2. Check each issue in the milestone against its acceptance criteria.
+3. Move the card `To Test` → `Testing` → `Done`, or raise a `Bug`, as on [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states).
+4. Confirm to the Tech Lead that every item in the milestone passed.
 
-1. **Merge to the staging trigger branch** — merge completed, reviewed code into `develop` (or the project's equivalent) to trigger an automated staging deployment.
-2. **Wait for automated tests to complete** — confirm integration, regression, and performance tests pass before requesting QA review.
-3. **Notify QA when ready** — flag the deployed change for manual acceptance testing once automated checks are green.
-4. **Test against realistic data** — validate behavior using the current staging data snapshot, keeping in mind it reflects (anonymized) production conditions.
-5. **Report and fix issues found in staging** — any bugs found should be fixed in a feature branch, merged, and automatically redeployed to staging for re-testing.
-6. **Confirm QA sign-off before promotion** — do not promote code to production until QA has explicitly approved it on staging.
-7. **Flag configuration drift** — if staging behavior seems inconsistent with production without a clear code reason, raise it for a staging refresh.
+No automated integration, regression or performance suite runs against staging. The website's own tests (Vitest and Playwright) run locally against a production build.
+
+---
+
+## What staging proves, and what it does not
+
+**It proves** that the build starts, serves pages and behaves.
+
+**It does not prove** anything about production. Render runs a container behind its own edge; production runs Compose behind Traefik with our security headers, TLS settings and resource limits. The Odoo integration is also different, because there is no staging Odoo. Treat a pass on staging as necessary, not sufficient, and verify production after the deploy ([Release Process - Website Projects](DevOps--Release-Process-Website-Projects#8-verify-production)).
+
+Whether staging data is synthetic or derived from production is **to confirm**; the website holds none of its own.
+
+---
+
+## Access
+
+Staging is a public URL. Access should be limited to development and QA. **To confirm** with DevOps whether the Render service enforces that.
 
 ---
 
 ## Troubleshooting
 
-| Issue                                              | Possible Cause                                                     | Solution                                                                                                                    |
-| -------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| Staging deployment doesn't trigger after merge     | CI/CD trigger misconfigured or branch protection blocking pipeline | Verify pipeline trigger rules and branch settings for the staging branch                                                    |
-| Tests pass in staging but fail in production later | Environment parity gap (config, scale, or version mismatch)        | Audit staging vs. production configuration; update IaC definitions to align them                                            |
-| Staging behaves inconsistently over time           | Configuration drift from manual changes or accumulated state       | Refresh/re-create the staging environment on a regular schedule                                                             |
-| QA can't reproduce a reported bug                  | Staging data differs from what QA expects, or data is stale        | Refresh staging data snapshot; confirm anonymization didn't remove needed test cases                                        |
-| Performance tests show misleading results          | Staging infrastructure sized differently than production           | Align staging compute/scale as closely as feasible with production, or account for the difference when interpreting results |
-| Unauthorized users have access to staging          | Access control not enforced or reviewed                            | Audit staging access list; restrict to development and QA teams only                                                        |
-| Sensitive production data exposed in staging       | Data copied without proper anonymization                           | Enforce anonymization/masking as a required step before data reaches staging                                                |
+| Issue | Possible cause | Solution |
+| --- | --- | --- |
+| Staging does not load | Render service stopped or its certificate failed | Ask DevOps; observed on 2026-10-12 |
+| First load takes about a minute | Free-tier cold start | Wait, then retry |
+| A merge to `develop` is not on staging | The promotion pull request may not have been made | Open "Deploy to Stage", and ask DevOps if it still does not appear |
+| Staging shows old content | Render serves what it last deployed | Check which tag or commit Render is running |
+
+---
+
+## Open Points
+
+- [ ] **To confirm with DevOps:** whether Render builds from git or pulls an image, and what triggers it.
+- [ ] **To confirm:** why `stag.liongate.cm` did not answer on 2026-10-12.
+- [ ] **To confirm:** whether the `stage` branch still exists, and the staging data source.
+- [ ] Align [Development Workflow](Development--Workflow) with the answer; it currently ties staging to a merge into `develop`.
 
 ---
 
 ## References
 
-- CI/CD Pipeline Configuration (project-specific)
-- Staging Environment Setup & Isolation Guide
-- Data Anonymization / Refresh Procedure
-- QA / User Acceptance Testing Checklist
-- Environment Parity Checklist
-- Production Promotion Criteria
+- [Release Process - Website Projects](DevOps--Release-Process-Website-Projects)
+- [Deployment - Production](DevOps--Deployment-Production)
+- [DevOps & Infrastructure](DevOps--Infrastructure)
+- [`deployment.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/deployment.md)

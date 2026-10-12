@@ -1,149 +1,112 @@
-# Website Release Process
-
 ## Purpose
 
-This document exists to give everyone on the team — developers, QA, and operations — a single, shared reference for how code moves from a developer's machine into production on website projects. Without a documented process, releases become inconsistent: some changes skip testing, staging environments drift from production, and rollbacks become guesswork under pressure. This page standardizes the release flow so that every deployment is reliable, repeatable, fast to execute, and easy to reverse if something goes wrong.
+Give the steps a website release follows from `develop` to production, who does each one, and how to roll back. It covers `liongate-website`, which is served at `liongate.cm`.
 
 ---
 
 ## Overview
 
-Website releases follow an automated CI/CD pipeline built around three principles: **automation** (pipelines run builds and tests without manual intervention), **environment parity** (staging mirrors production so issues are caught before they reach users), and **safe deployment** (zero-downtime strategies and rollback plans minimize risk).
+A release leaves the sprint at the sprint boundary, once per fortnight ([Sprint Process](ProjectManagement--Sprint-Process#release)). It is promoted by pull request through `develop`, `stage` and `main`, verified by QA on staging, tagged, deployed by DevOps and verified in production.
 
-At a high level, code moves through code review, automated build and test, staging deployment and QA validation, and finally a controlled production rollout with monitoring in place to catch and reverse problems quickly.
+> [!NOTE]
+> Nothing in this process is run by a pipeline: GitHub Actions is switched off. Steps marked **To confirm** need the DevOps operator.
 
-```mermaid
-flowchart LR
-    A[Code Review] --> B[CI Build & Test]
-    B --> C[Staging Deployment]
-    C --> D[QA Testing]
-    D --> E[Production Deployment]
-    E --> F[Monitoring & Rollback if Needed]
-```
+| Step | Who | What |
+| --- | --- | --- |
+| 1. Merge work | Developers, Reviewers | Reviewed pull requests into `develop` |
+| 2. Promote to staging | Tech Lead | Pull request `develop` → `stage` |
+| 3. Verify on staging | QA | Check each item in the milestone against its acceptance criteria |
+| 4. Approve | Tech Lead | Approves, having QA's confirmation that every item passed |
+| 5. Promote to production | Tech Lead | Pull request `stage` → `main` |
+| 6. Tag and release | Tech Lead | Annotated tag `vX.Y.Z` on `main`, and a GitHub release |
+| 7. Deploy | DevOps | Production deploy of the tag |
+| 8. Verify production | Tech Lead, DevOps | The checks below |
+| 9. Close | PM | Close the milestone; the cards are already in `Done` |
+
+Who owns what is on [Roles & Responsibilities](ProjectManagement--Roles-And-Responsibilities#release-ownership). If a role is absent, the Tech Lead covers first, then another competent team member.
 
 ---
 
 ## Prerequisites
 
-Before following this release process, you should have:
-
-- **Repository access** with permission to open pull requests and, for approvers, permission to merge to the main/release branch.
-- **CI/CD pipeline access** (e.g., GitHub Actions, GitLab CI, Jenkins) — familiarity with reading pipeline logs and re-running failed jobs.
-- **Staging environment credentials** to view deployed builds and run manual QA checks where needed.
-- **Basic understanding of the deployment strategy in use** (blue-green or canary) for this project.
-- **CDN / cache management access**, if your role involves invalidating caches for static assets.
-- Familiarity with the project's **rollback procedure** and who to contact (on-call engineer, release manager) if a rollback is needed.
+- Every issue in the milestone is in `Done`, meaning verified on staging ([Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states)).
+- Local checks pass on the commit being released: `pnpm typecheck`, `pnpm lint` and `pnpm test`. The CI that would run them is switched off.
+- If the release changes the database schema or the Odoo API the site reads, the rollback plan is decided before the deploy. See [Rolling back](#rolling-back).
+- Access to the production deploy tool ([Deployment - Production](DevOps--Deployment-Production)).
 
 ---
 
-## Main Content
+## Steps
 
-### 1. Code Review
+### 1 to 3. Staging
 
-Developers commit their changes to a feature branch and open a pull request (PR). At least one reviewer evaluates the code for correctness, style, and maintainability before it can proceed. Opening the PR automatically triggers the CI/CD pipeline.
+Merged work is promoted `develop` → `stage` by a pull request titled "Deploy to Stage", as in #470. Staging is a Render service at `stag.liongate.cm`. QA then verifies each milestone item there. What staging shows, and what it cannot show, is on [Deployment - Staging](DevOps--Deployment-Staging).
 
-### 2. CI Build & Test
+### 4 to 6. Approve, promote, tag
 
-The CI/CD pipeline runs automatically on every PR and includes:
+Once QA has confirmed the milestone, the Tech Lead approves and opens the `stage` → `main` pull request ("Stage to main", as in #480). After it merges, tag the merge commit and publish the release:
 
-- **Linting** — enforces code style and catches simple errors early.
-- **Build** — compiles/bundles the application to confirm it builds successfully.
-- **Automated tests** — unit and integration tests validate functionality.
-
-If any step fails, the pipeline blocks merging until the issue is fixed.
-
-### 3. Staging Deployment
-
-Once tests pass and the PR is merged, the build is deployed automatically to a **staging environment**. Environment parity is critical here — staging should mirror production in configuration (infrastructure, environment variables, dependencies, data shape) so that bugs surface before release rather than after.
-
-### 4. QA Testing
-
-In staging, the team performs:
-
-- **Integration testing** — verifying that services and components work together correctly.
-- **Performance testing** — checking load times, responsiveness, and resource usage.
-- **User acceptance testing (UAT)** — confirming the feature meets business/user requirements.
-
-Only after QA approval does the release move toward production.
-
-### 5. Production Deployment
-
-Approved releases are promoted to production via automated deployment. To avoid downtime, teams typically use:
-
-- **Blue-green deployment** — a new ("green") environment is deployed alongside the current ("blue") one; traffic is switched over only once the green environment is verified healthy.
-- **Canary deployment** — the new version is rolled out to a small subset of users/traffic first, then gradually expanded as confidence builds.
-
-Every release is **tagged** (e.g., via Git tags or version numbers) so it can be uniquely identified and referenced later. A **rollback plan** must be defined and ready before deployment begins.
-
-### 6. Static Assets & CDN
-
-For static web assets (JS, CSS, images), releases include a **CDN cache invalidation** step so users receive the latest versions rather than stale cached files.
-
-### 7. Monitoring and Rollback
-
-After deployment, the release is monitored (error rates, latency, logs, alerts) to catch issues early. If a problem is detected, the team executes the predefined rollback plan to restore the previous stable version with minimal disruption.
-
-### Deployment Strategy Detail
-
-```mermaid
-flowchart TD
-    A[New Version Ready] --> B{Deployment Strategy}
-    B -->|Blue-Green| C[Deploy Green Environment]
-    C --> D[Run Health Checks on Green]
-    D -->|Healthy| E[Switch Traffic: Blue → Green]
-    D -->|Unhealthy| F[Abort, Keep Blue Live]
-    E --> G[Monitor Green in Production]
-    G -->|Issue Found| H[Switch Traffic Back to Blue]
-    G -->|Stable| I[Decommission Old Blue]
-
-    B -->|Canary| J[Deploy to Small % of Traffic]
-    J --> K[Monitor Canary Metrics]
-    K -->|Healthy| L[Gradually Increase Traffic %]
-    K -->|Issue Found| M[Roll Back Canary]
-    L --> N[100% Traffic on New Version]
+```bash
+git switch main && git pull
+git tag -a v1.1.0 -m "German language support, careers from Odoo"
+git push origin v1.1.0
+gh release create v1.1.0 --notes-from-tag
 ```
 
+Use semantic versions: a fix moves the last number, a feature the middle one, a breaking change the first. The tag message is the release note, so write it for the person reading it during an incident. Branch rules are on [Branching Strategy](Development--Branching-Strategy).
+
+### 7. Deploy
+
+DevOps deploys the tag to production, following [Deployment - Production](DevOps--Deployment-Production). **To confirm:** how Coolify is triggered for the website (webhook on `main`, a manual redeploy, or an image tag), since the infra runbooks still describe `make deploy-prod`.
+
+### 8. Verify production
+
+- `https://liongate.cm` answers 200, and `https://www.liongate.cm` redirects to it.
+- The pages that changed in this release render.
+- No new alerts, and the site probe is green in Grafana. The probes watch `liongate.cm`.
+
+### 9. Close
+
+Close the milestone once the release is live, and name the tag in the closing comment. Several milestones are open well past their due date today, so do this the same day.
+
+### Hotfix
+
+A production fix does not wait for the sprint boundary. It follows the same review and QA path, then ships as soon as QA confirms. Branch rules are on [Branching Strategy](Development--Branching-Strategy).
+
 ---
 
-## Usage / Workflow
+## Rolling back
 
-In day-to-day work, developers should follow this sequence:
+Deploy the previous tag. The old image stays in the registry, so a rollback takes as long as a container restart.
 
-1. **Branch and code** — create a feature branch, implement changes, commit locally.
-2. **Open a PR** — push the branch and open a pull request against the main/release branch. This automatically triggers linting, build, and test jobs.
-3. **Address CI feedback** — if the pipeline fails, fix the issue and push again; do not attempt to bypass failing checks.
-4. **Get review approval** — request review from a teammate; incorporate feedback as needed.
-5. **Merge and verify staging** — once merged, confirm the change appears correctly in staging and coordinate with QA for integration, performance, and UAT sign-off.
-6. **Request release promotion** — after QA approval, follow the team's process to promote the build to production (this may be automatic on merge to a release branch, or may require a manual approval step, depending on the project).
-7. **Tag the release** — ensure the deployed version is tagged for traceability.
-8. **Watch monitoring dashboards** — after deployment, keep an eye on error rates and performance metrics for a defined window (e.g., 30–60 minutes) to catch regressions early.
-9. **Invalidate CDN cache** — if static assets changed, confirm the cache invalidation step ran as part of the pipeline.
-10. **Roll back if necessary** — if monitoring reveals a critical issue, trigger the rollback plan immediately rather than attempting a hot fix under pressure.
+A rollback does **not** undo a database migration, and the old image may fail against the new schema. Before a release that migrates, decide whether the migration is backwards-compatible or whether the rollback is a restore. A restore is not available today; see [Backup & Restore Process](DevOps--Backup-And-Restore-Process).
 
 ---
 
 ## Troubleshooting
 
-| Issue                                            | Possible Cause                                             | Solution                                                                                     |
-| ------------------------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| CI build fails on lint step                      | Code style violations                                      | Run the linter locally before pushing; fix reported issues                                   |
-| Tests pass locally but fail in CI                | Environment differences (Node/package versions, env vars)  | Align local dev environment with CI configuration; check pipeline logs for exact error       |
-| Staging behaves differently than local dev       | Staging config drift from production/local                 | Verify environment parity — check environment variables, feature flags, and service versions |
-| QA finds bugs late in staging                    | Insufficient test coverage earlier in pipeline             | Add missing unit/integration tests; consider adding checks earlier in CI                     |
-| Production deployment causes errors post-release | Untested edge case, bad config, or dependency issue        | Trigger rollback plan immediately; investigate root cause in staging before re-attempting    |
-| Blue-green switch causes downtime                | Health checks on green environment insufficient or skipped | Strengthen health check criteria before allowing traffic switch                              |
-| Canary shows errors for small % of users         | New version has an undetected bug                          | Halt traffic increase, roll back canary, investigate before retrying                         |
-| Users see stale content after deploy             | CDN cache not invalidated                                  | Confirm cache invalidation step ran; manually invalidate if needed                           |
-| Rollback doesn't fully resolve the issue         | Database/schema changes not reverted alongside code        | Ensure rollback plans account for data migrations, not just code version                     |
+| Issue | Possible cause | Solution |
+| --- | --- | --- |
+| Staging shows nothing, or the first request is very slow | The Render free tier idles after about 15 minutes and takes about a minute to wake | Wait and retry; see the [Render audit](https://github.com/liongate-sarl/liongate-website/blob/main/docs/RENDER_AUDIT_REPORT.md) |
+| Staging does not answer at all | Observed on 2026-10-12: the name resolves to Render but the TLS handshake fails | Ask DevOps whether the service is running |
+| `liongate.cm` is up but `www` gives a certificate error | The `www` DNS record is missing, so Traefik cannot get a certificate | Add the `www` record |
+| Tag refused at deploy | Not a version or git sha | Tag the release |
+
+---
+
+## Open Points
+
+- [ ] **To confirm with DevOps:** how a production deploy of the website is actually triggered today.
+- [ ] **To confirm:** whether the `stage` branch still exists. It returned 404 on 2026-10-12, although PR #480 merged it into `main` on 2026-09-30.
+- [ ] Confirm who opens the promotion pull requests and who closes the milestone. The table assumes the Tech Lead and the PM.
 
 ---
 
 ## References
 
-- CI/CD Pipeline Configuration (link to project-specific pipeline docs)
-- Staging Environment Setup Guide
-- Blue-Green Deployment Strategy (internal guide)
-- Canary Deployment Strategy (internal guide)
-- CDN Cache Invalidation Procedure
-- Rollback Runbook
-- QA / User Acceptance Testing Checklist
+- [Release Management Tools](DevOps--Release-Management-Tools)
+- [Deployment - Staging](DevOps--Deployment-Staging)
+- [Deployment - Production](DevOps--Deployment-Production)
+- [Sprint Process: Release](ProjectManagement--Sprint-Process#release)
+- [Development Workflow](Development--Workflow)
+- [`release.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/release.md), the release guide

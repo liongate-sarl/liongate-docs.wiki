@@ -1,139 +1,89 @@
-# Release Management Tools
-
 ## Purpose
 
-This document exists to explain what release management tools are, how they differ from and extend CI/CD pipelines, and which tools are commonly used. Teams sometimes conflate "CI/CD" with "release management," which leads to gaps in orchestration, visibility, and rollback capability once a build is ready to ship. This page clarifies the role these tools play and gives guidance for evaluating and using them effectively.
+Say which tools LIONGATE uses to build, release and deploy, which of them are running today, and what the release lifecycle looks like from a merged pull request to a tagged release in production.
 
 ---
 
 ## Overview
 
-Release management tools coordinate and control how software moves from development to production, automating deployments and managing rollouts. They supplement CI/CD pipelines by adding orchestration, environment tracking, and safety mechanisms around the actual release to users — rather than replacing the build/test automation that CI/CD already provides.
+LIONGATE does not run a dedicated release-management product. A release is made from GitHub (pull requests, tags, releases, milestones), a container registry, and a deployment tool on the production host. The tools below are the ones actually configured.
+
+---
+
+## Tools
+
+| Tool | Used for | Status |
+| --- | --- | --- |
+| **GitHub** (repositories, pull requests, Projects) | Source, review, the board | In use |
+| **Git tags and GitHub releases** | Naming a release. `liongate-website` has `v1.0.0` (2026-10-01); `liongate-infra` has `v0.1` to `v0.3` | In use |
+| **GitHub milestones** (`Release vX.Y`) | Listing the issues in a release | In use; closed late, see [Tools & Reporting](ProjectManagement--Tools-And-Reporting#milestones) |
+| **Docker Hub** | Registry for the application images (`liongateit/liongate-website`) | In use. The free tier allows one private repository |
+| **Coolify** (`deploy.liongate.cm`) | Deploys the website and the graphic-request app on the production host | In use; installed through Ansible |
+| **Ansible** | Configures the production host. `make deploy-prod` deploys an image tag | In use for the host; see Coolify above for applications |
+| **Terraform** | Reads the existing OVHcloud hosts and DNS. It does not create the VPS | In use, read-only |
+| **Render** | Website staging (`stag.liongate.cm` points to it) | Free tier; did not answer on 2026-10-12, see [Deployment - Staging](DevOps--Deployment-Staging) |
+| **Trivy** | Scans the image before it is pushed | Configured in the delivery workflow, which has not run |
+| **SOPS and age**, Bitwarden | Encrypted secrets in git, and the keys to them | In use |
+| **Prometheus, Grafana, Loki, Alertmanager, GlitchTip** | Metrics, logs, alerts, error tracking | In use, on the production host |
+| **GitHub Actions** | Lint, tests, build, scan, staging, production | **Switched off** on both repositories |
+
+### CI/CD
+
+GitHub Actions cannot run on the private `liongate-sarl` repositories under the current billing plan. Every job in the Website's `ci.yml` is `if: false`, and so are its project-automation, auto-label, release and stale workflows. The reusable delivery workflow (`app-delivery.yml`) is written but has never run.
+
+So today nothing is built, tested or deployed by a push or a merge. The gates are a reviewed pull request, local checks (`make lint` and `make test-all` in `liongate-infra`, `pnpm lint`, `pnpm typecheck` and `pnpm test` in the website), and the approval of the Tech Lead. The runbooks are [`ci-cd.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/ci-cd.md) and [`deployment.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/deployment.md).
+
+### Tools that are not used
+
+Jenkins, GitLab CI, Azure DevOps, Spinnaker, Octopus Deploy and LaunchDarkly are not configured anywhere. There are no feature flags and no canary or blue-green rollouts. Kubernetes is on hold, and the production host runs Docker Compose.
+
+---
+
+## Release lifecycle
 
 ```mermaid
 flowchart LR
-    A[CI/CD Pipeline<br/>Build & Test] --> B[Release Management Tool]
-    B --> C[Environment Promotion]
-    B --> D[Feature Flags / Canary Rollout]
-    B --> E[Deployment Orchestration]
-    B --> F[Rollback Mechanism]
-    B --> G[Audit Trail]
-    C --> H[Controlled, Safe Release]
-    D --> H
-    E --> H
-    F --> H
-    G --> H
+    A[Pull request into develop<br/>reviewed] --> B[develop to stage<br/>pull request]
+    B --> C[Staging<br/>QA verifies]
+    C --> D[stage to main<br/>pull request]
+    D --> E[Tag vX.Y.Z<br/>GitHub release]
+    E --> F[Deploy to production<br/>DevOps]
+    F --> G[Verify production<br/>close milestone]
 ```
 
----
+1. Work is merged into `develop` by pull request ([Development Workflow](Development--Workflow)).
+2. At the sprint boundary the release is promoted `develop` → `stage` → `main` by pull requests, as in website PRs #470 and #480.
+3. QA verifies on staging. `Done` on the board means exactly this.
+4. The Tech Lead approves, a version tag is pushed on `main`, and a GitHub release is published.
+5. DevOps deploys it, and the Tech Lead and DevOps verify production.
+6. The milestone is closed.
 
-## Prerequisites
-
-Before evaluating or using release management tools, you should have:
-
-- **Understanding of your existing CI/CD pipeline**, since release management tools build on top of it rather than replacing it.
-- **Familiarity with your project's environments** (dev, staging, production) and promotion flow between them.
-- **Knowledge of feature flag concepts**, if the tool or workflow relies on them for gradual rollouts.
-- **Access/permissions** to configure the release management tool for your team's pipelines.
-- **Awareness of compliance or audit requirements** relevant to your organization, since these tools often need to satisfy them.
-
----
-
-## Main Content
-
-### 1. What Release Management Tools Add
-
-CI/CD handles building, testing, and producing a deployable artifact. Release management tools take over from there, handling:
-
-- **Environment promotion** — moving a validated artifact from one environment to the next (e.g., staging to production) in a controlled, tracked way.
-- **Canary or gradual rollouts via feature flags** — releasing functionality to a subset of users independently of deployment, allowing fine-grained control over exposure.
-- **Deployment orchestration** — coordinating deployment across multiple services or components that need to be released together or in a specific order.
-- **Quick rollback** — reverting to a prior version rapidly if an issue is detected.
-- **Audit trails** — recording who deployed what, when, and to which environment, which supports both operational troubleshooting and compliance needs.
-
-### 2. Core Capabilities
-
-- **Automation:** Continuous integration/delivery pipelines that build, test, and deploy code, reducing human error and manual steps.
-- **Collaboration:** Integrated updates and notifications keep teams aligned on release status, so everyone knows what's being deployed and when.
-- **Deployment & Rollback:** Orchestrated releases to production with the ability to roll back instantly if issues arise.
-- **Metrics & Visibility:** Dashboards and analytics tracking deployment frequency, failure rates, and recovery time — key indicators of release health and team performance.
-
-### 3. Popular Tools
-
-| Tool           | Typical Role                                                                          |
-| -------------- | ------------------------------------------------------------------------------------- |
-| Jenkins        | CI/CD pipeline automation, highly extensible via plugins                              |
-| GitLab CI/CD   | Integrated CI/CD within GitLab, covering build through deploy                         |
-| Azure DevOps   | End-to-end CI/CD and release pipelines within the Microsoft ecosystem                 |
-| Spinnaker      | Multi-cloud continuous delivery with advanced deployment strategies                   |
-| Octopus Deploy | Deployment automation and release orchestration, often paired with a separate CI tool |
-| LaunchDarkly   | Feature flag management for gradual and targeted rollouts                             |
-
-### 4. Choosing a Tool
-
-When selecting release management tooling, consider:
-
-- **Integration with existing systems** — source control, CI tooling, cloud providers, and monitoring stack already in use.
-- **Support for multi-environment workflows** — how well the tool models promotion across dev, staging, and production.
-- **Compliance features** — audit logging, approval gates, and access controls needed for regulatory or internal governance requirements.
-
-### 5. Best Practices
-
-Use **feature toggles** to decouple deployment from release, allowing code to be deployed dark and enabled independently. Use **canary releases** to limit exposure of new changes and catch issues before they affect all users.
-
-### How Release Management Fits Around CI/CD
-
-```mermaid
-flowchart TD
-    A[Developer Commits Code] --> B[CI: Build & Automated Tests]
-    B --> C[Artifact Produced]
-    C --> D[Release Management Tool Takes Over]
-    D --> E[Promote to Staging]
-    E --> F[Promote to Production]
-    F --> G{Rollout Strategy}
-    G -->|Feature Flag| H[Enable for Target Users/Segments]
-    G -->|Canary| I[Gradual Traffic Increase]
-    H --> J[Monitor & Record Audit Trail]
-    I --> J
-    J --> K{Issue Detected?}
-    K -->|Yes| L[Rollback via Release Tool]
-    K -->|No| M[Full Rollout Complete]
-```
-
----
-
-## Usage / Workflow
-
-In day-to-day work, teams should apply release management tooling as follows:
-
-1. **Let CI produce the artifact** — build and test automation remains the responsibility of the CI/CD pipeline.
-2. **Hand off to the release management tool for promotion** — use it to move the validated artifact between environments rather than manual deployment scripts.
-3. **Use feature flags for risk-sensitive changes** — deploy code without immediately exposing it to all users, and enable it gradually or for specific segments.
-4. **Configure canary or phased rollouts** for high-risk or high-impact releases, rather than deploying to 100% of traffic at once.
-5. **Monitor the dashboards the tool provides** — track deployment frequency, failure rate, and recovery time as ongoing health indicators for the release process.
-6. **Use the rollback mechanism immediately** if monitoring or alerts indicate a problem, rather than attempting a manual fix under pressure.
-7. **Rely on the audit trail** when investigating incidents or responding to compliance questions about what was deployed and by whom.
+Who does each step is on [Roles & Responsibilities](ProjectManagement--Roles-And-Responsibilities#release-ownership). Branch rules are on [Branching Strategy](Development--Branching-Strategy), which is being revised to a `stage` model ([#91](https://github.com/liongate-sarl/liongate-docs/issues/91)). The step-by-step procedure is on [Release Process - Website Projects](DevOps--Release-Process-Website-Projects).
 
 ---
 
 ## Troubleshooting
 
-| Issue                                                               | Possible Cause                                                 | Solution                                                                        |
-| ------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Release tool shows a different version than what's actually running | Tool's state out of sync with actual deployment                | Reconcile deployment state; check for manual deployments bypassing the tool     |
-| Feature flag change doesn't take effect                             | Caching layer or SDK not refreshing flag state                 | Check flag propagation/refresh interval; verify SDK configuration               |
-| Canary rollout stuck at a low percentage                            | Automated health checks failing to report success              | Review the metrics/thresholds the tool is using to gate rollout progression     |
-| Rollback doesn't fully restore previous behavior                    | Feature flags left in a new-version state after code rollback  | Ensure flag state is reverted alongside code version during rollback            |
-| Audit trail missing entries                                         | Deployments made outside the release management tool           | Enforce that all production deployments go through the tool, not manual scripts |
-| Tool integration with CI/CD breaks after an update                  | Version mismatch between CI system and release tool plugin/API | Check compatibility matrix; update plugins/integrations together                |
+| Issue | Possible cause | Solution |
+| --- | --- | --- |
+| A merge did not deploy anywhere | Actions is switched off; nothing deploys on merge | Deploy through the steps on [Deployment - Production](DevOps--Deployment-Production) |
+| Production refuses an image tag | Production only accepts a version (`1.4.2`, `v1.4.2`) or a git sha; `latest`, `main` and `sha-…` are refused | Tag the release and deploy the tag |
+| Milestone shows a different state from production | Milestones are closed by hand and often late | Check the git tag and the live site; close the milestone |
+
+---
+
+## Open Points
+
+- [ ] **To confirm with DevOps:** whether Coolify builds the website from git or pulls an image from Docker Hub, and what triggers it.
+- [ ] Decide whether to restore GitHub Actions (a payment method with the spending limit set to zero releases the free minutes) or to keep the manual path.
+- [ ] Align the Website milestone names (`v1.1`, `v2.0`, `v2.1`) with its tags (`v1.0.0`).
 
 ---
 
 ## References
 
-- CI/CD Pipeline Configuration (project-specific)
-- Feature Flag Management Guide
-- Canary & Phased Rollout Playbook
-- Deployment Rollback Procedure
-- Release Management Tool Setup & Access Guide
-- Deployment Metrics Dashboard
+- [Release Process - Website Projects](DevOps--Release-Process-Website-Projects)
+- [Deployment - Staging](DevOps--Deployment-Staging)
+- [Deployment - Production](DevOps--Deployment-Production)
+- [Project Management: Sprint Process](ProjectManagement--Sprint-Process#release)
+- [`release.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/release.md), the release guide

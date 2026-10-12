@@ -71,7 +71,7 @@ Covers the GitHub Projects conventions that make the rest of this module enforce
 
 ## 8. Open Points
 
-- **The triage cadence is still unconfirmed.** Ceremony timeboxes are on [Sprint Process](ProjectManagement--Sprint-Process). Board column names were checked against the live boards on 2026-10-12.
+- **The triage cadence is still unconfirmed.** Ceremony timeboxes are on [Sprint Process](ProjectManagement--Sprint-Process).
 - **Production release has no board state.** `Done` means verified on staging, so the release tag and the [milestone](ProjectManagement--Tools-And-Reporting#milestones) are the record of what is live, and milestones are being closed late. Decide whether to add a `Released` column or to enforce milestone closure.
 - **Fields are configured but not filled.** `Priority` has no options on any board, and `Effort` has no values on the Website and Documentation boards. See [Tools & Reporting](ProjectManagement--Tools-And-Reporting#open-points).
 - **`Needs Clarification` stays on the board** and is documented as a column. The `Duplicate` and `To Deploy` statuses exist only on the AI board; they are not part of this lifecycle. See [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow#open-points).

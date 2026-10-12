@@ -64,7 +64,7 @@ A slow page is a good example: it is a `Bugfix` if something regressed, but `Tec
 
 ## Workflow states
 
-The board has fifteen columns. The list below was checked against the live Website, Documentation, DevOps/IT, Odoo ERP and Dorothy Roffat boards on 2026-10-12; they all carry the same fifteen. Each column has one owner.
+The board has fifteen columns. The Website, Documentation, DevOps/IT, Odoo ERP and Dorothy Roffat boards all carry the same fifteen. Each column has one owner.
 
 | # | Column | Owner | Purpose | Exit |
 | --- | --- | --- | --- | --- |

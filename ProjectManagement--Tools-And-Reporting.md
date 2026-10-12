@@ -38,7 +38,7 @@ Every piece of work is a GitHub Issue, written to the [standard ticket format](P
 
 ## Fields
 
-Each field has one job. The fields below were checked on the live boards on 2026-10-12.
+Each field has one job.
 
 | Field | Scale | Set when | By whom | What it is for |
 | --- | --- | --- | --- | --- |
