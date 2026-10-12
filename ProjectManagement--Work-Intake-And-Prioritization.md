@@ -10,7 +10,7 @@ Define how new work enters the pipeline, how it is classified and ordered, and h
 Everything the team works on passes through the same three columns before it reaches the backlog:
 
 ```text
-Ideas  ──►  Inbox  ──►  Triage  ──►  Backlog  ──►  Ready
+Ideas  ──►  Inbox  ──►  Triage  ──►  Backlog  ──►  To Do
 ```
 
 `Ideas` and `Inbox` look similar but answer different questions. **Ideas** is a pool of things we might do one day: proposals with no commitment attached and no obligation to review them on any schedule. **Inbox** is a queue of things someone has actually asked for, and every item in it is owed a review.
@@ -40,21 +40,20 @@ No work starts from a verbal ask alone. If it is not an issue, it does not exist
 The PM reviews the Inbox on a regular cadence, with the Tech Lead where technical judgement is needed, and decides:
 
 - **Is it valid?** Is the problem real, and understood well enough to act on?
-- **Is it a duplicate?** If so, close it as *not planned*, apply `duplicate`, and link to the original. Duplicates are closed, not parked — an open duplicate inflates the board permanently and stops the Inbox ever reaching zero.
+- **Is it a duplicate?** If so, close it as *not planned*, link to the original, and apply `duplicate` where the repository has that label. Duplicates are closed, not parked — an open duplicate inflates the board permanently and stops the Inbox ever reaching zero.
 - **Is it in scope?** Work we are not going to do is closed with a reason, not left open indefinitely.
 
 Accepted items are classified before they move on:
 
 | Field | Set to |
 | --- | --- |
-| **Type** | One type, using the [precedence rule](ProjectManagement--Ticket-And-Issue-Workflow#issue-type) |
+| **Type** | One native issue type, using the [precedence rule](ProjectManagement--Ticket-And-Issue-Workflow#issue-type) |
 | **Priority** | Critical, High, Medium, or Low (see below) |
-| **Size** | A coarse XS–XL read, refined into an Effort and Estimate at grooming |
-| **Area labels** | The domains the work touches |
+| **Area labels** | The domains the work touches, from the labels the repository has |
 | **Parent** | The Epic or Story it belongs to |
 | **Milestone** | The release it is expected to ship in, where that is already known |
 
-The item then moves to `Backlog`.
+The item then moves to `Backlog`. Effort is set at grooming, not at triage.
 
 ### Backlog
 
@@ -70,7 +69,7 @@ The PM owns the order of the backlog. Every item carries a priority so its urgen
 
 | Priority | Meaning | Response |
 | --- | --- | --- |
-| **Critical** | Production is affected: an outage, data loss, or a security exposure. | Interrupts current work. Usually raised as a `Hotfix`. |
+| **Critical** | Production is affected: an outage, data loss, or a security exposure. The PM marks it. | Interrupts current work. Usually raised as a `Hotfix`. |
 | **High** | Needed this sprint or the next. | Planned into the next sprint. |
 | **Medium** | Scheduled in the normal course of work. | Planned when capacity allows. |
 | **Low** | Worth doing eventually. | No commitment to a date. |
@@ -79,29 +78,30 @@ Priority describes urgency and says nothing about size. A Critical item can be a
 
 It is set at triage and can change at any time. It reflects what matters now, not what mattered when the ticket was raised.
 
+The `Priority` field exists on every board, but no options are configured in it yet, so no item carries a value today. The four levels above are the agreed scale; see [Open Points](#open-points).
+
 ---
 
 ## Estimation
 
-Estimation happens at [Backlog Grooming](ProjectManagement--Sprint-Process#backlog-grooming) and is agreed by the team together, for example with planning poker, rather than assigned by one person. An item cannot enter `To Do` without an estimate, because the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready) requires one.
+Estimation happens at [Backlog Grooming](ProjectManagement--Sprint-Process#backlog-grooming) and is agreed by the team together, for example with planning poker, rather than assigned by one person. An item cannot enter `To Do` without an Effort, because the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready) requires one.
 
-The team agrees an **Effort** in story points on a Fibonacci scale: 1, 2, 3, 5, 8. Points express relative complexity, which is what a team can judge reliably; nobody can intuit "eleven hours", but most people can tell that one job is roughly twice another.
+The team agrees an **Effort** in story points on a Fibonacci scale: **1, 2, 3, 5**. Points express relative complexity, which is what a team can judge reliably; nobody can intuit "eleven hours", but most people can tell that one job is roughly twice another.
 
-Each point value maps to an **Estimate** in hours. That is the number the [capacity check](ProjectManagement--Sprint-Process#capacity) uses, since a commitment measured in hours needs hours to check it:
+Each value converts to hours. Hours are what the [capacity check](ProjectManagement--Sprint-Process#capacity) uses, since a commitment measured in hours needs hours to check it. The hours are derived from this table; they are not stored in a separate field.
 
-| Effort | Estimate | Size |
-| --- | --- | --- |
-| 1 | ≤ 2 h | XS |
-| 2 | 3–4 h | S |
-| 3 | 5–6 h | M |
-| 5 | 7–8 h | L |
-| 8 | 9–24 h | XL |
+| Effort | Hours |
+| --- | --- |
+| 1 | ≤ 2 h |
+| 2 | 3–4 h |
+| 3 | 5–6 h |
+| 5 | 7–8 h |
 
-The three scales are one sizing seen three ways: coarse at triage, relative at grooming, and in hours for planning. The table is the conversion between them, so they cannot drift apart. Where a refined Effort lands outside the Size set at triage, the Size is corrected.
+Where the conversion is applied, use the top of the band so the capacity check errs on the safe side.
 
-**8 points, or 24 hours, is the ceiling for a single issue.** That is already two fifths of one person's [sprint capacity](ProjectManagement--Sprint-Process#capacity). Anything the team sizes above it is split before planning, or it was never an executable issue and belongs as a Story or Epic with children beneath it.
+**Effort 5, about 8 hours, is the ceiling for a single issue.** If the team would size something at 8, it is not an executable issue: it becomes an Epic (or a Story) and is broken into children of Effort 5 or less before planning.
 
-Both fields are defined on [Tools & Reporting](ProjectManagement--Tools-And-Reporting#fields).
+The `Effort` field is defined on [Tools & Reporting](ProjectManagement--Tools-And-Reporting#fields).
 
 ---
 
@@ -119,7 +119,8 @@ Both fields are defined on [Tools & Reporting](ProjectManagement--Tools-And-Repo
 - [ ] Confirm the triage cadence: how often the Inbox is reviewed.
 - [ ] Confirm the intake channel for people outside the team: a GitHub issue form, or a request routed by the PM.
 - [ ] Decide how often the Ideas pool is reviewed and pruned.
-- [ ] Define who can declare a Critical item, and how it interrupts an in-flight sprint.
+- [ ] Confirm whether the Tech Lead must instruct a Critical item as well as the PM marking it, and how it interrupts an in-flight sprint.
+- [ ] Configure the `Priority` options (Critical, High, Medium, Low) on the boards, or record how urgency is carried instead.
 
 ---
 

@@ -29,11 +29,11 @@ We follow it pragmatically. A ceremony that stops earning its time gets changed 
 
 ## Sprint cadence
 
-Each sprint runs for two weeks — ten working days, 80 hours per person — around four ceremonies: a **Daily Stand-up** every morning, **Backlog Grooming** the day before the sprint ends, **Sprint Planning** on the boundary, and a **Sprint Retrospective** at the end.
+Each sprint runs for two weeks — ten working days, 80 hours per person — around four ceremonies: a **Daily Stand-up** every morning at 08:45, **Backlog Grooming** the day before the sprint ends, **Sprint Planning** on the boundary, and a **Sprint Retrospective** at the end.
 
 Timeboxes, facilitators, agendas, and the inputs and outputs of each are on [Sprint Process](ProjectManagement--Sprint-Process), which holds the authoritative copy.
 
-Work ships on the sprint boundary, every fortnight. The Tech Lead and QA approve it together; there is no separate release manager and no Sprint Review.
+Work ships on the sprint boundary, every fortnight. QA confirms the work, the Tech Lead approves the release, and DevOps deploys it; the Tech Lead and DevOps then verify production. There is no separate release manager and no Sprint Review.
 
 ---
 
@@ -42,10 +42,11 @@ Work ships on the sprint boundary, every fortnight. The Tech Lead and QA approve
 | Role | Focus |
 | --- | --- |
 | **Project Manager (PM)** | Owns priorities, the backlog, and stakeholder communication. |
-| **Tech Lead** | Owns technical direction and quality. |
+| **Tech Lead** | Owns technical direction and quality, and approves releases. |
 | **Reviewer** | Reviews a given pull request. A hat any developer or the Tech Lead wears. |
 | **QA** | Owns verification against the Definition of Done. |
 | **Developers** | Build the work, from a ready ticket to a reviewed, tested change. |
+| **DevOps** | Runs the pipelines and deploys releases to production. |
 
 The team is currently around ten people and grows as members join. Full responsibilities and decision rights are on [Roles & Responsibilities](ProjectManagement--Roles-And-Responsibilities).
 
@@ -53,20 +54,19 @@ The team is currently around ten people and grows as members join. Full responsi
 
 ## How work flows
 
-Every piece of work passes through six phases, tracked as columns on the board:
+Every piece of work passes through five phases, tracked as columns on the board:
 
 | Phase | Accountable | What happens |
 | --- | --- | --- |
 | **Intake** | PM | A request is captured and queued for review |
-| **Qualification** | PM + Tech Lead | It is triaged, classified, groomed and estimated until it meets the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready) |
-| **Development** | Developer / Reviewer | It is planned into a sprint, built, and reviewed |
-| **Deployment** | Tech Lead | The approved change is deployed to staging |
+| **Qualification** | PM | It is triaged, classified, groomed and estimated until it meets the [Definition of Ready](ProjectManagement--Ticket-Standards#definition-of-ready). The Tech Lead is consulted. |
+| **Development** | Developer | It is planned into a sprint, built, and reviewed. Merging deploys it to staging automatically. |
 | **Verification** | QA | It is verified on staging against its acceptance criteria |
-| **Completion** | QA + Tech Lead | It reaches the [Definition of Done](ProjectManagement--Ticket-Standards#definition-of-done) and waits in its milestone for release |
+| **Completion** | QA | It reaches the [Definition of Done](ProjectManagement--Ticket-Standards#definition-of-done) and waits for the next release |
 
-**We deploy before we verify.** The change goes to staging first and QA tests it there, so `Done` means verified on staging — not live.
+**We deploy before we verify.** The change goes to staging on merge and QA tests it there, so `Done` means verified on staging — not live.
 
-**Live means the milestone is closed.** Production is tracked by the milestone, not by a board column. The fifteen columns behind these phases are on [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow).
+**Live means it is in a tagged release.** Production is tracked by the release tag and its milestone, not by a board column. The fifteen columns behind these phases are on [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow).
 
 **GitHub Projects** is the system of record throughout. The backlog, the board, and the issue lifecycle all live there.
 
@@ -83,7 +83,7 @@ Read in this order. Each page assumes the one before it.
 | 3 | [Ticket Standards](ProjectManagement--Ticket-Standards) | How to write a ticket, and when it is ready and done |
 | 4 | [Sprint Process](ProjectManagement--Sprint-Process) | The two-week cadence, capacity, and the release |
 | 5 | [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow) | The board columns and how an issue moves through them |
-| 6 | [Tools & Reporting](ProjectManagement--Tools-And-Reporting) | GitHub Projects fields, labels, and the metrics we track |
+| 6 | [Tools & Reporting](ProjectManagement--Tools-And-Reporting) | GitHub Projects fields, labels, milestones, and the metrics we track |
 
 ---
 

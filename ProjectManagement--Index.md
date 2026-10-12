@@ -15,7 +15,7 @@ It exists so that delivery practice does not live in individual memory, chat thr
 
 ## 1. Delivery Model
 
-Covers the methodology, the sprint rhythm at a glance, the roles involved, and the six phases every piece of work passes through.
+Covers the methodology, the sprint rhythm at a glance, the roles involved, and the five phases every piece of work passes through.
 
 - [Project Overview](ProjectManagement--Project-Overview) - the delivery model at a glance, and the recommended reading order for this module
 
@@ -41,7 +41,7 @@ Covers how a request enters the pipeline, how it is triaged and classified, how 
 
 Covers what a ticket must contain, the Definition of Ready, and the Definition of Done.
 
-- [Ticket Standards](ProjectManagement--Ticket-Standards) - the six-section ticket format, the copy-paste template, and both quality gates
+- [Ticket Standards](ProjectManagement--Ticket-Standards) - the per-type ticket templates, the full-form template, and both quality gates
 
 ---
 
@@ -71,11 +71,10 @@ Covers the GitHub Projects conventions that make the rest of this module enforce
 
 ## 8. Open Points
 
-- Named owners are not yet assigned to the PM, Tech Lead, and QA roles.
-- Ceremony timeboxes and the triage cadence are still unconfirmed. Board column names are now verified against the live board.
-- **Production release has no board state.** `Done` means verified on staging, so the [milestone](ProjectManagement--Tools-And-Reporting#milestones) is the only record of what is live. Decide whether to add a `Released` column or to rely on disciplined milestone closure.
-- **Effort 8 maps to a 15-hour band** (9–24 h), where every other value maps to a 1–2 hour range. That makes "read the Estimate off the table" impossible at XL. Either the band splits, or the rule admits an exception.
-- The `Duplicate` and `Needs Clarification` columns still exist on the board. Both are documented as retired here, in favour of closing duplicates and labelling blocked work.
+- **The triage cadence is still unconfirmed.** Ceremony timeboxes are on [Sprint Process](ProjectManagement--Sprint-Process). Board column names were checked against the live boards on 2026-10-12.
+- **Production release has no board state.** `Done` means verified on staging, so the release tag and the [milestone](ProjectManagement--Tools-And-Reporting#milestones) are the record of what is live, and milestones are being closed late. Decide whether to add a `Released` column or to enforce milestone closure.
+- **Fields are configured but not filled.** `Priority` has no options on any board, and `Effort` has no values on the Website and Documentation boards. See [Tools & Reporting](ProjectManagement--Tools-And-Reporting#open-points).
+- **`Needs Clarification` stays on the board** and is documented as a column. The `Duplicate` and `To Deploy` statuses exist only on the AI board; they are not part of this lifecycle. See [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow#open-points).
 
 ---
 
@@ -83,7 +82,6 @@ Covers the GitHub Projects conventions that make the rest of this module enforce
 
 - [x] Module created and linked from the main navigation
 - [x] All 7 topic areas documented with a direct link
-- [x] Lifecycle verified against the live board (2026-08-28)
+- [x] Lifecycle verified against the live boards (2026-10-12)
 - [x] Lifecycle ownership resolved against the Development module
 - [ ] Reviewed and ratified by the team
-- [ ] Named owners assigned to each role
