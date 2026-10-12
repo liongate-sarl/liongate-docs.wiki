@@ -63,11 +63,11 @@ Every deployment should be repeatable, traceable, automated where possible, docu
 
 | Principle | How it is met | Gap |
 | --- | --- | --- |
-| **Repeatable** | One Ansible playbook deploys every application, whether it is run by hand or by a pipeline. | Applications deployed through Coolify do not use it. |
-| **Traceable** | An Ansible deploy writes a `DEPLOYED` file with the image digest and a deploy-time metric. Releases are tagged in git. | Whether Coolify deploys leave an equivalent record is to confirm. |
+| **Repeatable** | One Ansible playbook deploys every application, whether it is run by hand or by a pipeline. | Applications deployed through the deployment tool do not use it. |
+| **Traceable** | An Ansible deploy writes a `DEPLOYED` file with the image digest and a deploy-time metric. Releases are tagged in git. | Whether those deploys leave an equivalent record is to confirm. |
 | **Automated where possible** | Lint, tests and image scans are scripted (`make lint`, `make test-all`). | GitHub Actions is switched off on the private repositories, so nothing runs automatically on a push or a merge. |
-| **Documented** | These pages and the runbooks they link to. | The runbooks have not caught up with Coolify yet. |
-| **Tested** | `make test-all` runs integration tests against real PostgreSQL, Traefik, restic and the delivery gates. | They run on a laptop, not on the live host. No production restore has been run. |
+| **Documented** | These pages and the runbooks they link to. | The runbooks have not caught up with the deployment tool yet. |
+| **Tested** | `make test-all` runs integration tests against real services and the delivery gates. | They run on a laptop, not on the live host. |
 | **Reviewable** | Changes reach `main` through a reviewed pull request. | The production approval step is a GitHub setting; whether it is configured is to confirm. |
 | **Rollback capable** | Production only accepts an immutable tag, so a rollback is a deploy of the previous tag. | A rollback does not undo a database migration. |
 
@@ -81,7 +81,7 @@ Every deployment should be repeatable, traceable, automated where possible, docu
 - [Architecture Index](Architecture--Index) and [Tech Radar / Approved Stack](Architecture--Tech-Radar-Approved-Stack)
 - [Operations](Operations--index): monitoring, incident playbooks, on-call and post-mortems
 - [Project Management](ProjectManagement--Index): who approves and who deploys a release
-- Security standards: no wiki page exists yet. See the [security policy](https://github.com/liongate-sarl/liongate-infra/blob/main/SECURITY.md) and the [infrastructure security runbook](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/security.md).
+- [Security](Security--Index): the Information Security Policy, secret management, access control, and incident and vulnerability handling
 
 ---
 

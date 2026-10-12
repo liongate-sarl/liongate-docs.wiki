@@ -57,13 +57,13 @@ Use semantic versions: a fix moves the last number, a feature the middle one, a 
 
 ### 7. Deploy
 
-DevOps deploys the tag to production, following [Deployment - Production](DevOps--Deployment-Production). **To confirm:** how Coolify is triggered for the website (webhook on `main`, a manual redeploy, or an image tag), since the infra runbooks still describe `make deploy-prod`.
+DevOps deploys the tag to production, following [Deployment - Production](DevOps--Deployment-Production). **To confirm:** how the deployment tool is triggered for the website (webhook on `main`, a manual redeploy, or an image tag), since the runbooks still describe `make deploy-prod`.
 
 ### 8. Verify production
 
 - `https://liongate.cm` answers 200, and `https://www.liongate.cm` redirects to it.
 - The pages that changed in this release render.
-- No new alerts, and the site probe is green in Grafana. The probes watch `liongate.cm`.
+- No new alerts, and the site probe is green.
 
 ### 9. Close
 
@@ -79,7 +79,7 @@ A production fix does not wait for the sprint boundary. It follows the same revi
 
 Deploy the previous tag. The old image stays in the registry, so a rollback takes as long as a container restart.
 
-A rollback does **not** undo a database migration, and the old image may fail against the new schema. Before a release that migrates, decide whether the migration is backwards-compatible or whether the rollback is a restore. A restore is not available today; see [Backup & Restore Process](DevOps--Backup-And-Restore-Process).
+A rollback does **not** undo a database migration, and the old image may fail against the new schema. Before a release that migrates, decide whether the migration is backwards-compatible or whether the rollback is a restore. Treat such a release as having no rollback until a restore has been proven; see [Backup & Restore Process](DevOps--Backup-And-Restore-Process).
 
 ---
 

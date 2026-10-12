@@ -18,13 +18,13 @@ LIONGATE does not run a dedicated release-management product. A release is made 
 | **Git tags and GitHub releases** | Naming a release. `liongate-website` has `v1.0.0` (2026-10-01); `liongate-infra` has `v0.1` to `v0.3` | In use |
 | **GitHub milestones** (`Release vX.Y`) | Listing the issues in a release | In use; closed late, see [Tools & Reporting](ProjectManagement--Tools-And-Reporting#milestones) |
 | **Docker Hub** | Registry for the application images (`liongateit/liongate-website`) | In use. The free tier allows one private repository |
-| **Coolify** (`deploy.liongate.cm`) | Deploys the website and the graphic-request app on the production host | In use; installed through Ansible |
-| **Ansible** | Configures the production host. `make deploy-prod` deploys an image tag | In use for the host; see Coolify above for applications |
+| **Deployment tool** (self-hosted) | Deploys the website and an internal app on the production host | In use |
+| **Ansible** | Configures the production host. `make deploy-prod` deploys an image tag | In use for the host; applications use the deployment tool above |
 | **Terraform** | Reads the existing OVHcloud hosts and DNS. It does not create the VPS | In use, read-only |
 | **Render** | Website staging (`stag.liongate.cm` points to it) | Free tier; did not answer on 2026-10-12, see [Deployment - Staging](DevOps--Deployment-Staging) |
 | **Trivy** | Scans the image before it is pushed | Configured in the delivery workflow, which has not run |
 | **SOPS and age**, Bitwarden | Encrypted secrets in git, and the keys to them | In use |
-| **Prometheus, Grafana, Loki, Alertmanager, GlitchTip** | Metrics, logs, alerts, error tracking | In use, on the production host |
+| **Prometheus, Grafana, Loki, Alertmanager, GlitchTip** | Metrics, logs, alerts, error tracking | In use |
 | **GitHub Actions** | Lint, tests, build, scan, staging, production | **Switched off** on both repositories |
 
 ### CI/CD
@@ -74,7 +74,7 @@ Who does each step is on [Roles & Responsibilities](ProjectManagement--Roles-And
 
 ## Open Points
 
-- [ ] **To confirm with DevOps:** whether Coolify builds the website from git or pulls an image from Docker Hub, and what triggers it.
+- [ ] **To confirm with DevOps:** whether the deployment tool builds the website from git or pulls an image from Docker Hub, and what triggers it.
 - [ ] Decide whether to restore GitHub Actions (a payment method with the spending limit set to zero releases the free minutes) or to keep the manual path.
 - [ ] Align the Website milestone names (`v1.1`, `v2.0`, `v2.1`) with its tags (`v1.0.0`).
 

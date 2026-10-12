@@ -6,18 +6,15 @@ Give the steps and checks for deploying to production, how to roll back, and whi
 
 ## Overview
 
-Production is one OVHcloud host (see [DevOps & Infrastructure](DevOps--Infrastructure)). Applications run as Docker containers behind Traefik. There is no Kubernetes, load balancer, blue-green switch or canary: a deploy replaces a container, and a rollback is a deploy of an older tag.
+Production is one OVHcloud host (see [DevOps &amp; Infrastructure](DevOps--Infrastructure)). Applications run as Docker containers behind a reverse proxy. There is no Kubernetes, load balancer, blue-green switch or canary: a deploy replaces a container, and a rollback is a deploy of an older tag.
 
-> [!NOTE]
-> On 2026-10-12 `liongate.cm` and `erp.liongate.cm` both answered 200. Two deploy paths exist, and which one is used for each application is **to confirm** with DevOps.
+| Path                                                       | What it is                                                         | Status                                                                                          |
+| ---------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| **Deployment tool** (self-hosted)                    | Deploys the website and an internal app on the host                | In use                                                                                          |
+| **Ansible** `make deploy-prod APP=… IMAGE_TAG=…` | Pulls an immutable tag onto the host, health-checks it, records it | Documented and integration-tested;`app_deploy_apps` is empty, so no application uses it today |
+| **GitHub Actions** `app-delivery.yml`              | Builds, scans, stages and promotes with a reviewer's approval      | Written, never run; Actions is off                                                              |
 
-| Path | What it is | Status |
-| --- | --- | --- |
-| **Coolify** at `deploy.liongate.cm` | Deploys the website and the graphic-request app on the host | In use, most recent change 2026-10-02 |
-| **Ansible** `make deploy-prod APP=… IMAGE_TAG=…` | Pulls an immutable tag onto the host, health-checks it, records it | Documented and integration-tested; `app_deploy_apps` is empty, so no application uses it today |
-| **GitHub Actions** `app-delivery.yml` | Builds, scans, stages and promotes with a reviewer's approval | Written, never run; Actions is off |
-
-Who does what is on [Roles & Responsibilities](ProjectManagement--Roles-And-Responsibilities#release-ownership): QA confirms, the Tech Lead approves, DevOps deploys, the Tech Lead and DevOps verify.
+Who does what is on [Roles &amp; Responsibilities](ProjectManagement--Roles-And-Responsibilities#release-ownership): QA confirms, the Tech Lead approves, DevOps deploys, the Tech Lead and DevOps verify.
 
 ---
 
@@ -26,15 +23,15 @@ Who does what is on [Roles & Responsibilities](ProjectManagement--Roles-And-Resp
 - An approved release: the Tech Lead's approval, with QA's confirmation that every milestone item passed on staging.
 - A release tag on `main` ([Release Process - Website Projects](DevOps--Release-Process-Website-Projects)).
 - The rollback plan, including the database decision below.
-- Access to Coolify, or SSH and the age key for the Ansible path. The age keys live in Bitwarden.
+- Access to the deployment tool, or for the Ansible path to the host and the infrastructure decryption key (see [Secret Management Guidelines](Security--Secret-Management-Guidelines)).
 
 ---
 
 ## Steps
 
-### Through Coolify
+### Through the deployment tool
 
-1. In Coolify, open the application and deploy the tagged release. **To confirm:** whether Coolify builds from git or pulls an image, and which branch or tag it follows.
+1. Open the application in the deployment tool and deploy the tagged release. **To confirm:** whether it builds from git or pulls an image, and which branch or tag it follows.
 2. Watch the deployment finish and the container become healthy.
 3. Verify production (below).
 
@@ -67,7 +64,7 @@ Deploy the previous tag, by either path. The previous image is still in the regi
 make deploy-prod APP=liongate-web IMAGE_TAG=<the previous tag>
 ```
 
-**A rollback does not undo the database.** A release that migrated the schema is not reversed by redeploying the old image, which may then fail against the new schema. Before any release that migrates, decide whether the migration is backwards-compatible. If it is not, the rollback is a restore, and **no restore has been run on the live host and application backups are off** ([Backup & Restore Process](DevOps--Backup-And-Restore-Process)). Treat such a release as having no rollback until that is fixed.
+**A rollback does not undo the database.** A release that migrated the schema is not reversed by redeploying the old image, which may then fail against the new schema. Before any release that migrates, decide whether the migration is backwards-compatible. If it is not, the rollback is a restore, which has not been proven on the live host ([Backup &amp; Restore Process](DevOps--Backup-And-Restore-Process)). Treat such a release as having no rollback until it has.
 
 There are no automated rollback triggers. A person decides.
 
@@ -75,39 +72,39 @@ There are no automated rollback triggers. A person decides.
 
 ## Gates, and which are real
 
-| Gate | Stops | Status |
-| --- | --- | --- |
-| Reviewed pull request | Unreviewed code in `main` | In use |
-| Local lint and tests | Broken source | In use, by hand; CI is off |
-| Immutable tag only (Ansible path) | An unreproducible deploy | Enforced by the role |
-| Trivy scan before push | A vulnerable image in the registry | In the pipeline, which has not run |
-| Production approval by a reviewer | An unattended deploy | A GitHub Environment setting. **To confirm** it is set; without it the production job runs unattended |
+| Gate                                     | Stops                              | Status                                              |
+| ---------------------------------------- | ---------------------------------- | --------------------------------------------------- |
+| Reviewed pull request                    | Unreviewed code in`main`         | In use                                              |
+| Local lint and tests                     | Broken source                      | In use, by hand; CI is off                          |
+| Immutable tag only (Ansible path)        | An unreproducible deploy           | Enforced by the role                                |
+| Trivy scan before push                   | A vulnerable image in the registry | In the pipeline, which has not run                  |
+| Approval by a reviewer before production | An unattended deploy               | Part of the designed pipeline, which is not running |
 
 ---
 
 ## Communication
 
-Stakeholder notice is not defined anywhere in the repositories. **To confirm:** who tells stakeholders when a release is live, and where. The PM owns stakeholder communication on [Roles & Responsibilities](ProjectManagement--Roles-And-Responsibilities#raci).
+Stakeholder notice is not defined anywhere in the repositories. **To confirm:** who tells stakeholders when a release is live, and where. The PM owns stakeholder communication on [Roles &amp; Responsibilities](ProjectManagement--Roles-And-Responsibilities#raci).
 
 ---
 
 ## Troubleshooting
 
-| Issue | Possible cause | Solution |
-| --- | --- | --- |
-| Coolify reports the server unreachable | fail2ban banned it after failed SSH logins | Check fail2ban; its subnet is whitelisted in the inventory |
-| Site returns 502 after a deploy | Traefik cannot reach the container, or Coolify's network is not joined | Check the container and the Traefik network |
-| `www.liongate.cm` gives a certificate error | No `www` DNS record | Add the record; Traefik cannot get a certificate without it |
-| Deploy refused with a tag error | Not a version or git sha | Deploy the release tag |
-| Old image fails after rollback | The schema was migrated | See above; restore is not available today |
+| Issue                                              | Possible cause                         | Solution                                                      |
+| -------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------- |
+| The deployment tool reports the server unreachable | A host-level block after failed logins | Ask DevOps                                                    |
+| Site returns 502 after a deploy                    | The proxy cannot reach the container   | Check the container and the proxy's network                   |
+| `www.liongate.cm` gives a certificate error      | No`www` DNS record                   | Add the record; Traefik cannot get a certificate without it   |
+| Deploy refused with a tag error                    | Not a version or git sha               | Deploy the release tag                                        |
+| Old image fails after rollback                     | The schema was migrated                | See above; a restore is the fallback and must be proven first |
 
 ---
 
 ## Open Points
 
-- [ ] **To confirm with DevOps:** which path deploys each application, and what Coolify follows.
-- [ ] **To confirm:** the production approval setting in GitHub, the post-deploy watch window, and the stakeholder notice.
-- [ ] Update the runbooks for Coolify: they still describe `make deploy-prod` as the application path.
+- [ ] **To confirm with DevOps:** which path deploys each application, and what the deployment tool follows.
+- [ ] **To confirm:** the post-deploy watch window and the stakeholder notice.
+- [ ] Update the runbooks for the deployment tool: they still describe `make deploy-prod` as the application path.
 
 ---
 
@@ -115,5 +112,5 @@ Stakeholder notice is not defined anywhere in the repositories. **To confirm:** 
 
 - [Release Process - Website Projects](DevOps--Release-Process-Website-Projects)
 - [Deployment - Staging](DevOps--Deployment-Staging)
-- [DevOps & Infrastructure](DevOps--Infrastructure)
+- [DevOps &amp; Infrastructure](DevOps--Infrastructure)
 - [`deployment.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/deployment.md), [`release.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/release.md), [`disaster-recovery.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/disaster-recovery.md)

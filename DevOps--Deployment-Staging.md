@@ -8,15 +8,12 @@ Say what the staging environment is, how a release candidate gets onto it, what 
 
 Staging exists for the website only. It is a **Render** free-tier service reachable at `stag.liongate.cm`. Odoo has no staging and goes straight to production, which was a decision about cost, not a claim that it is safe.
 
-> [!NOTE]
-> On 2026-10-12 `stag.liongate.cm` resolved to Render but the TLS handshake failed, so staging could not be reached. The steps below cannot be followed end to end until DevOps confirms the service is running.
-
-| | Staging | Production |
-| --- | --- | --- |
-| Platform | Render, free tier | OVHcloud VPS, Docker Compose behind Traefik |
-| Data | None of ours; the website reads Odoo | The live Odoo |
-| Managed by | Render's own settings. Ansible has no access | Ansible and Coolify |
-| Covers | Website | Website, Odoo, other apps |
+|            | Staging                              | Production                                  |
+| ---------- | ------------------------------------ | ------------------------------------------- |
+| Platform   | Render, free tier                    | OVHcloud VPS, Docker Compose behind Traefik |
+| Data       | None of ours; the website reads Odoo | The live Odoo                               |
+| Managed by | Render's own settings                | Infrastructure code and the deployment tool |
+| Covers     | Website                              | Website, Odoo, other apps                   |
 
 ---
 
@@ -37,7 +34,7 @@ The release path promotes `develop` → `stage` by a pull request titled "Deploy
 
 1. Open `stag.liongate.cm`. The first request after about 15 minutes of idleness takes about a minute while the container wakes ([Render audit](https://github.com/liongate-sarl/liongate-website/blob/main/docs/RENDER_AUDIT_REPORT.md)); wait before reporting it as slow.
 2. Check each issue in the milestone against its acceptance criteria.
-3. Move the card `To Test` → `Testing` → `Done`, or raise a `Bug`, as on [Ticket & Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states).
+3. Move the card `To Test` → `Testing` → `Done`, or raise a `Bug`, as on [Ticket &amp; Issue Workflow](ProjectManagement--Ticket-And-Issue-Workflow#workflow-states).
 4. Confirm to the Tech Lead that every item in the milestone passed.
 
 No automated integration, regression or performance suite runs against staging. The website's own tests (Vitest and Playwright) run locally against a production build.
@@ -62,12 +59,12 @@ Staging is a public URL. Access should be limited to development and QA. **To co
 
 ## Troubleshooting
 
-| Issue | Possible cause | Solution |
-| --- | --- | --- |
-| Staging does not load | Render service stopped or its certificate failed | Ask DevOps; observed on 2026-10-12 |
-| First load takes about a minute | Free-tier cold start | Wait, then retry |
-| A merge to `develop` is not on staging | The promotion pull request may not have been made | Open "Deploy to Stage", and ask DevOps if it still does not appear |
-| Staging shows old content | Render serves what it last deployed | Check which tag or commit Render is running |
+| Issue                                   | Possible cause                                    | Solution                                                           |
+| --------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------ |
+| Staging does not load                   | Render service stopped or its certificate failed  | Ask DevOps; observed on 2026-10-12                                 |
+| First load takes about a minute         | Free-tier cold start                              | Wait, then retry                                                   |
+| A merge to`develop` is not on staging | The promotion pull request may not have been made | Open "Deploy to Stage", and ask DevOps if it still does not appear |
+| Staging shows old content               | Render serves what it last deployed               | Check which tag or commit Render is running                        |
 
 ---
 
@@ -84,5 +81,5 @@ Staging is a public URL. Access should be limited to development and QA. **To co
 
 - [Release Process - Website Projects](DevOps--Release-Process-Website-Projects)
 - [Deployment - Production](DevOps--Deployment-Production)
-- [DevOps & Infrastructure](DevOps--Infrastructure)
+- [DevOps &amp; Infrastructure](DevOps--Infrastructure)
 - [`deployment.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/deployment.md)

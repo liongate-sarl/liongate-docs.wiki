@@ -154,7 +154,7 @@ cd liongate-docs.wiki
 
 - [Information Security Policy](Security--Information-Security-Policy)
 - [Secret Management Guidelines](Security--Secret-Management-Guidelines)
-- [Access Control & IAM Matrix](Security--Access-Control-And-Iam-Matrix)
+- [Access Control & IAM Matrix](Security--Access-Control-And-IAM-Matrix)
 - [Incident & Vulnerability Management](Security--Incident-And-Vulnerability-Management)
 
 ---

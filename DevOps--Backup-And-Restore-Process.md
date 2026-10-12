@@ -1,25 +1,25 @@
 ## Purpose
 
-State what is backed up today, what is designed but not running, how a restore works, and what has been tested, so nobody relies on a backup that does not exist.
+State what is meant to be backed up, the recovery objectives, and how a restore is proven, so nobody relies on a backup that has not been tested.
 
 ---
 
 ## Overview
 
 > [!WARNING]
-> **No application backups run today.** The backup job (restic) has been switched off since 2026-09-24 because the backup server, B1, has not been bought. Nothing copies the PostgreSQL databases or the Odoo attachments off the production host. The only protection that may exist is OVHcloud's automated VPS backup, which restores a whole server to a point in time and cannot bring back one dropped table. **To confirm** with DevOps whether that backup is enabled and how far back it goes.
+> **Treat the objectives below as targets, not guarantees.** The backup service is not yet confirmed live, and a restore has not been proven on the production host. Until DevOps confirms both, do not promise a recovery time or point to a customer or stakeholder. Current status and open items are tracked in the private infrastructure repository.
 
-The sections below describe the design that will run once B1 exists. A restore has not been run on the live host.
+This wiki is public, so it states the policy and the objectives and leaves configuration, locations and the state of individual controls to the private runbooks.
 
-| | Today | Designed |
-| --- | --- | --- |
-| PostgreSQL | Not backed up | Daily and weekly dumps, one per database |
-| Odoo attachments (filestore) | Not backed up | Weekly |
-| Destination | None | Restic REST server on B1, over the WireGuard overlay |
-| Retention | n/a | 14 daily, 8 weekly, 6 monthly |
-| Restore tested | No | Monthly drill into a throwaway container |
-| RPO | Unknown | About 24 hours (the last daily dump) |
-| RTO | Unknown | Under 1 hour for the restore alone |
+| | Policy |
+| --- | --- |
+| PostgreSQL databases | Backed up daily, one dump per database |
+| Odoo attachments | Backed up weekly |
+| Retention | 14 daily, 8 weekly and 6 monthly copies |
+| Destination | A separate backup server, reached over the private network, never the production disk alone |
+| Recovery point objective (RPO) | About 24 hours |
+| Recovery time objective (RTO) | Under 1 hour for the restore itself |
+| Proof | A monthly restore drill into an isolated, throwaway database |
 
 The rebuild around a restore (provisioning, configuration, DNS, certificates) is not inside that hour and has never been timed.
 
@@ -28,26 +28,23 @@ The rebuild around a restore (provisioning, configuration, DNS, certificates) is
 ## Prerequisites
 
 - DevOps access to the production host and the infrastructure code.
-- The age private keys, kept in Bitwarden and offline. Without them the encrypted secrets are unreadable and nothing can be reconfigured.
-- For the designed backups: B1 provisioned and `restic_enabled` set to `true`.
+- The keys that decrypt the infrastructure secrets, held outside the repository and outside the host. Without them nothing can be reconfigured. See [Secret Management Guidelines](Security--Secret-Management-Guidelines).
 
 ---
 
-## The design, and its limits
+## Rules
 
-- **Where backups land.** B1 is a second machine in the same datacenter, with the same provider and the same account. It survives a lost host. It does not survive a lost account, a lost region or a billing dispute, so it is not an off-site copy.
-- **Encryption.** Restic repositories are always encrypted, but the estate uses an empty password so that no secret has to be escrowed. The bytes are ciphertext and the key is one anyone can supply. Access control is the REST server's per-host login, not encryption. Do not describe the backups as protected against someone who can read B1.
-- **Append-only.** Off. A compromised production host could delete its own backups. Turning it on is the cheapest improvement once the backups run.
-- **Space.** B1 has 40 GB. The monthly retention is the first thing to lower if it fills.
-- **Checks.** A weekly repository check, a check of each dump before it is shipped, and freshness alerts.
-
-The full design is in [`backup-restore.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/backup-restore.md).
+- **A backup that has never been restored is a hypothesis.** The restore drill is what proves a backup, not the backup job reporting success.
+- **A second copy must live somewhere that does not share the production failure.** A backup on the same account and provider survives a lost server, not a lost account.
+- **Backups must be protected.** Only DevOps can read, change or delete them, and the production host must not be able to delete its own backups once that control is available.
+- **Backups are checked before they are trusted.** Each dump is verified before it is shipped, the repository is checked on a schedule, and a stale backup raises an alert.
+- **Restores never target production directly.** Restore into an isolated database, inspect it, then promote it deliberately.
 
 ---
 
 ## Restore
 
-The restore drill loads the dumps into a throwaway PostgreSQL container with no network, so it cannot touch production. It reads rows back to validate them.
+The restore drill loads the dumps into an isolated, network-less database and reads rows back to validate them:
 
 ```bash
 make restore                    # the database, into a throwaway
@@ -55,21 +52,9 @@ make restore TARGET=filestore   # the attachments
 make restore TARGET=all         # both
 ```
 
-These commands need the backups to exist, so they cannot run until restic is enabled. Bringing a database back for real is deliberately a separate, manual promotion, described in the disaster-recovery runbook: restore into the throwaway, look at what came back, then promote it.
+Bringing a database back for real is a separate, manual step described in the private disaster-recovery runbook. If the whole host is lost, rebuild it from the repository under the same inventory name and then restore.
 
-If the whole host is lost, follow [`disaster-recovery.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/disaster-recovery.md). The host must be rebuilt with the same inventory hostname (`p1-prod`), because the backup repository is named after it.
-
----
-
-## What has been tested
-
-| Test | Result |
-| --- | --- |
-| Backup, check, prune and restore against a real PostgreSQL and Docker volume (`make test-restic`) | Passes; a small test database restores in seconds. This says the mechanism works, not how long a real restore takes |
-| Restore on the production host with production data | **Not done** |
-| Rebuild of a lost host from the repository | **Not done** |
-
-Record the first real drill here: date, host, rows restored, measured time against the one-hour objective.
+Record each real drill here: date, what was restored, rows or files recovered, and the measured time against the one-hour objective.
 
 ---
 
@@ -77,19 +62,16 @@ Record the first real drill here: date, host, rows restored, measured time again
 
 | Issue | Possible cause | Solution |
 | --- | --- | --- |
-| No backup alert, and no backup | Backups are switched off, so no job runs and no freshness alert can fire | Silence is not health here; tell DevOps if anyone relies on a backup |
-| `restic_repository … does not name this host` | A replacement host got a different inventory name | Keep the name `p1-prod` |
-| Secrets cannot be decrypted | The age key is missing | Fetch it from Bitwarden |
-| Repository fills up | 40 GB on B1 | Lower `restic_keep_monthly`, then check `liongate_backup_repository_bytes` |
+| A backup alert fires | A job failed or a backup is stale | Tell DevOps; do not silence it |
+| A restore refuses to run | The repository path does not match the host name | Keep the same inventory host name when rebuilding |
+| Secrets cannot be decrypted | The decryption key is missing | Retrieve it from the password manager |
 
 ---
 
 ## Open Points
 
-- [ ] **To confirm with DevOps:** whether OVHcloud's automated VPS backup is on, its retention, and who can restore from it.
-- [ ] Buy B1, enable restic, and run the first restore drill on the live host. This is the largest gap in the estate.
-- [ ] Decide on a second copy outside the OVHcloud account.
-- [ ] Decide whether to keep the empty restic password or set one and escrow it.
+- [ ] DevOps confirms the backup service is live, and records the first restore drill on the production host.
+- [ ] Decide on a second copy outside the hosting provider account.
 
 ---
 
@@ -98,4 +80,4 @@ Record the first real drill here: date, host, rows restored, measured time again
 - [DevOps & Infrastructure](DevOps--Infrastructure)
 - [Deployment - Production](DevOps--Deployment-Production#rolling-back)
 - [Operations: Incident Playbooks](Operations--Incident-Playbooks-And-Runbooks)
-- [`backup-restore.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/backup-restore.md), [`disaster-recovery.md`](https://github.com/liongate-sarl/liongate-infra/blob/main/docs/disaster-recovery.md)
+- [Security: Incident & Vulnerability Management](Security--Incident-And-Vulnerability-Management)

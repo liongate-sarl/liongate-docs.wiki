@@ -69,8 +69,12 @@ Covers when documentation is required, documentation structure rules, naming con
 
 Covers secure coding practices, dependency management, environment variable handling, code quality checks, and performance considerations.
 
+- [Information Security Policy](Security--Information-Security-Policy#secure-development) - secure coding, dependency management and secret scanning
+- [Secret Management Guidelines](Security--Secret-Management-Guidelines#environment-variables) - environment variable handling
+- [Testing Strategy](Development--Testing-Strategy) and [Code Style & Formatting](Development--Code-Style-And-Formatting) - code quality checks
+
 > [!CAUTION]
-> No dedicated wiki page exists for this yet. Tracked as an open documentation gap under this module.
+> No dedicated wiki page exists for performance considerations yet. Tracked as an open documentation gap under this module.
 
 ---
 
@@ -98,6 +102,6 @@ Shared engineering values guiding all of the above: maintainability, scalability
 
 - Which standards above are **mandatory** vs. **recommended**? (to be decided by engineering stakeholders)
 - Who owns future updates and approvals to this module once created?
-- [Coding Standards](#2-coding-standards) and [Security & Quality Standards](#6-security--quality-standards) currently have no home - need new wiki pages, not just links.
+- [Coding Standards](#2-coding-standards) currently has no home - it needs a new wiki page, not just links. Security standards now live in the [Security](Security--Index) section.
 
 ---
