@@ -58,7 +58,7 @@ flowchart LR
 5. DevOps deploys it, and the Tech Lead and DevOps verify production.
 6. The milestone is closed.
 
-Who does each step is on [Roles & Responsibilities](ProjectManagement--Roles-And-Responsibilities#release-ownership). Branch rules are on [Branching Strategy](Development--Branching-Strategy), which is being revised to a `stage` model ([#91](https://github.com/liongate-sarl/liongate-docs/issues/91)). The step-by-step procedure is on [Release Process - Website Projects](DevOps--Release-Process-Website-Projects).
+Who does each step is on [Roles & Responsibilities](ProjectManagement--Roles-And-Responsibilities#release-ownership). Branch rules are on [Branching Strategy](Development--Branching-Strategy). The step-by-step procedure is on [Release Process - Website Projects](DevOps--Release-Process-Website-Projects).
 
 ---
 
