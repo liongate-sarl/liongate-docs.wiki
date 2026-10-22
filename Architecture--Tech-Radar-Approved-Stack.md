@@ -38,7 +38,8 @@ Versions are grounded in the real repositories where a technology is already in 
 | Technology | Version | Role | Status |
 | --- | --- | --- | --- |
 | PostgreSQL | 16 | Primary relational database | **Adopt** |
-| pgAdmin | Latest stable | PostgreSQL administration UI | **Adopt** |
+| DbGate | 7.3.2 | Database administration UI | **Adopt** |
+| pgAdmin | — | PostgreSQL administration UI | **Hold** — replaced by DbGate. No longer installed on new workstations; existing installs are left in place. |
 | Odoo | 19.0 | ERP platform | **Adopt** |
 
 ### Frontend & Runtimes
